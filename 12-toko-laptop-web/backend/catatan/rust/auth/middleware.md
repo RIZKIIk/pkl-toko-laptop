@@ -41,7 +41,7 @@ Identitas yang diteruskan ke handler berbentuk `AuthIdentity`, berisi `user_id`,
 
 1. **Periksa bearer JWT bila dikirim.** Middleware memastikan signature dan expiry, lalu mewajibkan `jti` beserta ID akun cocok dengan registry Redis. Bearer yang invalid atau tidak terdaftar langsung ditolak; middleware tidak diam-diam beralih ke cookie pada request tersebut.
 2. **Cari pemilik JWT di database.** Setelah token lolos verifikasi dan registry Redis, middleware mencari pengguna berdasarkan `sub`. Identitas diterima selama pengguna masih ada; role terbaru dari database dipakai untuk memeriksa izin route.
-3. **Gunakan session jika tidak ada bearer token.** Middleware membaca username dari session. Username tersebut dicari kembali ke database; `user_id` dan role yang dipakai berasal dari database, bukan session.
+3. **Gunakan session jika tidak ada bearer token.** Middleware membaca username dan `jwt_id` dari session, mencari akun ke database, lalu memastikan registry JWT terkait masih aktif di Redis. Session tanpa token aktif dibersihkan dan ditolak.
 4. **Tolak request tanpa identitas.** Jika session tidak berisi username atau pengguna session sudah tidak ditemukan, middleware mengembalikan `401 Unauthorized`.
 5. **Periksa otorisasi role.** Middleware memanggil `UserRole::boleh_mengakses` dengan role tepercaya, HTTP method request, dan path request. Query string tidak termasuk path karena yang dipakai adalah `request.uri().path()`.
 6. **Teruskan request yang diizinkan.** Middleware menyimpan `AuthIdentity` pada request extensions, lalu memanggil `next.run(request)` agar handler berikutnya dapat memproses request.
@@ -50,7 +50,7 @@ Identitas yang diteruskan ke handler berbentuk `AuthIdentity`, berisi `user_id`,
 
 | Kondisi | Hasil |
 | --- | --- |
-| Tidak ada bearer JWT dan session valid | Autentikasi dilanjutkan menggunakan session. |
+| Tidak ada bearer JWT dan session serta `jwt_id` aktif | Autentikasi dilanjutkan menggunakan session. |
 | Bearer JWT invalid, kedaluwarsa, dicabut, atau Redis gagal dihubungi | Token ditolak; jika Redis gagal, response `500`. |
 | JWT valid dan penggunanya masih ada, tetapi role akun berubah | Autentikasi dilanjutkan memakai role terbaru dari database. |
 | JWT tidak menghasilkan identitas dan session tidak memiliki identitas | `401 Unauthorized`. |

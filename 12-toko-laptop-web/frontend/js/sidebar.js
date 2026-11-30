@@ -1,7 +1,9 @@
 // Interaksi sidebar: menu aktif, drawer ponsel, dan mode ringkas desktop.
-import { state } from "./shared.js";
+import { setSidebarCollapsed, state } from "./shared.js";
 
 const MOBILE_LAYOUT = "(max-width: 620px)";
+let pointerInsideSidebar = false;
+let dismissedSidebarPeek = false;
 
 function isMobileLayout() {
   return window.matchMedia(MOBILE_LAYOUT).matches;
@@ -10,10 +12,12 @@ function isMobileLayout() {
 function updateToggleLabel() {
   const button = document.querySelector('[data-action="menu"]');
   const sidebar = document.querySelector("#sidebar");
+  const layout = document.querySelector(".app-layout");
   const brandButton = document.querySelector('[data-action="sidebar-toggle"]');
   if (!button || !sidebar) return;
 
   const mobile = isMobileLayout();
+  if (mobile || !state.sidebarCollapsed) layout?.classList.remove("sidebar-peek");
   const wasOpenOnMobile = !mobile && sidebar.classList.contains("open");
   if (!mobile) {
     sidebar.classList.remove("open");
@@ -23,7 +27,8 @@ function updateToggleLabel() {
   }
   const expanded = mobile
     ? sidebar.classList.contains("open")
-    : !state.sidebarCollapsed;
+    : !state.sidebarCollapsed ||
+      Boolean(layout?.classList.contains("sidebar-peek"));
   const label = mobile
     ? expanded
       ? "Tutup menu"
@@ -53,6 +58,22 @@ function updateToggleLabel() {
   const mainArea = document.querySelector(".main-area");
   if (mainArea) mainArea.toggleAttribute("inert", mobile && expanded);
   if (wasOpenOnMobile) button.focus({ preventScroll: true });
+}
+
+function syncSidebarPeek() {
+  const layout = document.querySelector(".app-layout");
+  const sidebar = document.querySelector("#sidebar");
+  if (!layout || !sidebar) return;
+
+  if (isMobileLayout()) pointerInsideSidebar = false;
+  const keyboardFocusInside = sidebar.querySelector(":focus-visible") !== null;
+  const shouldPeek =
+    !isMobileLayout() &&
+    state.sidebarCollapsed &&
+    !dismissedSidebarPeek &&
+    (pointerInsideSidebar || keyboardFocusInside);
+  layout.classList.toggle("sidebar-peek", shouldPeek);
+  updateToggleLabel();
 }
 
 function closeMobileSidebar() {
@@ -94,13 +115,65 @@ function toggleSidebar() {
       .querySelector(isOpen ? ".sidebar-dismiss" : '[data-action="menu"]')
       ?.focus({ preventScroll: true });
   } else {
-    state.sidebarCollapsed = layout.classList.toggle("sidebar-collapsed");
-    updateToggleLabel();
+    if (state.sidebarCollapsed && layout.classList.contains("sidebar-peek")) {
+      // Klik pada preview hanya menutupnya; status ciut tetap berlaku di halaman lain.
+      pointerInsideSidebar = false;
+      dismissedSidebarPeek = true;
+      layout.classList.remove("sidebar-peek");
+      updateToggleLabel();
+      return;
+    }
+
+    layout.classList.remove("sidebar-peek");
+    const collapsed = layout.classList.toggle("sidebar-collapsed");
+    setSidebarCollapsed(collapsed);
+    dismissedSidebarPeek = collapsed && pointerInsideSidebar;
+    if (dismissedSidebarPeek) pointerInsideSidebar = false;
+    syncSidebarPeek();
   }
 }
 
 // Event delegation tetap bekerja setelah dashboard dirender ulang.
 export function initSidebarControls() {
+  document.addEventListener("pointerover", (event) => {
+    if (event.pointerType === "touch" || isMobileLayout()) return;
+    const sidebar =
+      event.target instanceof Element && event.target.closest("#sidebar");
+    if (!sidebar || sidebar.contains(event.relatedTarget)) return;
+    dismissedSidebarPeek = false;
+    pointerInsideSidebar = true;
+    syncSidebarPeek();
+  });
+
+  document.addEventListener("pointerout", (event) => {
+    if (event.pointerType === "touch" || isMobileLayout()) return;
+    const sidebar =
+      event.target instanceof Element && event.target.closest("#sidebar");
+    if (!sidebar || sidebar.contains(event.relatedTarget)) return;
+    dismissedSidebarPeek = false;
+    pointerInsideSidebar = false;
+    syncSidebarPeek();
+  });
+
+  document.addEventListener("focusin", (event) => {
+    if (event.target instanceof Element && event.target.closest("#sidebar")) {
+      dismissedSidebarPeek = false;
+      syncSidebarPeek();
+    }
+  });
+
+  document.addEventListener("focusout", (event) => {
+    if (
+      event.target instanceof Element &&
+      event.target.closest("#sidebar") &&
+      !(event.relatedTarget instanceof Node &&
+        document.querySelector("#sidebar")?.contains(event.relatedTarget))
+    ) {
+      dismissedSidebarPeek = false;
+      queueMicrotask(syncSidebarPeek);
+    }
+  });
+
   document.addEventListener("click", (event) => {
     if (!(event.target instanceof Element)) return;
 
@@ -161,5 +234,5 @@ export function initSidebarControls() {
     }
   });
 
-  window.addEventListener("resize", updateToggleLabel);
+  window.addEventListener("resize", syncSidebarPeek);
 }

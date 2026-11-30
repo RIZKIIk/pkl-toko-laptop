@@ -6,14 +6,27 @@ const toastRegion = document.querySelector("#toast-region");
 
 // State frontend. Token bertahan selama tab terbuka; cookie dikirim oleh browser.
 const TOKEN_KEY = "toko-laptop.access-token";
+const SIDEBAR_COLLAPSED_KEY = "toko-laptop.sidebar-collapsed";
+let sidebarCollapsed = false;
+try {
+  sidebarCollapsed = localStorage.getItem(SIDEBAR_COLLAPSED_KEY) === "true";
+} catch (_) {}
+
 export const state = {
   user: null,
   laptops: [],
   search: "",
   stockFilter: "all",
   productSort: "default",
-  sidebarCollapsed: false,
+  sidebarCollapsed,
 };
+
+export function setSidebarCollapsed(collapsed) {
+  state.sidebarCollapsed = Boolean(collapsed);
+  try {
+    localStorage.setItem(SIDEBAR_COLLAPSED_KEY, String(state.sidebarCollapsed));
+  } catch (_) {}
+}
 
 // Tag helper supaya markup dinamis bisa diformat dengan aturan HTML.
 export const html = String.raw;

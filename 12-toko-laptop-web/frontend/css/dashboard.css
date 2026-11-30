@@ -1153,6 +1153,50 @@
 .sidebar-collapsed .nav-link::before {
   left: -1px;
 }
+.app-layout.sidebar-collapsed.sidebar-peek {
+  grid-template-columns: 246px minmax(0, 1fr);
+}
+.app-layout.sidebar-collapsed.sidebar-peek .sidebar {
+  padding-inline: 17px;
+}
+.app-layout.sidebar-collapsed.sidebar-peek .sidebar-header {
+  justify-content: space-between;
+}
+.app-layout.sidebar-collapsed.sidebar-peek .sidebar-brand-toggle {
+  justify-content: flex-start;
+}
+.app-layout.sidebar-collapsed.sidebar-peek .sidebar .brand {
+  justify-content: flex-start;
+  gap: 11px;
+  padding: 0 10px;
+}
+.app-layout.sidebar-collapsed.sidebar-peek .brand-name,
+.app-layout.sidebar-collapsed.sidebar-peek .sidebar-label,
+.app-layout.sidebar-collapsed.sidebar-peek .nav-label,
+.app-layout.sidebar-collapsed.sidebar-peek .help-card,
+.app-layout.sidebar-collapsed.sidebar-peek .profile-copy {
+  display: revert;
+}
+.app-layout.sidebar-collapsed.sidebar-peek .sidebar-nav {
+  margin-top: 0;
+  gap: 6px;
+}
+.app-layout.sidebar-collapsed.sidebar-peek .nav-link {
+  width: auto;
+  min-height: 47px;
+  margin: 0;
+  justify-content: flex-start;
+  padding-inline: 13px;
+}
+.app-layout.sidebar-collapsed.sidebar-peek .nav-icon {
+  width: 19px;
+}
+.app-layout.sidebar-collapsed.sidebar-peek .profile-mini {
+  flex-direction: row;
+  justify-content: flex-start;
+  gap: 10px;
+  padding: 13px 8px 0;
+}
 .help-card {
   position: relative;
   overflow: hidden;

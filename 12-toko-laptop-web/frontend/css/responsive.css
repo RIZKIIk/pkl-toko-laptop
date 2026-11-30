@@ -44,6 +44,9 @@
   .app-layout {
     grid-template-columns: 205px minmax(0, 1fr);
   }
+  .app-layout.sidebar-collapsed.sidebar-peek {
+    grid-template-columns: 205px minmax(0, 1fr);
+  }
   .content {
     padding-top: 28px;
   }

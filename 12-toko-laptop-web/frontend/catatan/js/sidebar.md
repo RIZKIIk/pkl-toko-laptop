@@ -14,6 +14,8 @@ Modul ini mengelola menu aktif, sidebar ringkas desktop, dan drawer navigasi pon
 
 Di ponsel, tombol teks **Menu** memanggil `toggleSidebar()`, yang menambah/menghapus class `open` pada sidebar dan backdrop, mengunci scroll lewat `body.sidebar-open`, lalu memindahkan fokus ke tombol tutup atau tombol pembuka. Di desktop, klik logo atau area sidebar yang bukan tautan/tombol mengubah `state.sidebarCollapsed` dan class `sidebar-collapsed`.
 
+Saat sidebar desktop diciutkan, pointer masuk atau fokus keyboard menambahkan class sementara `sidebar-peek`. Sidebar melebar untuk menampilkan label tanpa mengubah pilihan ciut yang tersimpan; saat pointer dan fokus keluar, tampilan kembali ciut. Tombol logo tetap mengubah status ciut permanen. Perilaku peek tidak dipakai untuk drawer ponsel.
+
 Drawer dapat ditutup lewat tombol X, backdrop, tombol Escape, atau memilih tautan navigasi. Setelah ditutup, fokus dikembalikan ke tombol menu. Event delegation pada `document` menjaga listener tetap bekerja setelah dashboard dirender ulang.
 
 ## Keyboard dan aksesibilitas

@@ -42,7 +42,10 @@ pub async fn wajibkan_autentikasi(
         };
         match token_store.aktif(&claims).await {
             Ok(true) => {}
-            Ok(false) => return respons_gagal(StatusCode::UNAUTHORIZED, "Login diperlukan"),
+            Ok(false) => {
+                hapus_session_jika_milik_token(&session, &claims.jti).await;
+                return respons_gagal(StatusCode::UNAUTHORIZED, "Login diperlukan");
+            }
             Err(error) => {
                 eprintln!("Gagal memeriksa JWT di Redis: {error}");
                 return respons_gagal(
@@ -83,13 +86,41 @@ pub async fn wajibkan_autentikasi(
                 )
                 .await
                 {
-                    Ok(Some((user_id, role))) => AuthIdentity {
-                        user_id,
-                        username: identity.username,
-                        role,
-                        jwt_id: None,
-                    },
-                    Ok(_) => return respons_gagal(StatusCode::UNAUTHORIZED, "Login diperlukan"),
+                    Ok(Some((user_id, role))) => {
+                        let Some(jwt_id) = identity.jwt_id else {
+                            hapus_session(&session).await;
+                            return respons_gagal(
+                                StatusCode::UNAUTHORIZED,
+                                "Login diperlukan",
+                            );
+                        };
+                        match token_store.aktif_untuk_pengguna(&jwt_id, user_id).await {
+                            Ok(true) => AuthIdentity {
+                                user_id,
+                                username: identity.username,
+                                role,
+                                jwt_id: None,
+                            },
+                            Ok(false) => {
+                                hapus_session(&session).await;
+                                return respons_gagal(
+                                    StatusCode::UNAUTHORIZED,
+                                    "Login diperlukan",
+                                );
+                            }
+                            Err(error) => {
+                                eprintln!("Gagal memeriksa session JWT di Redis: {error}");
+                                return respons_gagal(
+                                    StatusCode::INTERNAL_SERVER_ERROR,
+                                    "Terjadi kesalahan saat memeriksa autentikasi",
+                                );
+                            }
+                        }
+                    }
+                    Ok(_) => {
+                        hapus_session(&session).await;
+                        return respons_gagal(StatusCode::UNAUTHORIZED, "Login diperlukan");
+                    }
                     Err(error) => {
                         eprintln!("Gagal memeriksa identitas session: {error}");
                         return respons_gagal(
@@ -119,4 +150,20 @@ pub async fn wajibkan_autentikasi(
 
     request.extensions_mut().insert(identity);
     next.run(request).await
+}
+
+async fn hapus_session_jika_milik_token(session: &Session, jti: &str) {
+    match identitas_sesi(session).await {
+        Ok(Some(identity)) if identity.jwt_id.as_deref() == Some(jti) => {
+            hapus_session(session).await;
+        }
+        Ok(_) => {}
+        Err(error) => eprintln!("Gagal mencocokkan session saat JWT dicabut: {error}"),
+    }
+}
+
+async fn hapus_session(session: &Session) {
+    if let Err(error) = session.flush().await {
+        eprintln!("Gagal menghapus session yang JWT-nya sudah tidak aktif: {error}");
+    }
 }

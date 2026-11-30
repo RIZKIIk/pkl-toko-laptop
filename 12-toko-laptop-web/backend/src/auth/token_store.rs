@@ -7,7 +7,8 @@ use tower_sessions_redis_store::fred::{
 
 use super::jwt::Claims;
 
-const KEY_PREFIX: &str = "rizzshop:auth:jwt:";
+/// Prefix key JWT agar registry auth mudah dibedakan dan dihapus di Redis.
+pub const JWT_KEY_PREFIX: &str = "rizzshop:auth:jwt:";
 
 #[derive(Clone)]
 pub struct JwtTokenStore {
@@ -49,8 +50,17 @@ impl JwtTokenStore {
         &self,
         claims: &Claims,
     ) -> Result<bool, Box<dyn std::error::Error + Send + Sync>> {
-        let user_id: Option<String> = self.redis.get(Self::key(&claims.jti)).await?;
-        let expected_user_id = claims.sub.to_string();
+        self.aktif_untuk_pengguna(&claims.jti, claims.sub).await
+    }
+
+    /// Memastikan session cookie masih terhubung ke JWT yang aktif.
+    pub async fn aktif_untuk_pengguna(
+        &self,
+        jti: &str,
+        expected_user_id: i64,
+    ) -> Result<bool, Box<dyn std::error::Error + Send + Sync>> {
+        let user_id: Option<String> = self.redis.get(Self::key(jti)).await?;
+        let expected_user_id = expected_user_id.to_string();
         Ok(user_id.as_deref() == Some(expected_user_id.as_str()))
     }
 
@@ -61,6 +71,6 @@ impl JwtTokenStore {
     }
 
     fn key(jti: &str) -> String {
-        format!("{KEY_PREFIX}{jti}")
+        format!("{JWT_KEY_PREFIX}{jti}")
     }
 }

@@ -7,7 +7,7 @@ Bagian awal file membentuk grid dashboard, sidebar gelap, navigasi, header, area
 ## Tata letak dashboard
 
 - `.app-layout` memakai `display: grid` dengan dua kolom: sidebar selebar 246px dan konten yang mengisi sisa ruang.
-- `.app-layout.sidebar-collapsed` mengubah kolom pertama menjadi 76px. Di desktop, klik logo atau area kosong sidebar untuk mengecilkan/membesarkannya; navigasi dan tombol tetap menjalankan aksinya masing-masing.
+- `.app-layout.sidebar-collapsed` mengubah kolom pertama menjadi 76px. Di desktop, klik logo untuk mengecilkan/membesarkannya; ketika ciut, pointer atau fokus keyboard sementara membuka label melalui `.sidebar-peek` dan kembali ciut setelah keluar.
 - `.sidebar` adalah kolom navigasi dengan Flexbox arah kolom. `margin-top: auto` pada `.sidebar-bottom` mendorong bantuan, profil, dan logout ke bawah.
 - `.main-area` memakai `min-width: 0` agar tabel lebar dapat digulir tanpa merusak grid.
 - `.content` membatasi lebar maksimum dan memakai `clamp()` untuk padding yang menyesuaikan layar.

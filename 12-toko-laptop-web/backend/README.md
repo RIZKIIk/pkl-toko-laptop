@@ -42,7 +42,7 @@ Migration diterapkan otomatis saat startup. Pada database baru, urutan migration
 
 Frontend dapat dibuka di [http://127.0.0.1:3001/login](http://127.0.0.1:3001/login); alamat `/` juga mengarahkan ke halaman login. Pengguna dapat membuat akun pembeli di `/register`. Dashboard menyediakan mode terang/gelap dan sidebar yang bisa diciutkan di desktop. Buyer dapat melihat detail serta membeli laptop, restocker dapat memperbarui produk, dan admin dapat menambah, mengubah, atau menghapus laptop.
 
-Data session dan registry token JWT aktif disimpan di Redis dan dapat dipakai bersama oleh beberapa instance backend. JWT hanya diterima jika ID tokennya terdaftar; registry kedaluwarsa otomatis sesuai `exp`, dan logout mencabut token. Redis wajib tersedia saat startup dan request; konfigurasi lokal memakai volume dan AOF melalui [compose.yaml](compose.yaml).
+Data session dan registry token JWT aktif disimpan di Redis dan dapat dipakai bersama oleh beberapa instance backend. JWT hanya diterima jika ID tokennya terdaftar; registry kedaluwarsa otomatis sesuai `exp`, dan logout mencabut token. Redis wajib tersedia saat startup dan request; konfigurasi lokal memakai volume dan AOF melalui [compose.yaml](compose.yaml). Lihat [struktur key Redis dan cara mencabut JWT](catatan/rust/auth/redis.md).
 
 Source frontend ada di folder [`../frontend`](../frontend/). File HTML, CSS, dan JavaScript disertakan langsung oleh router backend, jadi keduanya dijalankan pada origin dan port yang sama.
 
