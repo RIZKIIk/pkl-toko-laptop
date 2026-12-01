@@ -108,5 +108,5 @@ Semua hasil di atas dibungkus `Result<..., sqlx::Error>`. Untuk gambaran lengkap
 login → cari hash + identitas → verifikasi password → JWT memuat sub, exp, dan jti → daftarkan jti di Redis
 logout → cabut jti di Redis dan hapus session aktif
 startup → temukan password lama → hash → simpan hash → hapus kolom lama
-register/admin → insert atau sinkronkan akun melalui parameter SQL
+admin → insert atau sinkronkan akun melalui parameter SQL
 ```

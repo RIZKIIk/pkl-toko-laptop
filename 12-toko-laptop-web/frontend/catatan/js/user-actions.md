@@ -2,7 +2,7 @@
 
 > **Navigasi:** [Indeks JavaScript](README.md) · [Source](../../js/user-actions.js) · [Dashboard](dashboard-view.md) · [Endpoint akun](../../../backend/endpoin.md)
 
-Modul ini membuka form admin untuk membuat akun pengguna. Form mengambil role dari `GET /api/admin/roles`, lalu mengirim username, password, dan role pilihan ke `POST /api/admin/users`.
+Modul ini memuat halaman kelola akun sekaligus form admin untuk membuat akun. Halaman kelola meminta `GET /api/admin/users` dan `GET /api/admin/roles`, lalu menyediakan pencarian username, filter role, serta perubahan role otomatis melalui `PATCH /api/admin/users/{username}/role`. Form pembuatan akun mengirim username, password, dan role pilihan ke `POST /api/admin/users`.
 
 ## Memuat pilihan role
 
@@ -20,5 +20,5 @@ Password hanya dikirim ke backend melalui HTTPS di deployment sungguhan. Backend
 
 ## Relasi dengan backend
 
-Endpoint `GET /api/admin/roles` dan `POST /api/admin/users` dilindungi autentikasi admin. Registrasi publik tetap memakai endpoint terpisah yang selalu menetapkan role buyer. Role baru juga memerlukan definisi izin di backend; menambahkannya ke dropdown saja tidak memberi akses API.
+Endpoint `GET /api/admin/users`, `GET /api/admin/roles`, `POST /api/admin/users`, dan `PATCH /api/admin/users/{username}/role` dilindungi autentikasi admin. Admin tidak dapat mengubah role akun yang sedang dipakai atau menetapkan role admin lewat UI. Tidak ada endpoint pendaftaran publik. Role baru juga memerlukan definisi izin di backend; menambahkannya ke dropdown saja tidak memberi akses API.
 

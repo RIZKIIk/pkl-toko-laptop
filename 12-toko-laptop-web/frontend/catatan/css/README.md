@@ -7,7 +7,7 @@ Urutan stylesheet di [index.html](../../index.html) menentukan bagaimana aturan 
 | Urutan | Source | Tanggung jawab |
 | --- | --- | --- |
 | 1 | [base.css](base.md) | Variabel warna, reset ringan, font, fokus keyboard, dan loader. |
-| 2 | [login.css](login.md) | Halaman login/daftar, form, dan elemen brand. |
+| 2 | [login.css](login.md) | Halaman login/pemulihan password, form, dan elemen brand. |
 | 3 | [dashboard.css](dashboard.md) | Dashboard, navigasi samping, kartu, tabel, pencarian, dan status. |
 | 4 | [components.css](components.md) | Dialog, toast, tombol tema, dan komponen global. |
 | 5 | [responsive.css](responsive.md) | Penyesuaian tablet dan ponsel. |

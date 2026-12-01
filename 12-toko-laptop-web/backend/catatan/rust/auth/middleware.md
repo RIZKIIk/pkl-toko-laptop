@@ -10,7 +10,7 @@
 
 `wajibkan_autentikasi` adalah middleware autentikasi sekaligus otorisasi untuk endpoint protected. Tugasnya memastikan request memiliki identitas pengguna yang masih berlaku, memastikan role pengguna boleh menjalankan method pada path tersebut, lalu meneruskan request ke handler.
 
-Middleware tidak dipasang ke seluruh aplikasi. [`buat_router`](../routes.md) menerapkannya dengan `route_layer` pada grup route protected: endpoint session dan logout, endpoint laptop, serta endpoint admin untuk pengguna. Endpoint health, login, dan register berada di luar grup tersebut.
+Middleware tidak dipasang ke seluruh aplikasi. [`buat_router`](../routes.md) menerapkannya dengan `route_layer` pada grup route protected: endpoint session dan logout, endpoint laptop, serta endpoint admin untuk pengguna. Endpoint health dan login berada di luar grup tersebut. Pendaftaran publik tidak tersedia.
 
 Pemeriksaan dibagi ke beberapa bagian:
 

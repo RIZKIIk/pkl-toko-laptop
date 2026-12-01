@@ -27,7 +27,7 @@ Aksi `create-user` memanggil [user-actions.js](user-actions.md), yang mengambil 
 - Event `change` membaca filter stok atau urutan produk.
 - Setelah state diperbarui, `inventoryMarkup()` membuat ulang isi tabel.
 - Tombol clear filter mengembalikan state dan nilai kontrol ke awal; `search?.focus()` memfokuskan pencarian bila elemen masih ada.
-- `location.pathname` memilih dashboard, register, atau login. `location.assign()` membuat navigasi baru; `location.replace()` mengganti entry history.
+- `location.pathname` memilih dashboard, login, atau bantuan lupa password. Route `/register` dialihkan server ke `/login`; `location.assign()` membuat navigasi baru dan `location.replace()` mengganti entry history.
 
 Dialog disimpan di luar `#app`, jadi listener global pada `document` dapat menangani tombol di dalamnya walaupun konten dialog dibuat belakangan.
 

@@ -224,6 +224,19 @@ export const icons = {
     <circle cx="12" cy="8" r="3.5" />
     <path d="M5 20a7 7 0 0 1 14 0" />
   </svg>`,
+  users: html`<svg
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M16 20v-1.5a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4V20" />
+    <circle cx="9.5" cy="7.5" r="3.5" />
+    <path d="M17 4.5a3.5 3.5 0 0 1 0 6.8M17 14.5a4 4 0 0 1 4 4V20" />
+  </svg>`,
   chevronDown: html`<svg
     viewBox="0 0 24 24"
     fill="none"

@@ -9,11 +9,36 @@ use serde_json::json;
 use sqlx::PgPool;
 
 use crate::auth::{self, middleware::AuthIdentity, response, role::UserRole};
+use crate::repositories::user_repository;
 
 use super::{
     payload::{CreateUserPayload, UpdateUserRolePayload},
     shared::validasi_nama_pengguna,
 };
+
+/// Mengambil seluruh akun untuk ditampilkan pada halaman admin.
+pub async fn daftar_pengguna(State(pool): State<PgPool>) -> Response {
+    match user_repository::daftar_pengguna(&pool).await {
+        Ok(users) => response::respons_berhasil(json!({
+            "status": "success",
+            "data": users
+                .into_iter()
+                .map(|(id, username, role)| json!({
+                    "id": id,
+                    "username": username,
+                    "role": role,
+                }))
+                .collect::<Vec<_>>()
+        })),
+        Err(error) => {
+            eprintln!("Gagal mengambil daftar pengguna: {error}");
+            response::respons_gagal(
+                StatusCode::INTERNAL_SERVER_ERROR,
+                "Terjadi kesalahan saat memuat daftar pengguna",
+            )
+        }
+    }
+}
 
 /// Membuat akun buyer/restocker melalui endpoint khusus admin.
 pub async fn buat_pengguna(

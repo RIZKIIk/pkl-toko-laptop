@@ -28,9 +28,9 @@ Fungsi `html` dari `shared.js` membantu menulis template multiline. Ekspresi `${
 
 `renderDashboard()` membaca `state.user` dan `state.laptops`. `reduce()` menjumlahkan stok, `filter()` menghitung produk stok rendah, `Intl.DateTimeFormat("id-ID")` membuat tanggal lokal, dan `charAt(0)` mengambil inisial akun.
 
-Tombol dibuat dengan `data-action` supaya dapat ditangani listener global di `app.js`. Admin mendapat tombol **Tambah akun**, sedangkan role lain tidak melihatnya. Form dan pilihan role ditangani oleh [user-actions.js](user-actions.md); backend tetap memeriksa akses admin.
+Tombol dibuat dengan `data-action` supaya dapat ditangani listener global di `app.js`. Admin mendapat menu **Kelola akun** dan **Tambah akun**, sedangkan role lain tidak melihatnya. Halaman kelola menampilkan daftar user, filter username/role, dan kontrol perubahan role. Form dan API akun ditangani oleh [user-actions.js](user-actions.md); backend tetap memeriksa akses admin.
 
 ## Sidebar
 
-Markup `<aside id="sidebar">` berisi brand, nav, bantuan, profil, dan logout. Di desktop, logo menjadi kontrol ciutkan/besarkan; klik area kosong sidebar juga mengubah lebarnya. Di ponsel, tombol teks **Menu** membuka drawer. Kontrol memakai `aria-controls`, `aria-expanded`, dan label yang berubah. Saat drawer tertutup, `inert` dan `aria-hidden` mencegah interaksi keyboard/pembaca layar. Logika lengkapnya ada di [sidebar.js](sidebar.md), gaya visualnya di [dashboard.css](../css/dashboard.md).
+Markup `<aside id="sidebar">` berisi brand, nav, bantuan, profil, dan kontrol chevron pada baris tersendiri di bawah brand. Di desktop, chevron `>` membuka dan `<` menciutkan sidebar; hover tidak mengubah ukuran sidebar dan tombolnya tidak menutupi item navigasi. Di ponsel, tombol teks **Menu** membuka drawer. Kontrol memakai `aria-controls`, `aria-expanded`, dan label yang berubah. Saat drawer tertutup, `inert` dan `aria-hidden` mencegah interaksi keyboard/pembaca layar. Logika lengkapnya ada di [sidebar.js](sidebar.md), gaya visualnya di [dashboard.css](../css/dashboard.md).
 

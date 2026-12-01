@@ -12,8 +12,8 @@ mod migration;
 mod password;
 
 pub use accounts::{
-    autentikasi_pengguna, daftarkan_pengguna, daftarkan_pengguna_dengan_peran,
-    siapkan_pengguna_admin, ubah_peran_pengguna, verifikasi_kredensial,
+    autentikasi_pengguna, daftarkan_pengguna_dengan_peran, siapkan_pengguna_admin,
+    ubah_peran_pengguna, verifikasi_kredensial,
 };
 pub use middleware::wajibkan_autentikasi;
 pub use migration::migrasikan_kata_sandi_lama;

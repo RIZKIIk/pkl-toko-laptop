@@ -31,7 +31,7 @@ Modul ini mengekspor elemen global, state, SVG, error API, wrapper `fetch`, sert
 5. Membaca JSON response, menangani `401`, lalu melempar `ApiError` bila `response.ok` bernilai false.
 6. Mengembalikan body ketika request berhasil.
 
-`options.auth === false` menandai request seperti login dan daftar yang belum punya autentikasi. `...options` adalah object spread: properti opsi disalin sebagai bagian dari objek konfigurasi `fetch`.
+`options.auth === false` menandai request login yang belum memiliki autentikasi. Pembuatan akun menggunakan endpoint admin terautentikasi. `...options` adalah object spread: properti opsi disalin sebagai bagian dari objek konfigurasi `fetch`.
 
 ## Toast, error, dan brand
 

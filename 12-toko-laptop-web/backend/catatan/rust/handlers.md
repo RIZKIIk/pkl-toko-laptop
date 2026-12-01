@@ -18,7 +18,7 @@ Handler tidak menyusun query SQL. Pembagian ini membuat alur request mudah diiku
 ```text
 handlers/
 ├── mod.rs                 # Mengekspor modul resource
-├── auth.rs                # Registrasi, login, identitas, dan logout
+├── auth.rs                # Login, identitas, pengelolaan akun, dan logout
 ├── system.rs              # Health check HTTP
 └── laptops/
     ├── mod.rs             # Ekspor handler laptop dan helper response
@@ -30,7 +30,7 @@ handlers/
 
 | Catatan dan source | Tanggung jawab |
 | --- | --- |
-| [auth.rs](handlers/auth.md) | Registrasi, login, baca identitas session/JWT, dan logout. |
+| [auth.rs](handlers/auth.md) | Login, pembuatan akun oleh admin, baca identitas session/JWT, dan logout. |
 | [system.rs](handlers/system.md) | `GET /health`; hanya memeriksa server HTTP, bukan database. |
 | [laptops/mod.rs](handlers/laptops/mod.md) | Modul, helper response sukses, dan pesan 404. |
 | [laptops/create.rs](handlers/laptops/create.md) | Validasi dan pembuatan laptop. |
@@ -86,7 +86,6 @@ Sebaliknya, sebagian handler auth mengembalikan `Response` langsung. Bentuk ini 
 | Endpoint | Sukses | Bentuk body |
 | --- | --- | --- |
 | `GET /health` | 200 | Object status layanan. |
-| `POST /api/auth/register` | 201 | Username dan role buyer akun yang dibuat. |
 | `POST /api/auth/login` | 200 | Username, role, access token, dan masa berlaku; session cookie juga dikelola middleware session. |
 | `GET /api/auth/session` | 200 | Username dan role dari identitas JWT atau session yang diverifikasi. |
 | `POST /api/auth/logout` | 200 | Pesan sukses; JWT terkait dicabut di Redis dan session aktif dihapus. |

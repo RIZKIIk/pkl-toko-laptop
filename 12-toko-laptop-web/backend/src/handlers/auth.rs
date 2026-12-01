@@ -3,12 +3,10 @@
 mod admin;
 mod login;
 mod payload;
-mod register;
 mod session;
 mod shared;
 
-pub use admin::{buat_pengguna, daftar_peran_admin, ubah_peran_pengguna};
+pub use admin::{buat_pengguna, daftar_pengguna, daftar_peran_admin, ubah_peran_pengguna};
 pub use login::masuk;
-pub use payload::{CreateUserPayload, LoginPayload, RegisterPayload, UpdateUserRolePayload};
-pub use register::daftar;
+pub use payload::{CreateUserPayload, LoginPayload, UpdateUserRolePayload};
 pub use session::{keluar, pengguna_saat_ini};

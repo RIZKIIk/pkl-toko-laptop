@@ -6,7 +6,6 @@ mod health;
 mod laptops;
 mod login;
 mod pages;
-mod register;
 mod session;
 
 use axum::{Extension, Router, middleware};
@@ -41,7 +40,6 @@ pub fn buat_router(
         .merge(assets::router())
         .merge(health::router())
         .merge(login::router())
-        .merge(register::router())
         .merge(protected_routes)
         .layer(Extension(jwt))
         .layer(Extension(jwt_token_store))

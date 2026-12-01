@@ -21,7 +21,7 @@ Panduan ini berisi contoh untuk semua endpoint API toko laptop. Contoh memakai B
 
 ## Urutan pemakaian
 
-Endpoint laptop dan endpoint session aktif/logout memerlukan login terlebih dahulu. Pendaftaran publik membuat akun buyer. Untuk memilih role buyer atau restocker, login sebagai admin dari environment lalu buat akun melalui endpoint admin. Route terlindungi menerima cookie session atau JWT pada header `Authorization`.
+Endpoint laptop, session, dan operasi akun admin memerlukan login terlebih dahulu. Hanya admin yang dapat membuat akun buyer atau restocker melalui endpoint admin. Route terlindungi menerima cookie session atau JWT pada header `Authorization`.
 
 Contoh login di bawah memakai placeholder. Ganti nilainya dengan `ADMIN_USERNAME` dan `ADMIN_PASSWORD` yang ada di `.env` lokal. Jangan menaruh password asli dalam dokumentasi, source code, atau file yang akan dibagikan. File cookie adalah kredensial aktif; jangan dibagikan atau di-commit.
 
@@ -60,20 +60,7 @@ Contoh response `200 OK`:
 {"status":"ok","service":"toko-laptop-app"}
 ```
 
-### 2. Registrasi buyer — `POST /api/auth/register`
-
-Endpoint publik yang membuat akun dengan role `buyer`. Username harus unik dan maksimal 100 karakter; password tidak boleh kosong. Role tidak bisa dipilih pada endpoint ini, dan registrasi tidak otomatis membuat session.
-
-```bash
-curl -i \
-  -H 'Content-Type: application/json' \
-  -d '{"username":"pengguna-baru","password":"password-lokal"}' \
-  "http://127.0.0.1:3001/api/auth/register"
-```
-
-Response sukses berstatus `201 Created`. Username yang telah digunakan menghasilkan `409 Conflict`. Password di-hash dengan Argon2id sebelum disimpan.
-
-### 3. Login admin — `POST /api/auth/login`
+### 2. Login admin — `POST /api/auth/login`
 
 Endpoint publik. Untuk membuat akun dengan role tertentu, login memakai `ADMIN_USERNAME` dan `ADMIN_PASSWORD` dari environment server. `-c cookies.txt` menyimpan cookie dari response untuk dipakai pada request admin selanjutnya.
 
@@ -103,7 +90,7 @@ Contoh response sukses `200 OK`:
 
 Login gagal mengembalikan `401 Unauthorized`. Simpan/copy `access_token` dari response untuk request bearer. Login tidak memakai `-X POST`: opsi `-d` (`--data`) membuat curl otomatis memakai metode `POST`.
 
-### 4. Membuat akun buyer/restocker — `POST /api/admin/users`
+### 3. Membuat akun buyer/restocker — `POST /api/admin/users`
 
 Wajib login sebagai admin. Body harus berisi `username`, `password`, dan `role`. Role yang bisa dibuat lewat endpoint ini adalah `buyer` atau `restocker`; role `admin` hanya dapat ditetapkan melalui konfigurasi server.
 
@@ -129,7 +116,7 @@ curl -i \
 
 Ganti username dan password contoh sesuai kebutuhan. Sukses mengembalikan `201 Created`; username yang sudah digunakan mengembalikan `409 Conflict`. Endpoint ini tidak menerima role admin.
 
-### 5. Daftar laptop — `GET /api/laptops`
+### 4. Daftar laptop — `GET /api/laptops`
 
 Wajib login. `-b cookies.txt` mengirim cookie yang sebelumnya disimpan saat login. Jika memilih JWT, ganti cookie dengan header `Authorization: Bearer $TOKEN`. Tidak perlu `-X GET`: tanpa opsi metode atau body, curl memakai `GET` secara default.
 
@@ -150,7 +137,7 @@ Contoh response `200 OK`:
 
 Jika belum ada laptop, `data` adalah array kosong. Setiap item berbentuk `[id, nama, merek, harga, stok, deskripsi]`.
 
-### 6. Tambah laptop — `POST /api/laptops`
+### 5. Tambah laptop — `POST /api/laptops`
 
 Wajib login. `-H` menyatakan bahwa body yang dikirim adalah JSON. `-d` mengirim body dan otomatis memilih metode POST, jadi `-X POST` tidak diperlukan.
 
@@ -180,7 +167,7 @@ Contoh response `201 Created`:
 
 Simpan nilai `data.id` dari response untuk detail, update, atau delete. Nama wajib maksimal 150 karakter; merek maksimal 100 karakter. Harga dan stok harus bilangan bulat nol atau lebih.
 
-### 7. Detail laptop — `GET /api/laptops/{id}`
+### 6. Detail laptop — `GET /api/laptops/{id}`
 
 Ganti `1` dengan ID laptop yang didapat dari response tambah laptop. Wajib login. GET tidak memerlukan `-X`.
 
@@ -199,7 +186,7 @@ Contoh response `200 OK`:
 
 ID tidak valid menghasilkan `400 Bad Request`; ID positif yang tidak ditemukan menghasilkan `404 Not Found`.
 
-### 8. Beli laptop — `POST /api/laptops/{id}/buy`
+### 7. Beli laptop — `POST /api/laptops/{id}/buy`
 
 Login memakai akun buyer, lalu gunakan cookie buyer atau JWT dari login buyer. Jumlah harus lebih dari nol. Jika stok tidak mencukupi, server mengembalikan `409 Conflict` dan stok tidak dikurangi.
 
@@ -215,7 +202,7 @@ curl -i \
 
 Response sukses `200 OK` menyertakan jumlah pembelian, laptop dengan stok terbaru, dan snapshot struk. Semua metode pembayaran hanya simulasi dan tidak menagih uang.
 
-### 9. Update sebagian field — `PATCH /api/laptops/{id}`
+### 8. Update sebagian field — `PATCH /api/laptops/{id}`
 
 Wajib login. PATCH mengirim satu atau beberapa field yang ingin diubah; field lain tidak berubah. Di sini `-X PATCH` diperlukan karena `-d` sendiri secara default memilih POST, bukan PATCH.
 
@@ -240,7 +227,7 @@ Contoh response `200 OK`:
 
 Body tanpa field yang dapat diubah ditolak dengan `400 Bad Request`.
 
-### 10. Hapus laptop — `DELETE /api/laptops/{id}`
+### 9. Hapus laptop — `DELETE /api/laptops/{id}`
 
 Wajib login. Karena tidak ada body, `-X DELETE` dipakai untuk memilih metode HTTP DELETE.
 
@@ -263,7 +250,7 @@ Contoh response `200 OK`:
 
 Jika ID tidak ditemukan, response `404 Not Found`.
 
-### 11. Lihat session aktif — `GET /api/auth/session`
+### 10. Lihat session aktif — `GET /api/auth/session`
 
 Wajib login. Endpoint ini mengembalikan username dan role akun yang terautentikasi. GET tidak memerlukan `-X`.
 
@@ -297,7 +284,7 @@ Contoh response `200 OK`:
 
 JWT digunakan untuk autentikasi. Server mengambil role terbaru pengguna dari database, jadi role tidak perlu dibaca dari token. Tanpa cookie session atau bearer JWT yang valid, server mengembalikan `401 Unauthorized`.
 
-### 12. Logout — `POST /api/auth/logout`
+### 11. Logout — `POST /api/auth/logout`
 
 Wajib memakai cookie session atau JWT bearer yang aktif. Tidak ada body, maka metode ditentukan eksplisit memakai `-X POST`. Logout mencabut token JWT yang dipakai dan menghapus session aktif. Request berikutnya dengan token yang dicabut akan mendapat `401 Unauthorized`.
 
@@ -353,7 +340,7 @@ Jika Axum menolak JSON yang malformed atau tipe konten yang salah sebelum handle
 ## Ilustrasi alur request
 
 ```text
-register (sekali) → login → simpan cookie/JWT
+login → simpan cookie/JWT
                            ↓
                     CRUD laptop
                            ↓

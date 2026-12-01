@@ -1,6 +1,96 @@
-// Form admin untuk membuat akun dengan role yang disediakan backend.
+// Daftar akun admin, perubahan role, dan form admin untuk membuat akun.
 import { api, state, toast } from "./shared.js";
-import { renderCreateUserPage } from "./dashboard-view.js";
+import { renderAdminUsersPage, renderCreateUserPage } from "./dashboard-view.js";
+
+// Memuat daftar akun dan role yang tersedia bagi admin.
+export async function openAdminUsersPage() {
+  if (state.user?.role !== "admin") {
+    toast("Hanya admin yang dapat mengelola akun pengguna.", true);
+    location.replace("/dashboard");
+    return;
+  }
+
+  try {
+    const [userResult, roleResult] = await Promise.all([
+      api("/api/admin/users"),
+      api("/api/admin/roles"),
+    ]);
+    const users = userResult.data || [];
+    const roles = roleResult.data?.roles || [];
+    renderAdminUsersPage(users, roles);
+    bindAdminUsersPage(users, roles);
+  } catch (error) {
+    renderAdminUsersPage([], [], error.message || "Daftar akun belum dapat dimuat.");
+  }
+}
+
+function bindAdminUsersPage(users, roles) {
+  const rows = Array.from(document.querySelectorAll("[data-admin-user-row]"));
+  const search = document.querySelector("#admin-user-search");
+  const roleFilter = document.querySelector("#admin-user-filter");
+  const emptyState = document.querySelector("#admin-users-empty");
+  const count = document.querySelector("#admin-users-count");
+
+  function applyFilters() {
+    const query = search.value.trim().toLocaleLowerCase();
+    const selectedRole = roleFilter.value;
+    let visibleCount = 0;
+    for (const row of rows) {
+      const matchesUsername = row.dataset.username.includes(query);
+      const matchesRole = selectedRole === "all" || row.dataset.role === selectedRole;
+      row.hidden = !matchesUsername || !matchesRole;
+      if (!row.hidden) visibleCount += 1;
+    }
+    emptyState.hidden = visibleCount > 0;
+    count.textContent = `Menampilkan ${visibleCount} dari ${rows.length} akun`;
+  }
+
+  search?.addEventListener("input", applyFilters);
+  roleFilter?.addEventListener("change", applyFilters);
+
+  document.querySelectorAll('[data-action="admin-user-role"]').forEach((select) => {
+    select.addEventListener("change", async () => {
+      const username = select.dataset.username;
+      const previousRole = select.dataset.currentRole;
+      const nextRole = select.value;
+      const row = select.closest("[data-admin-user-row]");
+      if (!row || nextRole === previousRole) return;
+
+      select.disabled = true;
+      row.setAttribute("aria-busy", "true");
+      try {
+        const result = await api(
+          `/api/admin/users/${encodeURIComponent(username)}/role`,
+          {
+            method: "PATCH",
+            body: JSON.stringify({ role: nextRole }),
+          },
+        );
+        const selectedRole = roles.find((role) => role.value === nextRole);
+        const badge = row.querySelector(".role-badge");
+        badge.classList.remove("admin", "buyer", "restocker");
+        badge.classList.add(nextRole);
+        badge.textContent = selectedRole?.label || nextRole;
+        row.dataset.role = nextRole;
+        select.dataset.currentRole = nextRole;
+        const user = users.find((item) => item.username === username);
+        if (user) user.role = nextRole;
+        toast(
+          result.message || `Role ${username} diperbarui menjadi ${selectedRole?.label || nextRole}.`,
+        );
+        applyFilters();
+      } catch (error) {
+        select.value = previousRole;
+        toast(error.message || "Role belum dapat diperbarui.", true);
+      } finally {
+        select.disabled = false;
+        row.removeAttribute("aria-busy");
+      }
+    });
+  });
+
+  applyFilters();
+}
 
 export async function openCreateUserPage() {
   if (state.user?.role !== "admin") {

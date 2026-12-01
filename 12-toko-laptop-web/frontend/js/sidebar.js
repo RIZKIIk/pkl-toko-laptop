@@ -2,8 +2,6 @@
 import { setSidebarCollapsed, state } from "./shared.js";
 
 const MOBILE_LAYOUT = "(max-width: 620px)";
-let pointerInsideSidebar = false;
-let dismissedSidebarPeek = false;
 
 function isMobileLayout() {
   return window.matchMedia(MOBILE_LAYOUT).matches;
@@ -12,12 +10,10 @@ function isMobileLayout() {
 function updateToggleLabel() {
   const button = document.querySelector('[data-action="menu"]');
   const sidebar = document.querySelector("#sidebar");
-  const layout = document.querySelector(".app-layout");
-  const brandButton = document.querySelector('[data-action="sidebar-toggle"]');
+  const edgeButton = document.querySelector('[data-action="sidebar-edge-toggle"]');
   if (!button || !sidebar) return;
 
   const mobile = isMobileLayout();
-  if (mobile || !state.sidebarCollapsed) layout?.classList.remove("sidebar-peek");
   const wasOpenOnMobile = !mobile && sidebar.classList.contains("open");
   if (!mobile) {
     sidebar.classList.remove("open");
@@ -27,8 +23,7 @@ function updateToggleLabel() {
   }
   const expanded = mobile
     ? sidebar.classList.contains("open")
-    : !state.sidebarCollapsed ||
-      Boolean(layout?.classList.contains("sidebar-peek"));
+    : !state.sidebarCollapsed;
   const label = mobile
     ? expanded
       ? "Tutup menu"
@@ -40,16 +35,16 @@ function updateToggleLabel() {
   button.setAttribute("aria-expanded", String(expanded));
   button.setAttribute("aria-label", label);
   button.title = label;
-  const brandLabel = mobile
-    ? expanded
-      ? "Tutup menu"
-      : "Buka menu"
-    : expanded
-      ? "Kecilkan sidebar"
-      : "Besarkan sidebar";
-  brandButton?.setAttribute("aria-expanded", String(expanded));
-  brandButton?.setAttribute("aria-label", brandLabel);
-  if (brandButton) brandButton.title = brandLabel;
+  const edgeLabel = expanded ? "Ciutkan sidebar" : "Buka sidebar";
+  edgeButton?.setAttribute("aria-expanded", String(expanded));
+  edgeButton?.setAttribute("aria-label", edgeLabel);
+  if (edgeButton) edgeButton.title = edgeLabel;
+  edgeButton
+    ?.querySelector("path")
+    ?.setAttribute(
+      "d",
+      expanded ? "m15 18-6-6 6-6" : "m9 18 6-6-6-6",
+    );
   const visibleToggleLabel = button.querySelector(".menu-toggle-label");
   if (visibleToggleLabel)
     visibleToggleLabel.textContent = expanded ? "Tutup" : "Menu";
@@ -58,22 +53,6 @@ function updateToggleLabel() {
   const mainArea = document.querySelector(".main-area");
   if (mainArea) mainArea.toggleAttribute("inert", mobile && expanded);
   if (wasOpenOnMobile) button.focus({ preventScroll: true });
-}
-
-function syncSidebarPeek() {
-  const layout = document.querySelector(".app-layout");
-  const sidebar = document.querySelector("#sidebar");
-  if (!layout || !sidebar) return;
-
-  if (isMobileLayout()) pointerInsideSidebar = false;
-  const keyboardFocusInside = sidebar.querySelector(":focus-visible") !== null;
-  const shouldPeek =
-    !isMobileLayout() &&
-    state.sidebarCollapsed &&
-    !dismissedSidebarPeek &&
-    (pointerInsideSidebar || keyboardFocusInside);
-  layout.classList.toggle("sidebar-peek", shouldPeek);
-  updateToggleLabel();
 }
 
 function closeMobileSidebar() {
@@ -115,65 +94,14 @@ function toggleSidebar() {
       .querySelector(isOpen ? ".sidebar-dismiss" : '[data-action="menu"]')
       ?.focus({ preventScroll: true });
   } else {
-    if (state.sidebarCollapsed && layout.classList.contains("sidebar-peek")) {
-      // Klik pada preview hanya menutupnya; status ciut tetap berlaku di halaman lain.
-      pointerInsideSidebar = false;
-      dismissedSidebarPeek = true;
-      layout.classList.remove("sidebar-peek");
-      updateToggleLabel();
-      return;
-    }
-
-    layout.classList.remove("sidebar-peek");
     const collapsed = layout.classList.toggle("sidebar-collapsed");
     setSidebarCollapsed(collapsed);
-    dismissedSidebarPeek = collapsed && pointerInsideSidebar;
-    if (dismissedSidebarPeek) pointerInsideSidebar = false;
-    syncSidebarPeek();
+    updateToggleLabel();
   }
 }
 
 // Event delegation tetap bekerja setelah dashboard dirender ulang.
 export function initSidebarControls() {
-  document.addEventListener("pointerover", (event) => {
-    if (event.pointerType === "touch" || isMobileLayout()) return;
-    const sidebar =
-      event.target instanceof Element && event.target.closest("#sidebar");
-    if (!sidebar || sidebar.contains(event.relatedTarget)) return;
-    dismissedSidebarPeek = false;
-    pointerInsideSidebar = true;
-    syncSidebarPeek();
-  });
-
-  document.addEventListener("pointerout", (event) => {
-    if (event.pointerType === "touch" || isMobileLayout()) return;
-    const sidebar =
-      event.target instanceof Element && event.target.closest("#sidebar");
-    if (!sidebar || sidebar.contains(event.relatedTarget)) return;
-    dismissedSidebarPeek = false;
-    pointerInsideSidebar = false;
-    syncSidebarPeek();
-  });
-
-  document.addEventListener("focusin", (event) => {
-    if (event.target instanceof Element && event.target.closest("#sidebar")) {
-      dismissedSidebarPeek = false;
-      syncSidebarPeek();
-    }
-  });
-
-  document.addEventListener("focusout", (event) => {
-    if (
-      event.target instanceof Element &&
-      event.target.closest("#sidebar") &&
-      !(event.relatedTarget instanceof Node &&
-        document.querySelector("#sidebar")?.contains(event.relatedTarget))
-    ) {
-      dismissedSidebarPeek = false;
-      queueMicrotask(syncSidebarPeek);
-    }
-  });
-
   document.addEventListener("click", (event) => {
     if (!(event.target instanceof Element)) return;
 
@@ -182,29 +110,23 @@ export function initSidebarControls() {
       return;
     }
 
-    const clickedSidebar = event.target.closest("#sidebar");
-    if (
-      clickedSidebar &&
-      !isMobileLayout() &&
-      !event.target.closest("a, button")
-    ) {
-      toggleSidebar();
-      return;
-    }
-
     const control = event.target.closest("[data-action]");
     if (!control) return;
 
-    if (
-      control.dataset.action === "menu" ||
-      control.dataset.action === "sidebar-toggle"
-    )
+    if (control.dataset.action === "sidebar-edge-toggle") {
       toggleSidebar();
+      return;
+    }
+    if (control.dataset.action === "menu") toggleSidebar();
     if (control.dataset.action === "menu-close") closeMobileSidebar();
     if (
-      ["nav-dashboard", "nav-products", "nav-create-user", "nav-profile"].includes(
-        control.dataset.action,
-      )
+      [
+        "nav-dashboard",
+        "nav-products",
+        "nav-manage-users",
+        "nav-create-user",
+        "nav-profile",
+      ].includes(control.dataset.action)
     )
       activateLink(control);
   });
@@ -234,5 +156,5 @@ export function initSidebarControls() {
     }
   });
 
-  window.addEventListener("resize", syncSidebarPeek);
+  window.addEventListener("resize", updateToggleLabel);
 }

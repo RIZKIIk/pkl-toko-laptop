@@ -5,7 +5,7 @@
 ![Ilustrasi: Peta wilayah aplikasi](ilustrasi/halaman/02-01-gambaran-proyek.svg "Peta wilayah aplikasi")
 
 
-Toko Laptop App adalah REST API inventaris laptop. Kode aktif menyediakan operasi CRUD, simulasi pembelian dengan struk, registrasi akun, role `admin`/`buyer`/`restocker`, serta login berbasis cookie session dan JWT bearer. Migration audit memasang trigger PostgreSQL yang mencatat INSERT, UPDATE, dan DELETE laptop beserta actor terautentikasi bila perubahan datang dari backend.
+Toko Laptop App adalah REST API inventaris laptop. Kode aktif menyediakan operasi CRUD, simulasi pembelian dengan struk, pembuatan akun oleh admin, role `admin`/`buyer`/`restocker`, serta login berbasis cookie session dan JWT bearer. Migration audit memasang trigger PostgreSQL yang mencatat INSERT, UPDATE, dan DELETE laptop beserta actor terautentikasi bila perubahan datang dari backend.
 
 ## Teknologi yang benar-benar dipakai
 

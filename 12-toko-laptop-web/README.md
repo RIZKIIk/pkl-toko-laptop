@@ -2,6 +2,8 @@
 
 Website toko laptop LaptopKu dengan backend Rust dan frontend web. Struktur proyek dipisah agar source, konfigurasi, database, dan catatan belajar mudah ditemukan.
 
+> **Mau melihat demo atau menyiapkan presentasi?** Mulai dari [Panduan Presentasi](PRESENTASI.md). Untuk memahami implementasi, ikuti urutan **README ini → gambaran backend/frontend → alur kerja → source per modul**.
+
 ## Struktur proyek
 
 ```text
@@ -13,6 +15,7 @@ Website toko laptop LaptopKu dengan backend Rust dan frontend web. Struktur proy
 │   ├── js/        # Modul API, akun, tema, sidebar, dashboard, dan aksi produk
 │   └── catatan/   # Dokumentasi modular HTML, CSS, JavaScript, dan sintaks frontend
 ├── start-containers.sh  # Menyalakan Redis, PostgreSQL, dan RedisInsight
+├── PRESENTASI.md
 ├── flow_toko_laptop.drawio
 └── README.md
 ```
@@ -22,8 +25,9 @@ Website toko laptop LaptopKu dengan backend Rust dan frontend web. Struktur proy
 - [Catatan frontend](frontend/catatan/README.md) — panduan modular HTML, CSS, JavaScript, dan alur UI LaptopKu.
 - [Dokumentasi endpoint](backend/endpoin.md) — request, response, dan aturan akses API.
 - [Flowchart aplikasi](flow_toko_laptop.drawio)
+- [Panduan presentasi dan demo](PRESENTASI.md)
 
-Di dalam `frontend/js`, `shared.js` menyediakan API dan helper umum. `login.js` dan `register.js` menangani halaman akun, `user-actions.js` menyediakan pembuatan akun ber-role untuk admin, `theme.js` mengatur mode terang/gelap, `sidebar.js` mengatur navigasi yang bisa diciutkan, `dashboard-view.js` membentuk halaman toko, dan `laptop-actions.js` menangani produk serta pembelian.
+Di dalam `frontend/js`, `shared.js` menyediakan API dan helper umum. `login.js` menangani masuk dan bantuan lupa password, sedangkan `user-actions.js` menyediakan pembuatan akun ber-role yang hanya dapat dilakukan admin. `theme.js` mengatur mode terang/gelap, `sidebar.js` mengatur navigasi yang bisa diciutkan, `dashboard-view.js` membentuk halaman toko, dan `laptop-actions.js` menangani produk serta pembelian.
 
 Backend memakai Redis untuk session. Redis dijalankan dari `backend/compose.yaml`, sedangkan data session dan expiry-nya dikelola oleh `tower-sessions`.
 

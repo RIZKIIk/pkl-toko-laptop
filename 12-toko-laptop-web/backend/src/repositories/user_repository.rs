@@ -107,6 +107,19 @@ pub async fn cari_pengguna_berdasarkan_id(
         .transpose()
 }
 
+/// Mengambil seluruh akun beserta role untuk halaman administrasi pengguna.
+pub async fn daftar_pengguna(pool: &PgPool) -> Result<Vec<(i64, String, UserRole)>, sqlx::Error> {
+    let users: Vec<(i64, String, String)> =
+        sqlx::query_as("SELECT id, username, role FROM public.users ORDER BY id ASC")
+            .fetch_all(pool)
+            .await?;
+
+    users
+        .into_iter()
+        .map(|(id, username, role)| Ok((id, username, decode_role(role)?)))
+        .collect()
+}
+
 /// Mengubah role tanpa membatalkan JWT yang sudah diterbitkan.
 pub async fn ubah_peran_pengguna(
     pool: &PgPool,

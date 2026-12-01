@@ -9,14 +9,14 @@
 
 ## Gambaran singkat
 
-Modul `auth` mengatur layanan autentikasi: menyiapkan akun admin, mendaftarkan akun, memeriksa username dan password, serta menyediakan middleware untuk melindungi request.
+Modul `auth` mengatur layanan autentikasi: menyiapkan akun admin, membuat akun melalui admin, memeriksa username dan password, serta menyediakan middleware untuk melindungi request.
 
 Modul ini tidak menangani query SQL secara langsung. Operasi tabel `users` diteruskan ke [user repository](../repositories/user-repository.md). Middleware autentikasi/otorisasi berada di [`middleware.rs`](middleware.md), pembentukan response HTTP berada di [`response.rs`](response.md), pengelolaan session berada di [`session.rs`](session.md), penerbitan/verifikasi JWT HS256 berada di [`jwt.rs`](jwt.md), dan registry JWT Redis berada di [`token_store.rs`](../../../src/auth/token_store.rs). Lihat [struktur key Redis](redis.md) untuk inspeksi dan pencabutan token.
 
 ```text
 src/auth/
 ├── mod.rs         # Deklarasi modul dan re-export layanan akun
-├── accounts.rs    # Registrasi, verifikasi, dan sinkronisasi akun
+├── accounts.rs    # Pembuatan akun admin, verifikasi, dan sinkronisasi akun
 ├── migration.rs   # Upgrade hash password lama
 ├── password.rs    # Hash dan verifikasi Argon2id
 ├── middleware.rs  # Autentikasi JWT/session dan otorisasi role
@@ -29,7 +29,7 @@ src/auth/
 
 ## Di halaman ini
 
-[Modul](#1-deklarasi-modul) · [Re-export](#2-import-dan-re-export) · [Seed akun](#3-siapkan_pengguna_admin) · [Registrasi](#4-daftarkan_pengguna) · [Verifikasi](#5-verifikasi_kredensial) · [Hash password](#6-hash-password) · [Alur ringkas](#ringkasan-alur)
+[Modul](#1-deklarasi-modul) · [Re-export](#2-import-dan-re-export) · [Seed akun](#3-siapkan_pengguna_admin) · [Pembuatan akun admin](#4-daftarkan_pengguna_dengan_peran) · [Verifikasi](#5-verifikasi_kredensial) · [Hash password](#6-hash-password) · [Alur ringkas](#ringkasan-alur)
 
 Use case akun, upgrade data lama, dan hash password dipisahkan per file. Modul ini mempertahankan jalur publik yang sudah dipakai startup dan handler, sedangkan implementasi query tetap berada di repository.
 
@@ -66,7 +66,7 @@ mod migration;
 mod password;
 
 pub use accounts::{
-    autentikasi_pengguna, daftarkan_pengguna, daftarkan_pengguna_dengan_peran,
+    autentikasi_pengguna, daftarkan_pengguna_dengan_peran,
     siapkan_pengguna_admin, ubah_peran_pengguna, verifikasi_kredensial,
 };
 pub use migration::migrasikan_kata_sandi_lama;
@@ -130,34 +130,13 @@ Fungsi ini menyiapkan akun admin dari konfigurasi saat startup. Jika password ko
 
 Fungsi ini dipanggil saat startup setelah migration dan migrasi password lama selesai. Repository memakai `ON CONFLICT` sehingga username yang sudah ada tidak dibuat sebagai baris duplikat.
 
-## 4. `daftarkan_pengguna`
+## 4. `daftarkan_pengguna_dengan_peran`
 
-Kode:
-
-```rust
-pub async fn daftarkan_pengguna(
-    pool: &PgPool,
-    username: &str,
-    password: &str,
-) -> Result<bool, Box<dyn Error + Send + Sync>> {
-    daftarkan_pengguna_dengan_peran(pool, username, password, UserRole::Buyer).await
-}
-```
-
-Fungsi publik ini memilih role default `Buyer`, lalu mendelegasikan pekerjaan ke `daftarkan_pengguna_dengan_peran`. Fungsi tidak meng-hash password secara langsung; helper berikut yang melakukannya. Pemisahan ini mencegah endpoint registrasi umum menentukan role admin.
-
-- Parameter `pool`, `username`, dan `password` memiliki arti yang sama seperti di `siapkan_pengguna_admin`.
-- `Result<bool, Box<dyn Error + Send + Sync>>` menyatakan ada dua tingkat hasil:
-  - `Ok(true)`: akun berhasil dibuat.
-  - `Ok(false)`: username sudah digunakan, jadi tidak ada akun baru yang dibuat.
-  - `Err(error)`: hashing atau query database gagal.
-- `.await` menunggu fungsi asinkron yang didelegasikan selesai.
-
-Baris terakhir tidak diakhiri titik koma, sehingga `Result<bool, ...>` langsung menjadi hasil fungsi.
+Fungsi ini hanya dipanggil oleh endpoint admin yang dilindungi middleware. Ia meng-hash password, lalu memanggil `user_repository::simpan_pengguna_baru` dengan role buyer atau restocker yang telah divalidasi handler. Hasil `bool` menyatakan apakah username berhasil dibuat (`true`) atau sudah digunakan (`false`); error hashing/query menjadi `Err`.
 
 ### `daftarkan_pengguna_dengan_peran(pool, username, password, role)`
 
-Fungsi asinkron ini meng-hash password, lalu memanggil `user_repository::simpan_pengguna_baru` dengan role tepercaya yang diberikan pemanggil. Hasil `bool` menyatakan apakah username berhasil dibuat (`true`) atau sudah digunakan (`false`); error hashing/query menjadi `Err`. Role harus dipilih oleh pemanggil tepercaya, bukan diterima bebas dari endpoint registrasi publik.
+Role berasal dari request admin, lalu handler menolak role `Admin`. Dengan begitu akun admin tetap disiapkan melalui konfigurasi server.
 
 ## 5. `verifikasi_kredensial`
 
@@ -247,10 +226,10 @@ Test juga membuat dua hash dari password yang sama dan memastikan salt acak meng
 ```text
 Startup ──> siapkan_pengguna_admin ──> upsert akun admin di database
 
-Registrasi ──> daftarkan_pengguna ──> coba insert akun baru
-                                ├─ Ok(true): berhasil dibuat
-                                ├─ Ok(false): username sudah dipakai
-                                └─ Err: ada masalah database
+Admin ──> daftarkan_pengguna_dengan_peran ──> insert akun baru
+                                         ├─ Ok(true): berhasil dibuat
+                                         ├─ Ok(false): username sudah dipakai
+                                         └─ Err: ada masalah database
 
 Login ──> verifikasi_kredensial ──> cari password ──> bandingkan
                                 ├─ Ok(true): cocok

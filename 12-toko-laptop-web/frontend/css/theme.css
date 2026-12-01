@@ -165,6 +165,10 @@
   color: #b7e3c4;
   background: #1b2d22;
 }
+:root[data-theme="dark"] .recovery-note {
+  border-color: var(--line);
+  background: var(--surface-muted);
+}
 :root[data-theme="dark"] .secondary-button,
 :root[data-theme="dark"] .row-action,
 :root[data-theme="dark"] .sidebar-toggle,

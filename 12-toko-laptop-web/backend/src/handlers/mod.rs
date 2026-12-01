@@ -6,7 +6,7 @@ pub mod system;
 
 // Jalur lama dipertahankan agar pemakai crate tidak perlu bermigrasi sekaligus.
 pub use auth::{
-    buat_pengguna, daftar, daftar_peran_admin, keluar, masuk, pengguna_saat_ini,
+    buat_pengguna, daftar_pengguna, daftar_peran_admin, keluar, masuk, pengguna_saat_ini,
     ubah_peran_pengguna,
 };
 pub use laptops::{

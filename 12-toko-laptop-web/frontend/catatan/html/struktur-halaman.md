@@ -22,7 +22,7 @@
 
 ## Elemen isi yang dipakai ulang
 
-- `<main id="app" aria-live="polite">` adalah tempat JavaScript mengganti halaman login, daftar, dan dashboard. `aria-live` meminta teknologi bantu mengumumkan perubahan konten secara wajar.
+- `<main id="app" aria-live="polite">` adalah tempat JavaScript mengganti halaman login, pemulihan password, dan dashboard. `aria-live` meminta teknologi bantu mengumumkan perubahan konten secara wajar.
 - `#toast-region` adalah tempat pesan singkat ditambahkan oleh helper `toast()`. `aria-live="assertive"` membantu pesan penting segera diumumkan.
 - `<dialog id="dialog">` dipakai untuk detail produk, tambah/ubah laptop, dan pembelian. Browser menyediakan perilaku modal dasar lewat `showModal()`.
 
@@ -30,7 +30,7 @@ Karena elemen global tersebut selalu ada, file JavaScript dapat mengambilnya sat
 
 ## Mengapa konten tidak ditulis statis di HTML?
 
-Dokumen HTML hanya menyediakan kerangka global. `app.js` membaca `location.pathname` untuk memilih fungsi `renderLogin()`, `renderRegister()`, atau `openDashboard()`. Halaman yang dipilih memasukkan markup ke `#app`, sedangkan URL API digunakan untuk mengambil data dinamis.
+Dokumen HTML hanya menyediakan kerangka global. `app.js` membaca `location.pathname` untuk memilih fungsi `renderLogin()`, `renderForgotPassword()`, atau `openDashboard()`. Halaman yang dipilih memasukkan markup ke `#app`, sedangkan URL API digunakan untuk mengambil data dinamis. Path `/register` diarahkan kembali ke `/login`; akun hanya dibuat melalui fitur admin.
 
 ## Hubungan dengan CSS dan JavaScript
 

@@ -6,7 +6,7 @@ import {
   renderDashboard,
   renderProfilePage,
 } from "./dashboard-view.js";
-import { openCreateUserPage } from "./user-actions.js";
+import { openAdminUsersPage, openCreateUserPage } from "./user-actions.js";
 
 const SESSION_CHECK_INTERVAL_MS = 15_000;
 let sessionCheckTimer;
@@ -49,10 +49,12 @@ function stopSessionWatch() {
 // Memastikan session valid sebelum memuat data dashboard.
 export async function openDashboard() {
   const isCreateUserPage = location.pathname === "/dashboard/users/new";
+  const isAdminUsersPage = location.pathname === "/dashboard/users";
   const isProfilePage = location.pathname === "/dashboard/profile";
   if (
     location.pathname !== "/dashboard" &&
     !isCreateUserPage &&
+    !isAdminUsersPage &&
     !isProfilePage
   ) {
     try {
@@ -75,6 +77,14 @@ export async function openDashboard() {
       await openCreateUserPage();
       return;
     }
+    if (isAdminUsersPage) {
+      if (state.user.role !== "admin") {
+        location.replace("/dashboard");
+        return;
+      }
+      await openAdminUsersPage();
+      return;
+    }
     if (isProfilePage) {
       renderProfilePage();
       return;
@@ -90,9 +100,11 @@ export async function openDashboard() {
     app.innerHTML = html`<div class="error-state error-state-page">
       <strong>${isCreateUserPage
         ? "Halaman tambah akun belum dapat dimuat"
-        : isProfilePage
-          ? "Profil belum dapat dimuat"
-          : "Dashboard belum dapat dimuat"}</strong>
+        : isAdminUsersPage
+          ? "Halaman kelola akun belum dapat dimuat"
+          : isProfilePage
+            ? "Profil belum dapat dimuat"
+            : "Dashboard belum dapat dimuat"}</strong>
       <p>${esc(error.message)}</p>
       <button class="secondary-button" data-action="${isCreateUserPage
         ? "retry-account"

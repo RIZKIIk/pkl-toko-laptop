@@ -38,7 +38,7 @@ request -> handler -> validation -> repository -> PostgreSQL
 
 | Endpoint | Akses |
 | --- | --- |
-| `GET /health`, `POST /api/auth/register`, `POST /api/auth/login` | Publik |
+| `GET /health`, `POST /api/auth/login` | Publik |
 | `GET /api/auth/session`, `POST /api/auth/logout` | Pengguna yang sudah login |
 | `GET /api/laptops` dan `GET /api/laptops/{id}` | Admin, buyer, restocker |
 | `POST /api/laptops`, `DELETE /api/laptops/{id}` | Admin |

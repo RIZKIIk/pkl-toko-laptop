@@ -62,10 +62,6 @@ async fn aset_frontend(Path(path): Path<String>) -> Response {
             "text/javascript; charset=utf-8",
             include_str!("../../../frontend/js/theme.js"),
         ),
-        "js/register.js" => (
-            "text/javascript; charset=utf-8",
-            include_str!("../../../frontend/js/register.js"),
-        ),
         "js/sidebar.js" => (
             "text/javascript; charset=utf-8",
             include_str!("../../../frontend/js/sidebar.js"),

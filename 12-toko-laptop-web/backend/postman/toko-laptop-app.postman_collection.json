@@ -1,7 +1,7 @@
 {
   "info": {
     "name": "Toko Laptop App - API",
-    "description": "Coba registrasi dan login sebagai admin atau buyer, lalu gunakan endpoint inventaris dan pembelian laptop.",
+    "description": "Login sebagai admin, buat akun buyer melalui endpoint admin, lalu gunakan endpoint inventaris dan pembelian laptop.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
@@ -26,12 +26,12 @@
       "type": "string"
     },
     {
-      "key": "registerUsername",
+      "key": "buyerUsername",
       "value": "pengguna-baru",
       "type": "string"
     },
     {
-      "key": "registerPassword",
+      "key": "buyerPassword",
       "value": "password-lokal",
       "type": "string"
     },
@@ -47,28 +47,6 @@
     }
   ],
   "item": [
-    {
-      "name": "00 - Register akun",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ],
-        "url": "{{baseUrl}}/api/auth/register",
-        "body": {
-          "mode": "raw",
-          "raw": "{\"username\":\"{{registerUsername}}\",\"password\":\"{{registerPassword}}\"}",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
-        }
-      }
-    },
     {
       "name": "01 - Login admin",
       "request": {
@@ -92,7 +70,33 @@
       }
     },
     {
-      "name": "02 - Daftar laptop",
+      "name": "02 - Buat akun buyer",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{adminToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/admin/users",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\":\"{{buyerUsername}}\",\"password\":\"{{buyerPassword}}\",\"role\":\"buyer\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "03 - Daftar laptop",
       "request": {
         "method": "GET",
         "header": [
@@ -105,7 +109,7 @@
       }
     },
     {
-      "name": "03 - Tambah laptop",
+      "name": "04 - Tambah laptop",
       "request": {
         "method": "POST",
         "header": [
@@ -131,7 +135,7 @@
       }
     },
     {
-      "name": "04 - Detail laptop",
+      "name": "05 - Detail laptop",
       "request": {
         "method": "GET",
         "header": [
@@ -144,7 +148,7 @@
       }
     },
     {
-      "name": "05 - Ubah laptop",
+      "name": "06 - Ubah laptop",
       "request": {
         "method": "PATCH",
         "header": [
@@ -170,7 +174,7 @@
       }
     },
     {
-      "name": "06 - Login buyer",
+      "name": "07 - Login buyer",
       "request": {
         "method": "POST",
         "header": [
@@ -182,7 +186,7 @@
         "url": "{{baseUrl}}/api/auth/login",
         "body": {
           "mode": "raw",
-          "raw": "{\"username\":\"{{registerUsername}}\",\"password\":\"{{registerPassword}}\"}",
+          "raw": "{\"username\":\"{{buyerUsername}}\",\"password\":\"{{buyerPassword}}\"}",
           "options": {
             "raw": {
               "language": "json"
@@ -192,7 +196,7 @@
       }
     },
     {
-      "name": "07 - Beli laptop",
+      "name": "08 - Beli laptop",
       "request": {
         "method": "POST",
         "header": [
@@ -218,7 +222,7 @@
       }
     },
     {
-      "name": "08 - Hapus laptop",
+      "name": "09 - Hapus laptop",
       "request": {
         "method": "DELETE",
         "header": [

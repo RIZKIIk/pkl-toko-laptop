@@ -40,7 +40,7 @@ cargo run
 
 Migration diterapkan otomatis saat startup. Pada database baru, urutan migration membentuk skema final yang sama, lalu aplikasi membuat akun admin berdasarkan konfigurasi. Password lama yang masih tersimpan sebagai teks biasa akan di-hash dengan Argon2id sebelum kolom lama dihapus. Untuk memindahkan aplikasi, siapkan PostgreSQL, database kosong, dan `.env` yang sesuai di mesin tujuan, lalu jalankan `cargo run`; skema tidak bergantung pada data lokal yang perlu disalin. Jika server berhasil dimulai, periksa [http://127.0.0.1:3001/health](http://127.0.0.1:3001/health) atau ubah alamat sesuai `APP_HOST` dan `APP_PORT`.
 
-Frontend dapat dibuka di [http://127.0.0.1:3001/login](http://127.0.0.1:3001/login); alamat `/` juga mengarahkan ke halaman login. Pengguna dapat membuat akun pembeli di `/register`. Dashboard menyediakan mode terang/gelap dan sidebar yang bisa diciutkan di desktop. Buyer dapat melihat detail serta membeli laptop, restocker dapat memperbarui produk, dan admin dapat menambah, mengubah, atau menghapus laptop.
+Frontend dapat dibuka di [http://127.0.0.1:3001/login](http://127.0.0.1:3001/login); alamat `/` juga mengarahkan ke halaman login. Akun baru hanya dapat dibuat admin dari dashboard. Tautan lupa password mengarahkan pengguna untuk meminta bantuan admin karena akun tidak memiliki email pemulihan. Dashboard menyediakan mode terang/gelap dan sidebar yang bisa diciutkan di desktop. Buyer dapat melihat detail serta membeli laptop, restocker dapat memperbarui produk, dan admin dapat menambah, mengubah, atau menghapus laptop.
 
 Data session dan registry token JWT aktif disimpan di Redis dan dapat dipakai bersama oleh beberapa instance backend. JWT hanya diterima jika ID tokennya terdaftar; registry kedaluwarsa otomatis sesuai `exp`, dan logout mencabut token. Redis wajib tersedia saat startup dan request; konfigurasi lokal memakai volume dan AOF melalui [compose.yaml](compose.yaml). Lihat [struktur key Redis dan cara mencabut JWT](catatan/rust/auth/redis.md).
 
@@ -55,10 +55,10 @@ Login melalui Postman atau `curl` untuk memperoleh session cookie dan JWT. Opera
 | Method | Endpoint | Kegunaan | Akses |
 | --- | --- | --- | --- |
 | `GET` | `/health` | Memeriksa server HTTP. | Publik |
-| `POST` | `/api/auth/register` | Mendaftarkan akun. | Publik |
 | `POST` | `/api/auth/login` | Login dan menerbitkan session serta JWT. | Publik |
 | `GET` | `/api/auth/session` | Melihat identitas pengguna aktif. | Login |
 | `POST` | `/api/auth/logout` | Menghapus session dan mencabut JWT yang dipakai. | Login |
+| `GET` | `/api/admin/users` | Melihat daftar akun pengguna. | Admin |
 | `POST` | `/api/admin/users` | Membuat akun buyer/restocker. | Admin |
 | `PATCH` | `/api/admin/users/{username}/role` | Mengubah role menjadi buyer/restocker. | Admin |
 | `GET` | `/api/laptops` | Melihat daftar laptop. | Admin, buyer, restocker |
@@ -76,7 +76,7 @@ Login memberi JWT yang berlaku satu jam dan mendaftarkan ID tokennya di Redis de
 
 Password akun disimpan sebagai hash Argon2id dengan salt acak, bukan sebagai teks asli. Setelah update pertama kali, migration dan proses startup meng-upgrade password lama otomatis; akun yang sudah terdaftar tetap bisa login dengan password yang sama.
 
-Pendaftaran publik selalu membuat role `buyer`. Akun admin disinkronkan dari `ADMIN_USERNAME` dan `ADMIN_PASSWORD`; admin dapat membuat akun buyer/restocker atau mengubah role lewat endpoint admin. Buyer dapat melihat dan membeli laptop, restocker dapat melihat serta memperbarui laptop, dan admin dapat menjalankan semua operasi.
+Pendaftaran publik ditutup. Akun admin disinkronkan dari `ADMIN_USERNAME` dan `ADMIN_PASSWORD`; hanya admin yang dapat membuat akun buyer/restocker atau mengubah role lewat endpoint admin. Buyer dapat melihat dan membeli laptop, restocker dapat melihat serta memperbarui laptop, dan admin dapat menjalankan semua operasi.
 
 ## Cara kerja aplikasi
 
@@ -105,7 +105,7 @@ Presenter → Response JSON
 | `database/migrations/` | Menyimpan perubahan skema database. |
 | `catatan/` | Panduan belajar per alur, lapisan, dan file source. |
 
-Untuk memahami proyek atau menyiapkan presentasi, mulai dari [indeks catatan belajar](catatan/README.md), lalu ikuti [gambaran proyek](catatan/01-gambaran-proyek.md) dan [alur kerja aplikasi](catatan/02-alur-kerja-aplikasi.md). Ada juga [panduan presentasi](catatan/00-panduan-presentasi.md) singkat.
+Untuk memahami proyek atau menyiapkan presentasi, mulai dari [indeks catatan belajar](catatan/README.md), lalu ikuti [gambaran proyek](catatan/01-gambaran-proyek.md) dan [alur kerja aplikasi](catatan/02-alur-kerja-aplikasi.md). Untuk demo aplikasi lengkap, lihat [panduan presentasi](../PRESENTASI.md).
 
 ## Aturan data utama
 

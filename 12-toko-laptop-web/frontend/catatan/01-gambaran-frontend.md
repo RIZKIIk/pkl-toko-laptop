@@ -4,7 +4,7 @@
 
 **Buka source:** [index.html](../index.html) · [app.js](../js/app.js) · [shared.js](../js/shared.js)
 
-Frontend LaptopKu adalah aplikasi browser yang disajikan backend Rust. Browser mengambil satu dokumen HTML, lalu modul JavaScript memilih halaman login, daftar, atau dashboard dan meminta data melalui API.
+Frontend LaptopKu adalah aplikasi browser yang disajikan backend Rust. Browser mengambil satu dokumen HTML, lalu modul JavaScript memilih halaman login, pemulihan password, atau dashboard dan meminta data melalui API. Akun dibuat melalui halaman admin.
 
 ## Urutan halaman dimulai
 
@@ -17,7 +17,7 @@ Frontend LaptopKu adalah aplikasi browser yang disajikan backend Rust. Browser m
 ```text
 Browser → index.html → theme-init.js → CSS → app.js
                                            ├─ /login      → login.js
-                                           ├─ /register   → register.js
+                                           ├─ /forgot-password → login.js
                                            └─ /dashboard  → dashboard.js → API Rust
                                                                 ↓
                                                         dashboard-view.js
@@ -31,7 +31,7 @@ Browser → index.html → theme-init.js → CSS → app.js
 | `css/*.css` | Warna, ukuran, tata letak, tema, dan penyesuaian ukuran layar. |
 | `js/app.js` | Memilih halaman dan meneruskan klik, input, serta perubahan kontrol. |
 | `js/shared.js` | State bersama, request API, penanganan error, ikon, escape HTML, dan toast. |
-| `js/login.js`, `js/register.js` | Form masuk dan daftar. |
+| `js/login.js` | Form masuk dan informasi pemulihan password melalui admin. |
 | `js/dashboard.js`, `js/dashboard-view.js` | Memeriksa session, mengambil daftar laptop, dan merender dashboard. |
 | `js/laptop-actions.js` | Dialog detail, tambah, ubah, hapus, dan pembelian laptop. |
 | `js/user-actions.js` | Form admin membuat akun dengan pilihan role dari API. |

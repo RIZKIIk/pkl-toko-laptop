@@ -7,7 +7,7 @@ Bagian awal file membentuk grid dashboard, sidebar gelap, navigasi, header, area
 ## Tata letak dashboard
 
 - `.app-layout` memakai `display: grid` dengan dua kolom: sidebar selebar 246px dan konten yang mengisi sisa ruang.
-- `.app-layout.sidebar-collapsed` mengubah kolom pertama menjadi 76px. Di desktop, klik logo untuk mengecilkan/membesarkannya; ketika ciut, pointer atau fokus keyboard sementara membuka label melalui `.sidebar-peek` dan kembali ciut setelah keluar.
+- `.app-layout.sidebar-collapsed` mengubah kolom pertama menjadi 76px. Di desktop, tombol chevron di baris bawah brand mengecilkan atau membesarkan sidebar. Hover pointer dan fokus keyboard tidak mengubah ukurannya.
 - `.sidebar` adalah kolom navigasi dengan Flexbox arah kolom. `margin-top: auto` pada `.sidebar-bottom` mendorong bantuan, profil, dan logout ke bawah.
 - `.main-area` memakai `min-width: 0` agar tabel lebar dapat digulir tanpa merusak grid.
 - `.content` membatasi lebar maksimum dan memakai `clamp()` untuk padding yang menyesuaikan layar.
@@ -18,7 +18,8 @@ Bagian awal file membentuk grid dashboard, sidebar gelap, navigasi, header, area
 - `.nav-link.active` menandai bagian yang aktif; selector ini lebih spesifik daripada `.nav-link` biasa.
 - `.sidebar-collapsed .nav-label` disembunyikan ketika sidebar desktop diciutkan; ikon tetap terlihat dan `title`/`aria-label` memberi nama.
 - `.sidebar-header` menempatkan brand dan tombol tutup drawer pada satu baris.
-- `.sidebar-brand-toggle` membuat logo menjadi kontrol keyboard yang bisa mengecilkan atau membesarkan sidebar desktop.
+- `.sidebar-toggle-row` menyediakan ruang khusus untuk chevron agar tombol tidak menutupi brand atau item menu.
+- `.sidebar-brand-slot` menampilkan brand dan tidak mengubah ukuran sidebar saat diarahkan pointer atau diklik.
 - `.sidebar-dismiss` disembunyikan pada desktop dan ditampilkan melalui aturan responsive ponsel.
 - `.sidebar-shade.open` menampilkan lapisan gelap di belakang drawer ponsel.
 - `body.sidebar-open` mengunci scroll halaman di belakang drawer.

@@ -8,12 +8,11 @@
 
 ## Tanggung jawab dan alur request
 
-`auth.rs` menjadi facade handler akun yang memisahkan alur login, registrasi, session, dan admin. Masing-masing handler membaca payload, menjalankan validasi input, memanggil layanan/repository, lalu menyusun response HTTP.
+`auth.rs` menjadi facade handler akun yang memisahkan alur login, session, dan admin. Masing-masing handler membaca payload, menjalankan validasi input, memanggil layanan/repository, lalu menyusun response HTTP.
 
 ```text
 handlers/auth.rs
 ├── login.rs     → POST /api/auth/login
-├── register.rs  → POST /api/auth/register
 ├── session.rs   → GET session dan POST logout
 ├── admin.rs     → kelola akun dan role
 ├── payload.rs   → DTO request
@@ -21,11 +20,11 @@ handlers/auth.rs
 ```
 
 ```text
-public register/login ──→ validasi input ──→ auth/repository ──→ response
+public login ──→ validasi input ──→ auth/repository ──→ response
 protected request ──→ middleware memverifikasi identitas ──→ pengguna_saat_ini/logout/admin
 ```
 
-Route login dan registrasi bersifat publik. Route identitas, logout, dan admin dilindungi middleware; middleware memasukkan `AuthIdentity` ke request sebelum memanggil handler. Session cookie tetap dikelola `tower-sessions`.
+Route login bersifat publik. Pembuatan akun melalui `POST /api/admin/users` dan route identitas/logout dilindungi middleware; middleware memasukkan `AuthIdentity` ke request sebelum memanggil handler. Pendaftaran publik sudah ditutup. Session cookie tetap dikelola `tower-sessions`.
 
 Middleware memeriksa identitas pengguna dan izin berdasarkan role serta HTTP method/path. Role admin dapat mengakses route terlindungi; buyer dapat membaca dan membeli laptop; restocker dapat membaca serta melakukan PATCH laptop. Operasi admin memerlukan role admin. Handler `buat_pengguna` dan `ubah_peran_pengguna` tetap melarang menetapkan role admin dari request.
 
@@ -55,7 +54,7 @@ Jika body tidak cocok dengan tipe payload, extractor `Json` menolak request sebe
 
 ### Payload dan `derive`
 
-`LoginPayload` dan `RegisterPayload` memakai `CredentialsPayload` dengan field `username: String` dan `password: String`; `CreateUserPayload` juga mempunyai `role: UserRole`; `UpdateUserRolePayload` hanya mempunyai `role`. Atribut `#[derive(Deserialize)]` meminta Serde menghasilkan kode untuk membaca field JSON ke struct. `#[serde(deny_unknown_fields)]` membuat field JSON yang tidak dikenal ditolak. Field hanya dibuka ke modul handler akun yang memerlukannya.
+`LoginPayload` memakai `CredentialsPayload` dengan field `username: String` dan `password: String`; `CreateUserPayload` juga mempunyai `role: UserRole`; `UpdateUserRolePayload` hanya mempunyai `role`. Atribut `#[derive(Deserialize)]` meminta Serde menghasilkan kode untuk membaca field JSON ke struct. `#[serde(deny_unknown_fields)]` membuat field JSON yang tidak dikenal ditolak. Field hanya dibuka ke modul handler akun yang memerlukannya.
 
 Deserialize hanya memeriksa bentuk dan tipe JSON. Aturan seperti username tidak kosong, batas 100 karakter, password tidak kosong, dan larangan menetapkan role admin diperiksa oleh handler.
 
@@ -90,21 +89,13 @@ Fungsi bersama di `shared.rs` meminjam teks (`&str`) alih-alih mengambil kepemil
 
 `match` dipakai untuk setiap operasi yang dapat gagal agar handler bisa memilih pesan yang sesuai untuk client sekaligus mencatat detail internal server. Kredensial dan role diperiksa/dikelola di layanan auth dan repository, bukan lewat SQL di handler.
 
-### `daftar(State(pool), Json(payload))`
+### `daftar_pengguna(State(pool))`
 
-Menggunakan `RegisterPayload` (username dan password), memangkas serta memeriksa username, dan menolak password kosong dengan 400. Lalu `auth::daftarkan_pengguna(...).await` menghasilkan:
-
-| Hasil | Arti | Response |
-| --- | --- | --- |
-| `Ok(true)` | Akun dibuat | `201 Created`, username dan role default buyer. |
-| `Ok(false)` | Username sudah terpakai | `409 Conflict`. |
-| `Err(error)` | Operasi gagal | Error dicatat, lalu `500 Internal Server Error`. |
-
-Registrasi publik tidak menerima pilihan role dan tidak membuat login session.
+Endpoint admin ini meminta repository mengambil semua akun beserta ID, username, dan role aktif, lalu mengirimkannya sebagai array pada `data`. Password hash tidak ikut dibaca atau dikirim. Jika query gagal, detail dicatat di log server dan client menerima 500 dengan pesan umum.
 
 ### `buat_pengguna(State(pool), Json(payload))`
 
-Endpoint admin ini membaca `CreateUserPayload` yang berisi username, password, dan role. Ia menjalankan pemeriksaan username/password yang sama, lalu menolak `UserRole::Admin`: role admin hanya boleh diberikan melalui konfigurasi server. `daftarkan_pengguna_dengan_peran(...).await` menyimpan role buyer/restocker yang diminta. Cabang hasilnya sama seperti register: 201, 409, atau 500, dengan role pada data sukses.
+Endpoint admin ini membaca `CreateUserPayload` yang berisi username, password, dan role. Ia menjalankan pemeriksaan username/password yang sama, lalu menolak `UserRole::Admin`: role admin hanya boleh diberikan melalui konfigurasi server. `daftarkan_pengguna_dengan_peran(...).await` menyimpan role buyer/restocker yang diminta. Hasilnya 201 saat berhasil, 409 jika username sudah dipakai, atau 500 jika operasi gagal; role ikut dikirim dalam data sukses.
 
 `daftar_peran_admin()` menyusun role dari `UserRole::dapat_dibuat_admin()` menjadi pilihan `{value, label, description}` untuk dashboard. Route-nya dilindungi middleware yang sama, sehingga hanya admin dapat membaca daftar tersebut. Role baru perlu memiliki label, deskripsi, izin akses, dan keputusan eksplisit apakah boleh diberikan saat membuat akun.
 
@@ -124,10 +115,10 @@ Mencabut JWT yang terhubung ke bearer request atau session aktif melalui `JwtTok
 
 | Method dan path | Handler | Akses dan hasil utama |
 | --- | --- | --- |
-| `POST /api/auth/register` | `daftar` | Publik; membuat akun buyer. |
 | `POST /api/auth/login` | `masuk` | Publik; membuat JWT dan session. |
 | `GET /api/auth/session` | `pengguna_saat_ini` | Dilindungi; membaca identitas terverifikasi. |
 | `POST /api/auth/logout` | `keluar` | Dilindungi; mencabut JWT terkait di Redis dan menghapus session aktif. |
+| `GET /api/admin/users` | `daftar_pengguna` | Dilindungi; mengembalikan daftar ID, username, dan role untuk admin. |
 | `GET /api/admin/roles` | `daftar_peran_admin` | Dilindungi; memberi pilihan role untuk form admin. |
 | `POST /api/admin/users` | `buat_pengguna` | Dilindungi; membuat akun buyer/restocker. |
 | `PATCH /api/admin/users/{username}/role` | `ubah_peran_pengguna` | Dilindungi; mengubah role target yang diizinkan. |

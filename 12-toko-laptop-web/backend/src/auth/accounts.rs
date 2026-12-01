@@ -1,4 +1,4 @@
-//! Use case pendaftaran, verifikasi, dan sinkronisasi akun.
+//! Use case pembuatan akun admin, verifikasi, dan sinkronisasi akun.
 use std::error::Error;
 
 use sqlx::PgPool;
@@ -22,15 +22,6 @@ pub async fn siapkan_pengguna_admin(
     user_repository::simpan_atau_perbarui_pengguna(pool, username, &password_hash, UserRole::Admin)
         .await?;
     Ok(())
-}
-
-/// Membuat akun buyer baru dengan hash password Argon2id.
-pub async fn daftarkan_pengguna(
-    pool: &PgPool,
-    username: &str,
-    password: &str,
-) -> Result<bool, Box<dyn Error + Send + Sync>> {
-    daftarkan_pengguna_dengan_peran(pool, username, password, UserRole::Buyer).await
 }
 
 /// Membuat akun dengan role yang diberikan oleh endpoint tepercaya.

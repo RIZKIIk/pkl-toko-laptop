@@ -1,7 +1,6 @@
 // Titik masuk browser untuk memilih halaman dan menghubungkan aksi UI.
 import { api, app, dialog, reportError, saveToken, state } from "./shared.js";
-import { renderLogin } from "./login.js";
-import { renderRegister } from "./register.js";
+import { renderForgotPassword, renderLogin } from "./login.js";
 import { initSidebarControls } from "./sidebar.js";
 import { toggleTheme } from "./theme.js";
 import { openDashboard, refreshDashboard } from "./dashboard.js";
@@ -106,10 +105,15 @@ dialog.addEventListener("click", (event) => {
 });
 
 if (
-  ["/dashboard", "/dashboard/users/new", "/dashboard/profile"].includes(
+  [
+    "/dashboard",
+    "/dashboard/users",
+    "/dashboard/users/new",
+    "/dashboard/profile",
+  ].includes(
     location.pathname,
   )
 )
   openDashboard();
-else if (location.pathname === "/register") renderRegister();
+else if (location.pathname === "/forgot-password") renderForgotPassword();
 else renderLogin();

@@ -7,7 +7,6 @@ export function renderLogin() {
   document.title = "Masuk · LaptopKu";
   const query = new URLSearchParams(location.search);
   const expired = query.has("session");
-  const registered = query.has("registered");
   app.innerHTML = html` <section class="login-page">
     <div class="login-shell">
       <aside class="login-aside">
@@ -39,12 +38,10 @@ export function renderLogin() {
         <p class="form-intro">Gunakan username dan password akunmu.</p>
         <div
           id="login-error"
-          class="login-error${expired || registered ? " visible" : ""}${registered ? " success" : ""}"
+          class="login-error${expired ? " visible" : ""}"
           role="alert"
         >
-          ${expired
-            ? "Sesi berakhir. Silakan masuk kembali."
-            : "Akun berhasil dibuat. Silakan masuk."}
+          Sesi berakhir. Silakan masuk kembali.
         </div>
         <form id="login-form" novalidate>
           <div class="field">
@@ -120,8 +117,8 @@ export function renderLogin() {
           </button>
         </form>
         <p class="login-help">
-          Belum punya akun?
-          <a class="auth-link" href="/register">Daftar di sini</a>
+          Akun baru dibuat oleh admin.
+          <a class="auth-link" href="/forgot-password">Lupa password?</a>
         </p>
       </section>
     </div>
@@ -182,4 +179,54 @@ export function renderLogin() {
       button.innerHTML = html`Masuk <span aria-hidden="true">→</span>`;
     }
   });
+}
+
+// Menjelaskan pemulihan akun yang dikelola admin karena akun tidak memakai email.
+export function renderForgotPassword() {
+  document.title = "Lupa password · LaptopKu";
+  app.innerHTML = html`<section class="login-page">
+    <div class="login-shell">
+      <aside class="login-aside">
+        ${brand()}
+        <div class="login-promo">
+          <p class="eyebrow">Bantuan akun</p>
+          <h1>Butuh bantuan masuk ke Laptop<span>Ku</span>?</h1>
+          <p>Admin toko dapat membantu memulihkan akses ke akunmu.</p>
+          <div class="login-art" aria-hidden="true">
+            <img
+              class="login-illustration"
+              src="/assets/images/laptopku-hero.svg"
+              width="560"
+              height="300"
+              alt=""
+            />
+          </div>
+        </div>
+        <div class="login-foot">
+          © ${new Date().getFullYear()} LaptopKu · Toko laptop
+        </div>
+      </aside>
+      <section class="login-form-side">
+        <div class="auth-top">
+          ${brand("mobile-brand")}${themeToggleMarkup()}
+        </div>
+        <p class="eyebrow">Pemulihan akun</p>
+        <h2>Lupa password?</h2>
+        <p class="form-intro">
+          Akun LaptopKu dibuat oleh admin dan tidak menggunakan email untuk
+          pemulihan password.
+        </p>
+        <div class="recovery-note" role="note">
+          <strong>Reset password melalui admin</strong>
+          <p>
+            Reset otomatis belum tersedia karena akun tidak terhubung ke email
+            pemulihan. Hubungi admin toko untuk meminta bantuan.
+          </p>
+        </div>
+        <a class="primary-button login-submit recovery-back" href="/login">
+          Kembali ke login <span aria-hidden="true">→</span>
+        </a>
+      </section>
+    </div>
+  </section>`;
 }

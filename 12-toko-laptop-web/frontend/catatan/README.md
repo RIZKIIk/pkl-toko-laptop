@@ -16,7 +16,7 @@ Folder ini menjelaskan cara kerja frontend LaptopKu dari struktur halaman sampai
 | --- | --- |
 | Paham halaman yang tampil | [Gambaran frontend](01-gambaran-frontend.md) → [HTML](html/struktur-halaman.md) → [Dashboard](js/dashboard-view.md) |
 | Paham tampilan | [Sintaks dasar](02-sintaks-dasar.md) → [CSS](css/README.md) → [tema gelap](css/theme.md) |
-| Paham login dan akun | [HTML](html/struktur-halaman.md) → [shared.js](js/shared.md) → [login.js](js/login.md) → [register.js](js/register.md) |
+| Paham login dan akun | [HTML](html/struktur-halaman.md) → [shared.js](js/shared.md) → [login.js](js/login.md) → [user-actions.js](js/user-actions.md) |
 | Paham data laptop | [dashboard.js](js/dashboard.md) → [dashboard-view.js](js/dashboard-view.md) → [laptop-actions.js](js/laptop-actions.md) |
 | Paham menu samping | [Sidebar UI](css/dashboard.md) → [perilaku sidebar](js/sidebar.md) → [aturan layar kecil](css/responsive.md) |
 
@@ -29,7 +29,7 @@ index.html
 ├── CSS               base → login → dashboard → components → responsive → theme
 └── app.js             entry point dan penghubung event
     ├── shared.js      state, API, ikon, error, dan helper
-    ├── login.js / register.js
+    ├── login.js             login dan bantuan lupa password
     ├── dashboard.js / dashboard-view.js
     ├── laptop-actions.js
     ├── user-actions.js  form akun admin dan pilihan role dari API
@@ -43,7 +43,7 @@ index.html
 | --- | --- |
 | Dasar | [Gambaran frontend](01-gambaran-frontend.md) · [Sintaks dasar](02-sintaks-dasar.md) · [HTML](html/struktur-halaman.md) |
 | CSS | [Indeks CSS](css/README.md) · [base.css](css/base.md) · [login.css](css/login.md) · [dashboard.css](css/dashboard.md) · [components.css](css/components.md) · [responsive.css](css/responsive.md) · [theme.css](css/theme.md) |
-| JavaScript | [Indeks JavaScript](js/README.md) · [app.js](js/app.md) · [shared.js](js/shared.md) · [theme-init.js](js/theme-init.md) · [theme.js](js/theme.md) · [login.js](js/login.md) · [register.js](js/register.md) · [dashboard.js](js/dashboard.md) · [dashboard-view.js](js/dashboard-view.md) · [user-actions.js](js/user-actions.md) · [sidebar.js](js/sidebar.md) · [laptop-actions.js](js/laptop-actions.md) |
+| JavaScript | [Indeks JavaScript](js/README.md) · [app.js](js/app.md) · [shared.js](js/shared.md) · [theme-init.js](js/theme-init.md) · [theme.js](js/theme.md) · [login.js](js/login.md) · [dashboard.js](js/dashboard.md) · [dashboard-view.js](js/dashboard-view.md) · [user-actions.js](js/user-actions.md) · [sidebar.js](js/sidebar.md) · [laptop-actions.js](js/laptop-actions.md) |
 
 ## Cara membaca catatan
 

@@ -16,7 +16,7 @@ File ini mendaftarkan kelompok handler berdasarkan fitur. Implementasi request b
 ```text
 handlers
 ├── auth.rs    → facade handler akun
-├── auth/      → login, registrasi, sesi, admin, payload, validasi bersama
+├── auth/      → login, sesi, admin, payload, validasi bersama
 ├── system.rs  → health check HTTP
 └── laptops/   → CRUD inventaris
 ```
@@ -24,13 +24,13 @@ handlers
 ## Penjelasan kode
 
 - `//!` mendeskripsikan modul dan memberi tautan ke catatan ini.
-- `pub mod auth;` membuat registrasi, login, pemeriksaan identitas, dan logout tersedia melalui `handlers::auth`.
+- `pub mod auth;` membuat login, pemeriksaan identitas, dan logout tersedia melalui `handlers::auth`.
 - `pub mod laptops;` mengelompokkan operasi CRUD pada `handlers::laptops`.
 - `pub mod system;` menyediakan pemeriksaan server melalui `handlers::system`.
 - `auth.rs` mendaftarkan modul handler akun dan mengekspor fungsi per fitur melalui `handlers::auth`.
 - `pub use ...;` mempertahankan jalur lama seperti `handlers::masuk`; router endpoint memakai jalur fitur yang lebih jelas.
 
-Rust mencari `auth.rs` dan `system.rs` di folder `handlers/`, serta `laptops/mod.rs` untuk modul laptop. Submodul `auth/` memisahkan login, registrasi, sesi, admin, payload, dan validasi username bersama.
+Rust mencari `auth.rs` dan `system.rs` di folder `handlers/`, serta `laptops/mod.rs` untuk modul laptop. Submodul `auth/` memisahkan login, sesi, admin, payload, dan validasi username bersama.
 
 Detail fungsi ada pada [auth](auth.md), [system](system.md), dan [operasi laptop](laptops/mod.md).
 

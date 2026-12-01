@@ -50,14 +50,6 @@ client menerima status HTTP + JSON
 ## Alur login session
 
 ```text
-POST /api/auth/register + username/password
-  -> validasi username dan password
-  -> auth service membuat akun baru di users
-  -> username duplikat: 409; berhasil: 201 Created
-  -> pengguna login terpisah untuk membuat session
-```
-
-```text
 POST /api/auth/login + username/password
   -> handler login memeriksa input
   -> auth service mencari password username di users
@@ -81,7 +73,6 @@ JWT berlaku satu jam sejak login dan diterima selama signature, expiry, dan regi
 | ID valid tetapi laptop tidak ada | Repository memberi `None` atau `false`. | `ApiError::NotFound` -> 404 JSON error. |
 | Koneksi/query database gagal | SQLx | `ApiError::Database` -> 500 JSON error; detail dicetak di server. |
 | Kredensial login salah atau tidak ada session/JWT valid | `auth` handler/middleware | 401 JSON error. |
-| Username registrasi sudah dipakai | Auth handler menerima `false` dari insert. | 409 `Conflict`. |
 | Role tidak diizinkan untuk endpoint | Middleware role | 403 `Forbidden`. |
 | Penyimpanan atau pembacaan session gagal | `auth` handler/middleware | 500 JSON error; detail dicatat di server. |
 | JSON request/path tidak sesuai tipe | Extractor Axum | Axum menghentikan request sebelum handler. |

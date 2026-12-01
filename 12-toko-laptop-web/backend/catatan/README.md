@@ -1,6 +1,6 @@
 # Pusat Catatan Belajar
 
-> **Navigasi:** [README proyek](../README.md) · [Dokumentasi API](../endpoin.md) · [Panduan `curl`](curl.md) · [Panduan Postman](postman.md)
+> **Navigasi:** [README proyek](../README.md) · [Panduan presentasi](../../PRESENTASI.md) · [Dokumentasi API](../endpoin.md) · [Panduan `curl`](curl.md) · [Panduan Postman](postman.md)
 
 ![Ilustrasi: Pilih jalur belajar](ilustrasi/halaman/04-README.svg "Pilih jalur belajar")
 

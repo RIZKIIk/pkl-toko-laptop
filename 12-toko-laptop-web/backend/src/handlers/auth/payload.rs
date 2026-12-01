@@ -1,7 +1,7 @@
 //! Bentuk body JSON untuk endpoint autentikasi dan akun.
 use serde::Deserialize;
 
-/// Kredensial login dan registrasi publik.
+/// Kredensial login.
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct CredentialsPayload {
@@ -11,9 +11,6 @@ pub struct CredentialsPayload {
 
 /// Payload endpoint login.
 pub type LoginPayload = CredentialsPayload;
-
-/// Payload endpoint registrasi.
-pub type RegisterPayload = CredentialsPayload;
 
 /// Body JSON untuk membuat akun buyer atau restocker oleh admin.
 #[derive(Deserialize)]

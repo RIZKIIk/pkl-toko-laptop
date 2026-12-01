@@ -75,5 +75,5 @@ try {
 }
 ```
 
-`JSON.stringify(object)` mengubah object JavaScript menjadi teks JSON untuk dikirim ke backend. `new URLSearchParams(location.search)` membaca query string seperti `?registered=1`.
+`JSON.stringify(object)` mengubah object JavaScript menjadi teks JSON untuk dikirim ke backend. `new URLSearchParams(location.search)` membaca query string seperti `?session=expired`.
 

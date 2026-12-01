@@ -195,20 +195,12 @@ function renderAppShell(pageTitle, page, content) {
         ${isMobile ? "inert" : ""}
       >
         <div class="sidebar-header">
-          <button
-            class="sidebar-brand-toggle"
-            type="button"
-            data-action="sidebar-toggle"
-            aria-controls="sidebar"
-            aria-expanded="${toggleExpanded}"
-            aria-label="${toggleLabel}"
-            title="${toggleLabel}"
-          >
+          <div class="sidebar-brand-slot">
             <span class="brand">
               <span class="brand-mark">${icons.laptop}</span>
               <span class="brand-name">Laptop<span class="brand-accent">Ku</span></span>
             </span>
-          </button><button
+          </div><button
             class="sidebar-dismiss"
             type="button"
             data-action="menu-close"
@@ -216,6 +208,21 @@ function renderAppShell(pageTitle, page, content) {
             title="Tutup menu"
           >
             ${icons.close}
+          </button>
+        </div>
+        <div class="sidebar-toggle-row">
+          <button
+            class="sidebar-edge-toggle"
+            type="button"
+            data-action="sidebar-edge-toggle"
+            aria-controls="sidebar"
+            aria-expanded="${toggleExpanded}"
+            aria-label="${toggleLabel}"
+            title="${toggleLabel}"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="${state.sidebarCollapsed ? "m9 18 6-6-6-6" : "m15 18-6-6 6-6"}" />
+            </svg>
           </button>
         </div>
         <p class="sidebar-label">Menu utama</p>
@@ -255,16 +262,27 @@ function renderAppShell(pageTitle, page, content) {
           </a>
           ${user.role === "admin"
             ? html`<a
-                class="nav-link${page === "users" ? " active" : ""}"
-                href="/dashboard/users/new"
-                data-action="nav-create-user"
-                aria-label="Tambah akun"
-                ${page === "users" ? 'aria-current="page"' : ""}
-                title="Tambah akun"
-              >
-                <span class="nav-icon">${icons.plus}</span>
-                <span class="nav-label">Tambah akun</span>
-              </a>`
+                  class="nav-link${page === "manage-users" ? " active" : ""}"
+                  href="/dashboard/users"
+                  data-action="nav-manage-users"
+                  aria-label="Kelola akun"
+                  ${page === "manage-users" ? 'aria-current="page"' : ""}
+                  title="Kelola akun"
+                >
+                  <span class="nav-icon">${icons.users}</span>
+                  <span class="nav-label">Kelola akun</span>
+                </a>
+                <a
+                  class="nav-link${page === "users" ? " active" : ""}"
+                  href="/dashboard/users/new"
+                  data-action="nav-create-user"
+                  aria-label="Tambah akun"
+                  ${page === "users" ? 'aria-current="page"' : ""}
+                  title="Tambah akun"
+                >
+                  <span class="nav-icon">${icons.plus}</span>
+                  <span class="nav-label">Tambah akun</span>
+                </a>`
             : ""}
         </nav>
         <div class="sidebar-bottom">
@@ -512,6 +530,111 @@ export function renderCreateUserPage(roles, errorMessage = "") {
     </section>`;
 
   renderAppShell("Tambah akun", "users", content);
+}
+
+// Menampilkan semua akun dan membuka kontrol filter serta ubah role admin.
+export function renderAdminUsersPage(users, roles, errorMessage = "") {
+  document.title = "Kelola akun · LaptopKu";
+  const userRows = users
+    .map((user) => {
+      const isCurrentUser = Number(user.id) === Number(state.user.id);
+      const initial = (user.username || "U").trim().charAt(0).toUpperCase();
+      const roleControl = user.role === "admin"
+        ? html`<span class="admin-user-role-note">Diatur dari konfigurasi server</span>`
+        : isCurrentUser
+          ? html`<span class="admin-user-role-note">Role akun aktif tidak dapat diubah</span>`
+          : html`<select
+              class="tool-select admin-user-role-select"
+              data-action="admin-user-role"
+              data-username="${esc(user.username)}"
+              data-current-role="${esc(user.role)}"
+              aria-label="Ubah role ${esc(user.username)}"
+            >
+              ${roles
+                .map(
+                  (role) =>
+                    html`<option value="${esc(role.value)}" ${role.value === user.role ? "selected" : ""}>${esc(role.label)}</option>`,
+                )
+                .join("")}
+            </select>`;
+
+      return html`<li
+        class="admin-user-row"
+        data-admin-user-row
+        data-username="${esc(user.username.toLocaleLowerCase())}"
+        data-role="${esc(user.role)}"
+      >
+        <div class="admin-user-identity">
+          <span class="admin-user-avatar">${esc(initial)}</span>
+          <span class="admin-user-copy">
+            <strong>${esc(user.username)}</strong>
+            <small>ID akun · #${esc(user.id)}</small>
+          </span>
+        </div>
+        <div class="admin-user-current-role">
+          <span class="admin-user-mobile-label">Role saat ini</span>
+          <span class="role-badge ${esc(user.role)}">${esc(roleName(user.role))}</span>
+        </div>
+        <div class="admin-user-role-control">
+          <span class="admin-user-mobile-label">Ubah role</span>
+          ${roleControl}
+        </div>
+      </li>`;
+    })
+    .join("");
+  const content = html`<div class="welcome-row admin-users-welcome">
+      <div>
+        <p class="eyebrow eyebrow-compact">Pengelolaan pengguna</p>
+        <h1>Kelola akun</h1>
+        <p>Lihat semua user, cari akun, dan atur role langsung dari sini.</p>
+      </div>
+      <a class="primary-button" href="/dashboard/users/new">
+        ${icons.plus}<span>Tambah akun</span>
+      </a>
+    </div>
+    <section class="inventory-panel admin-users-panel" aria-labelledby="admin-users-title">
+      <div class="panel-heading admin-users-heading">
+        <div>
+          <h2 id="admin-users-title">Daftar pengguna</h2>
+          <p>${errorMessage
+            ? "Daftar akun belum dapat dimuat."
+            : `${users.length} akun terdaftar · Perubahan role tersimpan otomatis`}</p>
+        </div>
+      </div>
+      ${errorMessage
+        ? html`<div class="admin-users-error" role="alert">
+            <p>${esc(errorMessage)}</p>
+            <a class="secondary-button" href="/dashboard/users">Coba lagi</a>
+          </div>`
+        : html`<div class="admin-user-toolbar">
+            <label class="search-box admin-user-search">
+              ${icons.search}
+              <input id="admin-user-search" type="search" aria-label="Cari berdasarkan username" placeholder="Cari username..." autocomplete="off" />
+            </label>
+            <label class="admin-user-filter">
+              <span>Role</span>
+              <select class="tool-select" id="admin-user-filter">
+                <option value="all">Semua role</option>
+                <option value="admin">Admin</option>
+                <option value="buyer">Pembeli</option>
+                <option value="restocker">Petugas stok</option>
+              </select>
+            </label>
+          </div>
+          <ul class="admin-user-list" id="admin-user-list" aria-label="Daftar pengguna">
+            ${userRows}
+          </ul>
+          <div class="admin-users-empty" id="admin-users-empty" hidden>
+            <strong>Tidak ada akun yang cocok</strong>
+            <span>Coba kata kunci atau filter role yang berbeda.</span>
+          </div>
+          <div class="admin-users-footer" role="status" aria-live="polite">
+            <span id="admin-users-count">Menampilkan ${users.length} akun</span>
+            <span>Role admin dikelola melalui konfigurasi server</span>
+          </div>`}
+    </section>`;
+
+  renderAppShell("Kelola akun", "manage-users", content);
 }
 
 // Menampilkan identitas akun dan aksesnya untuk semua role pengguna.
