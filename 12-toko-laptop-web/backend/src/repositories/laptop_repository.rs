@@ -1,5 +1,5 @@
 //! Query PostgreSQL untuk membaca, membuat, mengubah, dan menghapus laptop.
-//! Catatan: [Buka penjelasan](../../catatan/rust/repositories/laptop-repository.md)
+// Catatan: file:///home/rizki/projects/Rust/tugas/PKL/12-toko-laptop-web/catatan/backend/rust/repositories/laptop-repository.md
 use crate::models::{CreateLaptopPayload, Laptop, PurchaseReceipt, UpdateLaptopPayload};
 use sqlx::{PgPool, Postgres, Transaction};
 

@@ -1,5 +1,5 @@
 //! Handler untuk membaca daftar atau satu laptop.
-//! Catatan: [Buka penjelasan](../../../catatan/rust/handlers/laptops/read.md)
+// Catatan: file:///home/rizki/projects/Rust/tugas/PKL/12-toko-laptop-web/catatan/backend/rust/handlers/laptops/read.md
 use axum::{
     Json,
     extract::{Path, State},

@@ -1,5 +1,5 @@
 //! Middleware autentikasi dan otorisasi request menggunakan JWT atau session.
-//! Catatan: [Buka penjelasan](../../catatan/rust/auth/middleware.md)
+// Catatan: file:///home/rizki/projects/Rust/tugas/PKL/12-toko-laptop-web/catatan/backend/rust/auth/middleware.md
 use axum::{
     extract::{Extension, Request, State},
     http::StatusCode,

@@ -1,5 +1,5 @@
 //! Validasi ID dan payload laptop sebelum data masuk ke repository.
-//! Catatan: [Buka penjelasan](../../catatan/rust/validation/mod.md)
+// Catatan: file:///home/rizki/projects/Rust/tugas/PKL/12-toko-laptop-web/catatan/backend/rust/validation/mod.md
 mod create;
 mod id;
 mod text;

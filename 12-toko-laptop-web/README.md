@@ -2,32 +2,34 @@
 
 Website toko laptop LaptopKu dengan backend Rust dan frontend web. Struktur proyek dipisah agar source, konfigurasi, database, dan catatan belajar mudah ditemukan.
 
-> **Mau melihat demo atau menyiapkan presentasi?** Mulai dari [Panduan Presentasi](PRESENTASI.md). Untuk memahami implementasi, ikuti urutan **README ini → gambaran backend/frontend → alur kerja → source per modul**.
+Untuk memahami implementasi, ikuti urutan **README ini → gambaran backend/frontend → alur kerja → source per modul**.
 
 ## Struktur proyek
 
 ```text
 12-toko-laptop-web/
-├── backend/       # API Rust, konfigurasi, database, Postman, dan catatan backend
+├── backend/       # API Rust, konfigurasi, database, dan Postman
 ├── frontend/
 │   ├── css/       # Style halaman akun, dashboard, komponen, tema, dan responsive
 │   ├── images/    # Ilustrasi SVG frontend
 │   ├── js/        # Modul API, akun, tema, sidebar, dashboard, dan aksi produk
-│   └── catatan/   # Dokumentasi modular HTML, CSS, JavaScript, dan sintaks frontend
+└── catatan/
+    ├── backend/   # Dokumentasi backend Rust, API, database, dan alur aplikasi
+    └── frontend/  # Dokumentasi HTML, CSS, JavaScript, dan UI frontend
 ├── start-containers.sh  # Menyalakan Redis, PostgreSQL, dan RedisInsight
-├── PRESENTASI.md
 ├── flow_toko_laptop.drawio
 └── README.md
 ```
 
 - [Backend README](backend/README.md) — setup PostgreSQL, konfigurasi, endpoint, dan cara menjalankan server.
-- [Catatan backend](backend/catatan/README.md) — panduan belajar dari alur aplikasi sampai penjelasan source.
-- [Catatan frontend](frontend/catatan/README.md) — panduan modular HTML, CSS, JavaScript, dan alur UI LaptopKu.
+- [Catatan backend](catatan/backend/README.md) — panduan belajar dari alur aplikasi sampai penjelasan source.
+- [Catatan frontend](catatan/frontend/README.md) — panduan modular HTML, CSS, JavaScript, dan alur UI LaptopKu.
 - [Dokumentasi endpoint](backend/endpoin.md) — request, response, dan aturan akses API.
 - [Flowchart aplikasi](flow_toko_laptop.drawio)
-- [Panduan presentasi dan demo](PRESENTASI.md)
 
-Di dalam `frontend/js`, `shared.js` menyediakan API dan helper umum. `login.js` menangani masuk dan bantuan lupa password, sedangkan `user-actions.js` menyediakan pembuatan akun ber-role yang hanya dapat dilakukan admin. `theme.js` mengatur mode terang/gelap, `sidebar.js` mengatur navigasi yang bisa diciutkan, `dashboard-view.js` membentuk halaman toko, dan `laptop-actions.js` menangani produk serta pembelian.
+Frontend dibagi berdasarkan tanggung jawab: `app.js` memilih halaman dan menangani aksi global; `shared.js` menyediakan state dan API, sedangkan ikon berada di `icons.js`. `login.js` dan `auth-pages.js` merender halaman autentikasi. `dashboard.js` memuat session dan data, `dashboard-view.js` merender ringkasan, `inventory-view.js` membentuk katalog, dan `dashboard-shell.js` menyediakan kerangka navigasi. Aksi produk, akun, dan profil berada di `laptop-actions.js`, `user-actions.js`, serta `profile-actions.js`.
+
+CSS mengikuti pembagian area yang sama: `layout.css` untuk shell dasar, `dashboard-summary.css` untuk ringkasan, `dashboard.css` untuk katalog, dan stylesheet terpisah untuk profil, akun, autentikasi, layar kecil, serta tema. Daftar aset frontend yang boleh diakses browser tercatat di `backend/src/endpoin/assets.rs`.
 
 Backend memakai Redis untuk session. Redis dijalankan dari `backend/compose.yaml`, sedangkan data session dan expiry-nya dikelola oleh `tower-sessions`.
 

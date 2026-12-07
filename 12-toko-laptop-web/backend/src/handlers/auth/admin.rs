@@ -1,3 +1,4 @@
+// Catatan: file:///home/rizki/projects/Rust/tugas/PKL/12-toko-laptop-web/catatan/backend/rust/handlers/auth-modules.md
 //! Handler administrasi akun dan role pengguna.
 use axum::{
     Json,
@@ -137,6 +138,61 @@ pub async fn ubah_peran_pengguna(
             response::respons_gagal(
                 StatusCode::INTERNAL_SERVER_ERROR,
                 "Terjadi kesalahan saat mengubah role pengguna",
+            )
+        }
+    }
+}
+
+/// Menghapus akun buyer/restocker setelah memeriksa akun aktif dan target role.
+pub async fn hapus_pengguna(
+    State(pool): State<PgPool>,
+    Extension(identity): Extension<AuthIdentity>,
+    Path(username): Path<String>,
+) -> Response {
+    let username = match validasi_nama_pengguna(&username) {
+        Ok(username) => username,
+        Err(message) => return response::respons_gagal(StatusCode::BAD_REQUEST, message),
+    };
+
+    let target = match user_repository::cari_identitas_pengguna_berdasarkan_nama(&pool, username)
+        .await
+    {
+        Ok(Some(target)) => target,
+        Ok(None) => return response::respons_gagal(StatusCode::NOT_FOUND, "Akun tidak ditemukan"),
+        Err(error) => {
+            eprintln!("Gagal memeriksa akun sebelum penghapusan: {error}");
+            return response::respons_gagal(
+                StatusCode::INTERNAL_SERVER_ERROR,
+                "Terjadi kesalahan saat memeriksa akun",
+            );
+        }
+    };
+
+    if target.0 == identity.user_id {
+        return response::respons_gagal(
+            StatusCode::BAD_REQUEST,
+            "Akun yang sedang digunakan tidak dapat dihapus",
+        );
+    }
+    if target.1 == UserRole::Admin {
+        return response::respons_gagal(
+            StatusCode::BAD_REQUEST,
+            "Akun admin tidak dapat dihapus dari halaman ini",
+        );
+    }
+
+    match user_repository::hapus_pengguna(&pool, target.0, identity.user_id).await {
+        Ok(true) => response::respons_berhasil(json!({
+            "status": "success",
+            "message": "Akun berhasil dihapus",
+            "data": { "id": target.0, "username": username }
+        })),
+        Ok(false) => response::respons_gagal(StatusCode::NOT_FOUND, "Akun tidak ditemukan"),
+        Err(error) => {
+            eprintln!("Gagal menghapus akun pengguna: {error}");
+            response::respons_gagal(
+                StatusCode::INTERNAL_SERVER_ERROR,
+                "Terjadi kesalahan saat menghapus akun",
             )
         }
     }

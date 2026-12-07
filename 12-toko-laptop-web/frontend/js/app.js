@@ -1,10 +1,13 @@
+// Catatan: file:///home/rizki/projects/Rust/tugas/PKL/12-toko-laptop-web/catatan/frontend/js/app.md
 // Titik masuk browser untuk memilih halaman dan menghubungkan aksi UI.
 import { api, app, dialog, reportError, saveToken, state } from "./shared.js";
-import { renderForgotPassword, renderLogin } from "./login.js";
+import { renderLogin } from "./login.js";
+import { renderForgotPassword, renderRegister } from "./auth-pages.js";
 import { initSidebarControls } from "./sidebar.js";
+import { initProfileActions } from "./profile-actions.js";
 import { toggleTheme } from "./theme.js";
 import { openDashboard, refreshDashboard } from "./dashboard.js";
-import { inventoryMarkup } from "./dashboard-view.js";
+import { inventoryMarkup } from "./inventory-view.js";
 import {
   deleteLaptop,
   openBuy,
@@ -36,6 +39,7 @@ function closeProfileMenu(restoreFocus = false) {
 }
 
 initSidebarControls();
+initProfileActions();
 
 // Dialog berada di luar #app, jadi seluruh aksi tombol didelegasikan ke document.
 document.addEventListener("click", (event) => {
@@ -116,4 +120,5 @@ if (
 )
   openDashboard();
 else if (location.pathname === "/forgot-password") renderForgotPassword();
+else if (location.pathname === "/register") renderRegister();
 else renderLogin();

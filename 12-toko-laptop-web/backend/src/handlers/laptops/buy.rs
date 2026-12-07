@@ -1,3 +1,4 @@
+// Catatan: file:///home/rizki/projects/Rust/tugas/PKL/12-toko-laptop-web/catatan/backend/rust/handlers/laptops/buy.md
 use axum::{
     Json,
     extract::{Path, State},

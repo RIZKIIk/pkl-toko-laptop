@@ -1,0 +1,43 @@
+/* Catatan: file:///home/rizki/projects/Rust/tugas/PKL/12-toko-laptop-web/catatan/frontend/css/responsive.md */
+/* Breakpoint untuk halaman profil. */
+@media (max-width: 620px) {
+  .profile-overview-head {
+    min-height: 0;
+    padding: 20px;
+    flex-wrap: wrap;
+    gap: 13px;
+  }
+  .profile-avatar {
+    width: 56px;
+    height: 56px;
+    font-size: 20px;
+  }
+  .profile-role-group {
+    margin-left: auto;
+  }
+  .profile-details-grid {
+    padding: 14px;
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+  .profile-access-detail {
+    grid-column: auto;
+  }
+  .profile-settings-body {
+    padding: 17px;
+  }
+  .profile-form-actions .primary-button {
+    width: 100%;
+  }
+  .profile-section-heading {
+    min-height: 0;
+    padding: 17px;
+  }
+  .profile-password-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .profile-password-fields .field:first-child {
+    grid-column: auto;
+  }
+}
+

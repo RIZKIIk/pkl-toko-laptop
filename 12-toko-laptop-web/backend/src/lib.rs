@@ -1,5 +1,5 @@
 //! Modul backend Toko Laptop App yang dipakai oleh server.
-//! Catatan: [Buka penjelasan](../catatan/rust/lib.md)
+// Catatan: file:///home/rizki/projects/Rust/tugas/PKL/12-toko-laptop-web/catatan/backend/rust/lib.md
 pub mod auth;
 pub mod config;
 pub mod database;

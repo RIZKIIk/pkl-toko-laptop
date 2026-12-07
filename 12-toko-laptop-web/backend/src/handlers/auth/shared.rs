@@ -1,3 +1,4 @@
+// Catatan: file:///home/rizki/projects/Rust/tugas/PKL/12-toko-laptop-web/catatan/backend/rust/handlers/auth-modules.md
 //! Aturan input yang dipakai bersama oleh endpoint akun.
 
 /// Membersihkan username dan memastikan sesuai batas kolom database.

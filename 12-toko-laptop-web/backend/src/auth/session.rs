@@ -1,5 +1,5 @@
 //! Helper untuk membuat, membaca, dan menghapus session login.
-//! Catatan: [Buka penjelasan](../../catatan/rust/auth/session.md)
+// Catatan: file:///home/rizki/projects/Rust/tugas/PKL/12-toko-laptop-web/catatan/backend/rust/auth/session.md
 use tower_sessions::Session;
 
 /// Nama key yang menyimpan username di dalam session server-side.

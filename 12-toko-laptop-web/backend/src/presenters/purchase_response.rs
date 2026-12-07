@@ -1,3 +1,4 @@
+// Catatan: file:///home/rizki/projects/Rust/tugas/PKL/12-toko-laptop-web/catatan/backend/rust/presenters/purchase-response.md
 //! Presenter untuk snapshot struk transaksi pembelian simulasi.
 use crate::models::PurchaseReceipt;
 use serde_json::{Value, json};

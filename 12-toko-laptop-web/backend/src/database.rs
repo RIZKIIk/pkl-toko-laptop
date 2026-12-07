@@ -1,3 +1,4 @@
+// Catatan: file:///home/rizki/projects/Rust/tugas/PKL/12-toko-laptop-web/catatan/backend/rust/database.md
 //! Menjalankan migrasi skema PostgreSQL sebelum server menerima request.
 use std::error::Error;
 

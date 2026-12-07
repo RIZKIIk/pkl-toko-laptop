@@ -1,5 +1,5 @@
 //! Mengubah model laptop menjadi array atau object JSON response.
-//! Catatan: [Buka penjelasan](../../catatan/rust/presenters/laptop-response.md)
+// Catatan: file:///home/rizki/projects/Rust/tugas/PKL/12-toko-laptop-web/catatan/backend/rust/presenters/laptop-response.md
 use crate::models::Laptop;
 use serde_json::{Value, json};
 

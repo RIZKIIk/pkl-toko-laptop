@@ -1,3 +1,4 @@
+// Catatan: file:///home/rizki/projects/Rust/tugas/PKL/12-toko-laptop-web/catatan/backend/rust/models/purchase.md
 //! Snapshot transaksi simulasi yang dipakai untuk membentuk struk pembelian.
 use sqlx::FromRow;
 

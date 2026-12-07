@@ -1,3 +1,4 @@
+// Catatan: file:///home/rizki/projects/Rust/tugas/PKL/12-toko-laptop-web/catatan/frontend/js/login.md
 // Halaman login dan pengiriman kredensial ke backend.
 import { ApiError, api, app, brand, html, icons, saveToken } from "./shared.js";
 import { themeToggleMarkup } from "./theme.js";
@@ -117,8 +118,10 @@ export function renderLogin() {
           </button>
         </form>
         <p class="login-help">
-          Akun baru dibuat oleh admin.
           <a class="auth-link" href="/forgot-password">Lupa password?</a>
+          <br />
+          Belum punya akun?
+          <a class="auth-link" href="/register">Daftar</a>
         </p>
       </section>
     </div>
@@ -181,52 +184,5 @@ export function renderLogin() {
   });
 }
 
-// Menjelaskan pemulihan akun yang dikelola admin karena akun tidak memakai email.
-export function renderForgotPassword() {
-  document.title = "Lupa password · LaptopKu";
-  app.innerHTML = html`<section class="login-page">
-    <div class="login-shell">
-      <aside class="login-aside">
-        ${brand()}
-        <div class="login-promo">
-          <p class="eyebrow">Bantuan akun</p>
-          <h1>Butuh bantuan masuk ke Laptop<span>Ku</span>?</h1>
-          <p>Admin toko dapat membantu memulihkan akses ke akunmu.</p>
-          <div class="login-art" aria-hidden="true">
-            <img
-              class="login-illustration"
-              src="/assets/images/laptopku-hero.svg"
-              width="560"
-              height="300"
-              alt=""
-            />
-          </div>
-        </div>
-        <div class="login-foot">
-          © ${new Date().getFullYear()} LaptopKu · Toko laptop
-        </div>
-      </aside>
-      <section class="login-form-side">
-        <div class="auth-top">
-          ${brand("mobile-brand")}${themeToggleMarkup()}
-        </div>
-        <p class="eyebrow">Pemulihan akun</p>
-        <h2>Lupa password?</h2>
-        <p class="form-intro">
-          Akun LaptopKu dibuat oleh admin dan tidak menggunakan email untuk
-          pemulihan password.
-        </p>
-        <div class="recovery-note" role="note">
-          <strong>Reset password melalui admin</strong>
-          <p>
-            Reset otomatis belum tersedia karena akun tidak terhubung ke email
-            pemulihan. Hubungi admin toko untuk meminta bantuan.
-          </p>
-        </div>
-        <a class="primary-button login-submit recovery-back" href="/login">
-          Kembali ke login <span aria-hidden="true">→</span>
-        </a>
-      </section>
-    </div>
-  </section>`;
-}
+// Menampilkan tampilan pemulihan akun sesuai desain, dengan arahan yang sesuai
+// kemampuan backend saat ini.

@@ -1,5 +1,5 @@
 //! Model dan payload request yang digunakan bersama oleh lapisan backend.
-//! Catatan: [Buka penjelasan](../../catatan/rust/models/mod.md)
+// Catatan: file:///home/rizki/projects/Rust/tugas/PKL/12-toko-laptop-web/catatan/backend/rust/models/mod.md
 pub mod laptop;
 pub mod purchase;
 

@@ -1,5 +1,5 @@
 //! Validasi payload parsial untuk perubahan laptop.
-//! Catatan: [Buka penjelasan](../../catatan/rust/validation/update.md)
+// Catatan: file:///home/rizki/projects/Rust/tugas/PKL/12-toko-laptop-web/catatan/backend/rust/validation/update.md
 use crate::{error::ApiError, models::UpdateLaptopPayload};
 
 use super::text::validasi_teks;

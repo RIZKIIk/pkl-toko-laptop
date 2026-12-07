@@ -1,5 +1,5 @@
 //! Normalisasi dan validasi umum untuk field teks.
-//! Catatan: [Buka penjelasan](../../catatan/rust/validation/text.md)
+// Catatan: file:///home/rizki/projects/Rust/tugas/PKL/12-toko-laptop-web/catatan/backend/rust/validation/text.md
 use crate::error::ApiError;
 
 /// Menghapus spasi pinggir lalu memeriksa teks kosong dan batas karakter.

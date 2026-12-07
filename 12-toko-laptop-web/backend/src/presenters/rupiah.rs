@@ -1,5 +1,5 @@
 //! Memformat angka harga menjadi teks Rupiah untuk response API.
-//! Catatan: [Buka penjelasan](../../catatan/rust/presenters/rupiah.md)
+// Catatan: file:///home/rizki/projects/Rust/tugas/PKL/12-toko-laptop-web/catatan/backend/rust/presenters/rupiah.md
 /// Memformat Rupiah dengan pemisah ribuan titik.
 pub fn formatkan_rupiah(nilai: i64) -> String {
     let tanda = if nilai < 0 { "-" } else { "" };

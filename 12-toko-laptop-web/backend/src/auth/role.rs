@@ -1,3 +1,4 @@
+// Catatan: file:///home/rizki/projects/Rust/tugas/PKL/12-toko-laptop-web/catatan/backend/rust/auth/internal.md
 use std::{fmt, str::FromStr};
 
 use axum::http::Method;
@@ -43,6 +44,9 @@ impl UserRole {
 
     pub fn boleh_mengakses(self, method: &Method, path: &str) -> bool {
         if matches!(path, "/api/auth/session" | "/api/auth/logout") {
+            return true;
+        }
+        if *method == Method::PATCH && matches!(path, "/api/auth/profile" | "/api/auth/password") {
             return true;
         }
 

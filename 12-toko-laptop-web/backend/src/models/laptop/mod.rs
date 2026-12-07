@@ -1,5 +1,5 @@
 //! Bentuk data laptop untuk hasil query dan body request API.
-//! Catatan: [Buka penjelasan](../../../catatan/rust/models/laptop/mod.md)
+// Catatan: file:///home/rizki/projects/Rust/tugas/PKL/12-toko-laptop-web/catatan/backend/rust/models/laptop/mod.md
 mod create_payload;
 mod entity;
 mod update_payload;

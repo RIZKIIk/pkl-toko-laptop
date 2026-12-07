@@ -1,4 +1,5 @@
-//! Use case pembuatan akun admin, verifikasi, dan sinkronisasi akun.
+// Catatan: file:///home/rizki/projects/Rust/tugas/PKL/12-toko-laptop-web/catatan/backend/rust/auth/internal.md
+//! Use case seed akun admin awal, verifikasi, dan perubahan akun.
 use std::error::Error;
 
 use sqlx::PgPool;
@@ -7,14 +8,13 @@ use crate::repositories::user_repository;
 
 use super::{password::buat_hash_kata_sandi, role::UserRole};
 
-/// Menambahkan atau memperbarui akun admin dari environment dengan hash Argon2id.
+/// Membuat akun admin awal dari environment jika database belum memiliki admin.
 pub async fn siapkan_pengguna_admin(
     pool: &PgPool,
     username: &str,
     password: &str,
 ) -> Result<(), Box<dyn Error + Send + Sync>> {
-    if verifikasi_kredensial(pool, username, password).await? {
-        user_repository::ubah_peran_pengguna(pool, username, UserRole::Admin).await?;
+    if user_repository::ada_pengguna_admin(pool).await? {
         return Ok(());
     }
 
@@ -68,4 +68,20 @@ pub async fn ubah_peran_pengguna(
     role: UserRole,
 ) -> Result<bool, sqlx::Error> {
     user_repository::ubah_peran_pengguna(pool, username, role).await
+}
+
+/// Memeriksa password lama lalu menyimpan hash Argon2id password baru.
+pub async fn ubah_kata_sandi(
+    pool: &PgPool,
+    user_id: i64,
+    username: &str,
+    password_lama: &str,
+    password_baru: &str,
+) -> Result<bool, Box<dyn Error + Send + Sync>> {
+    if !verifikasi_kredensial(pool, username, password_lama).await? {
+        return Ok(false);
+    }
+
+    let password_hash = buat_hash_kata_sandi(password_baru).await?;
+    Ok(user_repository::ubah_hash_kata_sandi(pool, user_id, &password_hash).await?)
 }

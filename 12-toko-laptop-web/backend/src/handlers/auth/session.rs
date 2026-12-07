@@ -1,3 +1,4 @@
+// Catatan: file:///home/rizki/projects/Rust/tugas/PKL/12-toko-laptop-web/catatan/backend/rust/handlers/auth-modules.md
 //! Handler untuk membaca dan menghapus sesi autentikasi.
 use axum::{Extension, http::StatusCode, response::Response};
 use serde_json::json;

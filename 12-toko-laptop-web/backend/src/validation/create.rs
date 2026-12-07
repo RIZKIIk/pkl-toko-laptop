@@ -1,5 +1,5 @@
 //! Validasi payload lengkap untuk pembuatan laptop.
-//! Catatan: [Buka penjelasan](../../catatan/rust/validation/create.md)
+// Catatan: file:///home/rizki/projects/Rust/tugas/PKL/12-toko-laptop-web/catatan/backend/rust/validation/create.md
 use crate::{error::ApiError, models::CreateLaptopPayload};
 
 use super::text::validasi_teks;

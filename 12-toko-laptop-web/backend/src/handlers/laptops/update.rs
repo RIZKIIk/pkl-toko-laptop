@@ -1,5 +1,5 @@
 //! Handler untuk memperbarui sebagian field laptop.
-//! Catatan: [Buka penjelasan](../../../catatan/rust/handlers/laptops/update.md)
+// Catatan: file:///home/rizki/projects/Rust/tugas/PKL/12-toko-laptop-web/catatan/backend/rust/handlers/laptops/update.md
 use axum::{
     Extension, Json,
     extract::{Path, State},

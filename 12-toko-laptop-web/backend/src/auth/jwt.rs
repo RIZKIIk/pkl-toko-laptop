@@ -1,5 +1,5 @@
 //! Pembuatan dan verifikasi access token JWT menggunakan HMAC-SHA256.
-//! Catatan: [Buka penjelasan](../../catatan/rust/auth/jwt.md)
+// Catatan: file:///home/rizki/projects/Rust/tugas/PKL/12-toko-laptop-web/catatan/backend/rust/auth/jwt.md
 use std::{
     sync::Arc,
     time::{SystemTime, UNIX_EPOCH},

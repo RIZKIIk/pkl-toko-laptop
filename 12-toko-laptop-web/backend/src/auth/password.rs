@@ -1,3 +1,4 @@
+// Catatan: file:///home/rizki/projects/Rust/tugas/PKL/12-toko-laptop-web/catatan/backend/rust/auth/internal.md
 //! Hash dan verifikasi password memakai Argon2id.
 use argon2::{
     Argon2,

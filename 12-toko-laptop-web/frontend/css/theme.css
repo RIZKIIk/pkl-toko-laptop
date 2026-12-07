@@ -1,3 +1,4 @@
+/* Catatan: file:///home/rizki/projects/Rust/tugas/PKL/12-toko-laptop-web/catatan/frontend/css/theme.md */
 /* Warna gelap menjaga kontras teks, kontrol, dan kartu di semua halaman. */
 :root[data-theme="dark"] {
   color-scheme: dark;
@@ -50,10 +51,26 @@
   border-color: var(--line);
   background: var(--surface-muted);
 }
+:root[data-theme="dark"] .profile-section-icon {
+  border-color: #66582e;
+  color: #f3d779;
+  background: #342f22;
+}
+:root[data-theme="dark"] .profile-security-icon {
+  border-color: #365b45;
+  color: #a4e0b8;
+  background: #20382c;
+}
 :root[data-theme="dark"] .account-menu-logout:hover {
   background: #382725;
 }
 :root[data-theme="dark"] .profile-detail .profile-session-status {
+  color: #a4e0b8;
+}
+:root[data-theme="dark"] .profile-form-message.error {
+  color: #ffc1ba;
+}
+:root[data-theme="dark"] .profile-form-message.success {
   color: #a4e0b8;
 }
 :root[data-theme="dark"] .login-page {
@@ -69,7 +86,6 @@
 :root[data-theme="dark"] .login-form-side,
 :root[data-theme="dark"] .topbar,
 :root[data-theme="dark"] .tool-select,
-:root[data-theme="dark"] .stat-card,
 :root[data-theme="dark"] .inventory-panel,
 :root[data-theme="dark"] .dialog {
   color: var(--ink);
@@ -90,9 +106,9 @@
   color: #f2d36e;
 }
 :root[data-theme="dark"] .form-intro,
+:root[data-theme="dark"] .field-hint,
 :root[data-theme="dark"] .login-help,
 :root[data-theme="dark"] .welcome-row p,
-:root[data-theme="dark"] .stat-copy span,
 :root[data-theme="dark"] .panel-heading p,
 :root[data-theme="dark"] .breadcrumb,
 :root[data-theme="dark"] .date-chip,
@@ -164,6 +180,11 @@
   border-color: #34513e;
   color: #b7e3c4;
   background: #1b2d22;
+}
+:root[data-theme="dark"] .login-error.info {
+  border-color: #344a49;
+  color: #c4d8d3;
+  background: #1d2c2e;
 }
 :root[data-theme="dark"] .recovery-note {
   border-color: var(--line);
@@ -340,6 +361,19 @@
   border-color: #654341;
   background: #382725;
 }
+:root[data-theme="dark"] .admin-delete-summary {
+  border-color: #573c39;
+  background: #2b2020;
+}
+:root[data-theme="dark"] .admin-delete-submit {
+  border-color: #a64d47;
+  color: #fff;
+  background: #8f3c36;
+}
+:root[data-theme="dark"] .admin-delete-submit:hover {
+  border-color: #bc625b;
+  background: #a34740;
+}
 :root[data-theme="dark"] .toast {
   color: #b9e3c6;
   border-color: #34513e;
@@ -403,4 +437,77 @@
   border-color: #374649;
   color: #aeb9bb;
   background: #374649;
+}
+
+:root[data-theme="dark"] .dashboard-metric-card,
+:root[data-theme="dark"] .dashboard-overview-card {
+  border-color: var(--line);
+  background: var(--paper);
+}
+:root[data-theme="dark"] .dashboard-page-kicker {
+  color: #f2d36e;
+}
+:root[data-theme="dark"] .dashboard-welcome h1,
+:root[data-theme="dark"] .dashboard-metric-value,
+:root[data-theme="dark"] .dashboard-overview-heading h2,
+:root[data-theme="dark"] .dashboard-total-models strong,
+:root[data-theme="dark"] .dashboard-product-name,
+:root[data-theme="dark"] .stock-status-label strong {
+  color: var(--ink);
+}
+:root[data-theme="dark"] .dashboard-welcome > div > p:last-child,
+:root[data-theme="dark"] .dashboard-metric-label,
+:root[data-theme="dark"] .dashboard-metric-description,
+:root[data-theme="dark"] .dashboard-overview-heading p,
+:root[data-theme="dark"] .dashboard-alert-table td,
+:root[data-theme="dark"] .dashboard-total-models span,
+:root[data-theme="dark"] .stock-status-label span,
+:root[data-theme="dark"] .dashboard-overview-footnote,
+:root[data-theme="dark"] .dashboard-stock-scale {
+  color: var(--muted);
+}
+:root[data-theme="dark"] .dashboard-catalog-link {
+  border-color: var(--line);
+  color: var(--ink);
+  background: var(--paper);
+}
+:root[data-theme="dark"] .dashboard-catalog-link:hover {
+  border-color: #536267;
+  background: var(--surface-muted);
+}
+:root[data-theme="dark"] .dashboard-catalog-link svg {
+  color: #a4d5c6;
+}
+:root[data-theme="dark"] .dashboard-product-mark {
+  color: #a7d7c7;
+  background: #203a34;
+}
+:root[data-theme="dark"] .dashboard-stock-quantity.low,
+:root[data-theme="dark"] .dashboard-stock-state.low {
+  color: #f4cf72;
+  background: #3b3321;
+}
+:root[data-theme="dark"] .dashboard-stock-quantity.out,
+:root[data-theme="dark"] .dashboard-stock-state.out {
+  color: #ffaaa7;
+  background: #402526;
+}
+:root[data-theme="dark"] .dashboard-alert-note.attention {
+  border-left-color: #d6b44e;
+  color: #f2d36e;
+  background: #382f1d;
+}
+:root[data-theme="dark"] .dashboard-alert-note.healthy {
+  border-left-color: #66ad81;
+  color: #a4e0b8;
+  background: #20382c;
+}
+:root[data-theme="dark"] .dashboard-alert-table-scroll {
+  scrollbar-color: #52625f transparent;
+}
+:root[data-theme="dark"] .dashboard-alert-table-scroll::-webkit-scrollbar-thumb {
+  background: #52625f;
+}
+:root[data-theme="dark"] .stock-status-track {
+  background: #29383a;
 }

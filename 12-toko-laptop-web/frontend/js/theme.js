@@ -1,3 +1,4 @@
+// Catatan: file:///home/rizki/projects/Rust/tugas/PKL/12-toko-laptop-web/catatan/frontend/js/theme.md
 // Tombol tema dan preferensi light/dark yang dipakai semua halaman.
 import { html, icons } from "./shared.js";
 

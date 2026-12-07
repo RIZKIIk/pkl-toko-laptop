@@ -1,0 +1,260 @@
+/* Catatan: file:///home/rizki/projects/Rust/tugas/PKL/12-toko-laptop-web/catatan/frontend/css/layout.md */
+/* Penyempurnaan navigasi dan kontrol sidebar. */
+/* Sidebar lebih nyaman dibaca dan dibedakan antara menu aktif dan lainnya. */
+.sidebar {
+  height: 100dvh;
+  overflow-y: auto;
+  scrollbar-color: rgba(214, 229, 229, 0.24) transparent;
+  scrollbar-width: thin;
+  background:
+    radial-gradient(circle at 8% 0, rgba(245, 201, 73, 0.09), transparent 30%),
+    linear-gradient(180deg, #203b40 0%, var(--navy) 74%);
+}
+.sidebar-header {
+  min-height: 44px;
+  padding: 0 5px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.sidebar-brand-slot {
+  min-width: 0;
+  min-height: 44px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  border: 0;
+  color: inherit;
+  background: transparent;
+  text-align: left;
+}
+.sidebar-brand-slot .brand {
+  padding-inline: 5px;
+}
+.sidebar-edge-toggle {
+  position: fixed;
+  z-index: 8;
+  top: 25px;
+  left: calc(var(--sidebar-current-width, 246px) - 20px);
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 0;
+  color: #dbe7e6;
+  background: transparent;
+  transition:
+    left 0.22s cubic-bezier(0.2, 0.75, 0.25, 1),
+    color 0.16s ease,
+    transform 0.16s ease;
+}
+.sidebar-edge-toggle::before {
+  position: absolute;
+  inset: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.17);
+  border-radius: 10px;
+  background: linear-gradient(145deg, #29434c, #203b40);
+  box-shadow: 0 3px 8px rgba(8, 24, 28, 0.18);
+  content: "";
+  transition:
+    border-color 0.16s ease,
+    background 0.16s ease,
+    box-shadow 0.16s ease;
+}
+.sidebar-edge-toggle:hover::before {
+  border-color: rgba(255, 213, 79, 0.48);
+  background: var(--brand-yellow);
+  box-shadow: 0 7px 18px rgba(0, 0, 0, 0.2);
+}
+.sidebar-edge-toggle:hover {
+  color: #203b40;
+}
+.sidebar-edge-toggle:active {
+  transform: scale(0.94);
+}
+.sidebar-edge-toggle:focus-visible {
+  outline: 2px solid var(--brand-yellow);
+  outline-offset: 3px;
+}
+.sidebar-edge-toggle svg {
+  position: relative;
+  z-index: 1;
+  width: 18px;
+  height: 18px;
+  transition: transform 0.18s ease;
+}
+.sidebar-edge-toggle[aria-expanded="false"] svg {
+  transform: rotate(180deg);
+}
+.sidebar .brand {
+  padding-inline: 5px;
+}
+.sidebar-dismiss {
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 11px;
+  display: none;
+  place-items: center;
+  color: #dce7e7;
+  background: rgba(255, 255, 255, 0.06);
+  transition:
+    color 0.16s ease,
+    background 0.16s ease,
+    border-color 0.16s ease;
+}
+.sidebar-dismiss:hover {
+  border-color: rgba(255, 213, 79, 0.34);
+  color: #fff;
+  background: rgba(255, 255, 255, 0.12);
+}
+.sidebar-dismiss svg {
+  width: 18px;
+  height: 18px;
+}
+.sidebar-label {
+  margin-top: 32px;
+  margin-bottom: 13px;
+  color: #9bb0b1;
+  letter-spacing: 1.25px;
+  line-height: 12px;
+}
+.sidebar-nav {
+  gap: 6px;
+}
+.nav-link {
+  position: relative;
+  min-height: 47px;
+  margin: 0;
+  padding-inline: 13px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  transition:
+    color 0.16s ease,
+    background 0.16s ease,
+    border-color 0.16s ease,
+    transform 0.16s ease;
+}
+.nav-link::before {
+  width: 3px;
+  height: 19px;
+  position: absolute;
+  left: 0;
+  border-radius: 0 4px 4px 0;
+  background: transparent;
+  content: "";
+}
+.nav-link:hover {
+  transform: translateX(2px);
+}
+.nav-link.active {
+  border-color: rgba(245, 201, 73, 0.12);
+  background: linear-gradient(
+    100deg,
+    rgba(245, 201, 73, 0.13),
+    rgba(255, 255, 255, 0.065) 60%
+  );
+}
+.nav-link.active::before {
+  background: var(--brand-yellow);
+}
+.nav-link.active .nav-icon {
+  color: var(--brand-yellow);
+}
+.sidebar-collapsed .sidebar-header {
+  justify-content: center;
+}
+.sidebar-collapsed .sidebar-brand-slot {
+  justify-content: center;
+}
+.sidebar-collapsed .sidebar-nav {
+  gap: 8px;
+  margin-top: 57px;
+}
+.sidebar-collapsed .nav-link {
+  width: 50px;
+  min-height: 48px;
+  margin-inline: auto;
+  border-color: transparent;
+}
+.sidebar-collapsed .nav-link.active {
+  border-color: rgba(245, 201, 73, 0.12);
+}
+.sidebar-collapsed .nav-link::before {
+  left: -1px;
+}
+.profile-mini {
+  min-height: 62px;
+  padding: 11px 8px 0;
+  border-top: 0;
+}
+.profile-mini .avatar {
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.08);
+}
+
+.sidebar-shade {
+  border: 0;
+  padding: 0;
+  backdrop-filter: blur(2px);
+}
+body.sidebar-open {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+.sidebar-logout {
+  width: 100%;
+  min-height: 34px;
+  margin-top: 7px;
+  padding: 0 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  border-radius: 7px;
+  color: #f1a18f;
+  background: transparent;
+  font: 700 11px "DM Sans", sans-serif;
+  text-align: left;
+  transition:
+    color 0.16s,
+    background 0.16s;
+}
+.sidebar-logout:hover {
+  color: #ffd1c6;
+  background: rgba(226, 113, 93, 0.14);
+}
+.sidebar-logout svg {
+  width: 16px;
+  height: 16px;
+}
+.sidebar-collapsed .sidebar-logout {
+  justify-content: center;
+  padding-inline: 0;
+}
+.sidebar-collapsed .sidebar-logout span {
+  display: none;
+}
+
+/* Polesan umum untuk shell dan header dashboard. */
+.app-layout {
+  background:
+    radial-gradient(ellipse at 100% 0, rgba(245, 201, 73, 0.07), transparent 28%),
+    var(--soft);
+}
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: color-mix(in srgb, var(--paper) 92%, transparent);
+  backdrop-filter: blur(14px);
+}
+.content {
+  width: min(1320px, 100%);
+  padding-top: 43px;
+}
+.welcome-row h1 {
+  letter-spacing: -1.35px;
+}

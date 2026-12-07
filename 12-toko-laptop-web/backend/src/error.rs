@@ -1,5 +1,5 @@
 //! Mengubah kesalahan aplikasi menjadi respons JSON dengan status HTTP yang sesuai.
-//! Catatan: [Buka penjelasan](../catatan/rust/error.md)
+// Catatan: file:///home/rizki/projects/Rust/tugas/PKL/12-toko-laptop-web/catatan/backend/rust/error.md
 use axum::{
     Json,
     http::StatusCode,

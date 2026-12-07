@@ -1,0 +1,242 @@
+/* Catatan: file:///home/rizki/projects/Rust/tugas/PKL/12-toko-laptop-web/catatan/frontend/css/accounts.md */
+/* Halaman pengelolaan akun admin. */
+/* Halaman kelola user: pencarian cepat dan perubahan role langsung. */
+.admin-users-welcome {
+  align-items: center;
+}
+.admin-users-welcome > .primary-button {
+  flex: 0 0 auto;
+  text-decoration: none;
+}
+.admin-users-welcome > .primary-button svg {
+  width: 17px;
+  height: 17px;
+}
+.admin-users-panel {
+  margin-top: 24px;
+}
+.admin-users-heading {
+  min-height: 72px;
+}
+.admin-user-toolbar {
+  padding: 16px 20px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 205px;
+  align-items: end;
+  gap: 13px;
+  border-bottom: 1px solid var(--line);
+}
+.admin-user-search,
+.admin-user-search input {
+  width: 100%;
+}
+.admin-user-search input {
+  height: 43px;
+}
+.admin-user-filter {
+  display: grid;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+}
+.admin-user-filter .tool-select {
+  width: 100%;
+  min-height: 43px;
+}
+.admin-user-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.admin-user-row {
+  min-height: 83px;
+  padding: 15px 20px;
+  display: grid;
+  grid-template-columns: minmax(190px, 1fr) minmax(130px, 0.55fr) minmax(205px, 0.75fr) 86px;
+  align-items: center;
+  gap: 16px;
+  border-bottom: 1px solid var(--line);
+  transition: background 0.16s ease;
+}
+.admin-user-row:hover {
+  background: color-mix(in srgb, var(--surface-muted) 62%, var(--paper));
+}
+.admin-user-row[hidden],
+.admin-users-empty[hidden] {
+  display: none;
+}
+.admin-user-identity {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.admin-user-avatar {
+  width: 41px;
+  height: 41px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(245, 201, 73, 0.28);
+  border-radius: 13px;
+  color: #f6d875;
+  background: rgba(245, 201, 73, 0.12);
+  font-size: 14px;
+  font-weight: 800;
+}
+.admin-user-copy {
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+}
+.admin-user-copy strong {
+  overflow: hidden;
+  color: var(--ink);
+  font-size: 12px;
+  text-overflow: ellipsis;
+}
+.admin-user-copy small {
+  color: var(--muted);
+  font-size: 10px;
+}
+.admin-user-current-role,
+.admin-user-role-control {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.admin-user-mobile-label {
+  display: none;
+}
+.admin-user-role-select {
+  width: 100%;
+  min-width: 0;
+  min-height: 40px;
+}
+.admin-user-role-select:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+.admin-user-row[aria-busy="true"] {
+  background: color-mix(in srgb, var(--orange-soft) 55%, var(--paper));
+}
+.admin-user-role-note {
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+.admin-user-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+.admin-user-delete {
+  min-height: 37px;
+  padding: 0 10px;
+  gap: 7px;
+  font-size: 11px;
+}
+.admin-user-delete svg {
+  width: 14px;
+  height: 14px;
+}
+.admin-user-protected {
+  color: var(--muted);
+  font-size: 9px;
+  line-height: 1.35;
+  text-align: right;
+}
+.admin-delete-summary {
+  margin-bottom: 19px;
+  padding: 13px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid #efdcda;
+  border-radius: 13px;
+  background: #fff8f7;
+}
+.admin-delete-summary-copy {
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+}
+.admin-delete-summary-copy strong {
+  overflow-wrap: anywhere;
+  color: var(--ink);
+  font-size: 12px;
+}
+.admin-delete-summary-copy span {
+  color: var(--muted);
+  font-size: 10px;
+}
+.admin-delete-instruction {
+  margin: 0 0 9px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+.admin-delete-instruction strong {
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.admin-delete-confirm-input {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.admin-delete-form .dialog-actions {
+  margin-top: 19px;
+}
+.admin-delete-submit {
+  border-color: #a9423b;
+  color: #fff;
+  background: #b64e47;
+  box-shadow: 0 5px 12px rgba(166, 67, 59, 0.16);
+}
+.admin-delete-submit:hover {
+  border-color: #963a34;
+  color: #fff;
+  background: #a9423b;
+}
+.admin-delete-submit:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+.admin-users-empty,
+.admin-users-error {
+  min-height: 150px;
+  padding: 28px 20px;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 8px;
+  color: var(--muted);
+  text-align: center;
+}
+.admin-users-empty strong {
+  color: var(--ink);
+  font-size: 13px;
+}
+.admin-users-empty span,
+.admin-users-error p {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.6;
+}
+.admin-users-error .secondary-button {
+  margin-top: 5px;
+  text-decoration: none;
+}
+.admin-users-footer {
+  min-height: 47px;
+  padding: 10px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 10px;
+}

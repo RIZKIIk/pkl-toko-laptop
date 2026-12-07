@@ -1,11 +1,10 @@
+// Catatan: file:///home/rizki/projects/Rust/tugas/PKL/12-toko-laptop-web/catatan/frontend/js/dashboard.md
 // Memuat data dashboard yang hanya tersedia setelah autentikasi.
 import { ApiError, api, app, esc, html, reportError, state } from "./shared.js";
 import { renderLogin } from "./login.js";
-import {
-  normalizeLaptop,
-  renderDashboard,
-  renderProfilePage,
-} from "./dashboard-view.js";
+import { normalizeLaptop } from "./inventory-view.js";
+import { renderDashboard } from "./dashboard-view.js";
+import { renderProfilePage } from "./profile-view.js";
 import { openAdminUsersPage, openCreateUserPage } from "./user-actions.js";
 
 const SESSION_CHECK_INTERVAL_MS = 15_000;

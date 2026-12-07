@@ -1,5 +1,5 @@
 //! Layanan akun dan komponen autentikasi request.
-//! Catatan: [Buka penjelasan](../../catatan/rust/auth/mod.md)
+// Catatan: file:///home/rizki/projects/Rust/tugas/PKL/12-toko-laptop-web/catatan/backend/rust/auth/mod.md
 pub mod jwt;
 pub mod middleware;
 pub mod response;
@@ -12,7 +12,7 @@ mod migration;
 mod password;
 
 pub use accounts::{
-    autentikasi_pengguna, daftarkan_pengguna_dengan_peran, siapkan_pengguna_admin,
+    autentikasi_pengguna, daftarkan_pengguna_dengan_peran, siapkan_pengguna_admin, ubah_kata_sandi,
     ubah_peran_pengguna, verifikasi_kredensial,
 };
 pub use middleware::wajibkan_autentikasi;

@@ -1,7 +1,8 @@
+// Catatan: file:///home/rizki/projects/Rust/tugas/PKL/12-toko-laptop-web/catatan/backend/rust/endpoin-modules.md
 //! Endpoint administrasi akun dan daftar role.
 use axum::{
     Router,
-    routing::{get, patch},
+    routing::{delete, get, patch},
 };
 use sqlx::PgPool;
 
@@ -18,4 +19,5 @@ pub(super) fn router() -> Router<PgPool> {
             "/api/admin/users/{username}/role",
             patch(auth::ubah_peran_pengguna),
         )
+        .route("/api/admin/users/{username}", delete(auth::hapus_pengguna))
 }

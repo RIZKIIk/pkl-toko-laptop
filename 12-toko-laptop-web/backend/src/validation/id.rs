@@ -1,5 +1,5 @@
 //! Validasi ID laptop yang diterima dari parameter path URL.
-//! Catatan: [Buka penjelasan](../../catatan/rust/validation/id.md)
+// Catatan: file:///home/rizki/projects/Rust/tugas/PKL/12-toko-laptop-web/catatan/backend/rust/validation/id.md
 use crate::error::ApiError;
 
 /// Menolak ID nol atau negatif sebelum query database dijalankan.

@@ -1,8 +1,8 @@
 # Dokumentasi Endpoint API
 
-> **Navigasi:** [README proyek](README.md) · [Indeks catatan](catatan/README.md) · [Panduan curl](catatan/curl.md)
+> **Navigasi:** [README proyek](README.md) · [Indeks catatan](../catatan/backend/README.md) · [Panduan curl](../catatan/backend/curl.md)
 
-![Ilustrasi peta endpoint dan hak akses](catatan/ilustrasi/halaman/49-endpoints.svg "Ringkasan endpoint publik, admin, dan operasi laptop berdasarkan role")
+![Ilustrasi peta endpoint dan hak akses](../catatan/backend/ilustrasi/halaman/49-endpoints.svg "Ringkasan endpoint publik, admin, dan operasi laptop berdasarkan role")
 
 ## Base URL
 
@@ -10,7 +10,7 @@ Alamat server mengikuti `APP_HOST` dan `APP_PORT` di `.env` pada root proyek. Pa
 
 Endpoint laptop memerlukan login terlebih dahulu. Akun admin berasal dari environment; hanya admin yang dapat membuat akun buyer/restocker dan mengubah role akun melalui endpoint admin. Login mengirim cookie session dan JWT untuk request selanjutnya. Route terlindungi menerima cookie session atau header `Authorization: Bearer <token>`. Contoh URL di bawah memakai server lokal pada port `3001`.
 
-Untuk seluruh contoh perintah terminal dan penjelasan opsi seperti `-X`, `-d`, `-b`, dan `-c`, lihat [panduan curl](catatan/curl.md).
+Untuk seluruh contoh perintah terminal dan penjelasan opsi seperti `-X`, `-d`, `-b`, dan `-c`, lihat [panduan curl](../catatan/backend/curl.md).
 
 > [!WARNING]
 > Password di-hash dengan Argon2id dan session disimpan di Redis. Tetap gunakan konfigurasi rahasia dan deployment yang sesuai sebelum aplikasi dipakai di luar lingkungan belajar lokal.
@@ -23,10 +23,13 @@ Untuk seluruh contoh perintah terminal dan penjelasan opsi seperti `-X`, `-d`, `
 | `POST` | `/api/auth/login` | Login, membuat session, dan menerbitkan JWT | Publik | `200 OK` |
 | `GET` | `/api/auth/session` | Melihat pengguna pada session atau JWT aktif | Wajib login | `200 OK` |
 | `POST` | `/api/auth/logout` | Menghapus session aktif dan mencabut JWT yang dipakai | Wajib login | `200 OK` |
+| `PATCH` | `/api/auth/profile` | Mengubah username akun aktif | Wajib login | `200 OK` |
+| `PATCH` | `/api/auth/password` | Mengganti password setelah verifikasi password saat ini | Wajib login | `200 OK` |
 | `GET` | `/api/admin/users` | Melihat semua akun pengguna | Admin | `200 OK` |
 | `GET` | `/api/admin/roles` | Mengambil role yang dapat diberikan admin pada akun baru | Admin | `200 OK` |
 | `POST` | `/api/admin/users` | Membuat akun dengan role yang tersedia | Admin | `201 Created` |
 | `PATCH` | `/api/admin/users/{username}/role` | Mengubah role menjadi buyer/restocker | Admin | `200 OK` |
+| `DELETE` | `/api/admin/users/{username}` | Menghapus akun buyer/restocker selain akun admin dan akun aktif | Admin | `200 OK` |
 | `GET` | [`/api/laptops`](http://127.0.0.1:3001/api/laptops) | Melihat semua laptop | Admin, buyer, restocker | `200 OK` |
 | `POST` | `/api/laptops` | Menambah laptop | Admin | `201 Created` |
 | `GET` | `/api/laptops/{id}` | Melihat detail laptop | Admin, buyer, restocker | `200 OK` |
@@ -38,7 +41,7 @@ Untuk seluruh contoh perintah terminal dan penjelasan opsi seperti `-X`, `-d`, `
 
 Setiap operasi INSERT, UPDATE, atau DELETE pada `laptops` dicatat otomatis oleh trigger PostgreSQL ke `laptop_logs`. Untuk request backend, actor berasal dari identitas yang telah diverifikasi middleware. Penghapusan laptop menyimpan snapshot lama dan mempertahankan seluruh log.
 
-**Urutan mencoba API:** periksa `/health` → siapkan akun admin dari environment → login → buat akun melalui endpoint admin bila perlu → kirim request laptop → logout setelah selesai. Contoh siap salin tersedia di [panduan curl](catatan/curl.md); skenario tersedia di [panduan Postman](catatan/postman.md).
+**Urutan mencoba API:** periksa `/health` → siapkan akun admin dari environment → login → buat akun melalui endpoint admin bila perlu → kirim request laptop → logout setelah selesai. Contoh siap salin tersedia di [panduan curl](../catatan/backend/curl.md); skenario tersedia di [panduan Postman](../catatan/backend/postman.md).
 
 ### Quick flow
 
@@ -55,9 +58,25 @@ Setiap operasi INSERT, UPDATE, atau DELETE pada `laptops` dicatat otomatis oleh 
 
 ## Login, Session, dan JWT
 
+### Perubahan profil
+
+Semua role dapat mengubah username miliknya sendiri melalui `PATCH /api/auth/profile` dengan body `{"username":"nama-baru"}`. Nama dipangkas dari whitespace di awal/akhir, wajib terisi, maksimal 100 karakter, dan harus unik. Response sukses mengembalikan username terbaru.
+
+Password akun diganti melalui `PATCH /api/auth/password`. Password saat ini wajib cocok; password baru minimal 8 dan maksimal 128 karakter, dan harus sama dengan konfirmasi.
+
+```json
+{
+  "current_password": "password-lama",
+  "new_password": "password-baru-yang-kuat",
+  "confirm_password": "password-baru-yang-kuat"
+}
+```
+
+Password baru disimpan sebagai hash Argon2id. Password yang salah menghasilkan `400 Bad Request`; nama pengguna yang sudah terdaftar menghasilkan `409 Conflict`.
+
 ### Pengelolaan akun — admin
 
-Admin awal disinkronkan dari `ADMIN_USERNAME` dan `ADMIN_PASSWORD`. Halaman Kelola akun mengambil semua akun melalui `GET /api/admin/users`, menyediakan filter username/role, dan menyimpan perubahan role melalui `PATCH /api/admin/users/{username}/role`. Halaman Tambah akun meminta daftar pilihan role dari `GET /api/admin/roles`, lalu mengirim username, password, dan role terpilih ke `POST /api/admin/users`:
+Jika database belum memiliki admin, server membuat akun admin awal dari `ADMIN_USERNAME` dan `ADMIN_PASSWORD`. Setelah itu, perubahan username atau password di halaman profil bertahan saat server dimulai ulang. Halaman Kelola akun mengambil semua akun melalui `GET /api/admin/users`, menyediakan filter username/role, menyimpan perubahan role melalui `PATCH /api/admin/users/{username}/role`, dan menghapus akun buyer/restocker melalui `DELETE /api/admin/users/{username}`. Penghapusan meminta username diketik ulang sebagai konfirmasi; backend melindungi akun admin dan akun yang sedang digunakan. Halaman Tambah akun meminta daftar pilihan role dari `GET /api/admin/roles`, lalu mengirim username, password, dan role terpilih ke `POST /api/admin/users`:
 
 ```bash
 curl -i -b cookies.txt \
@@ -68,9 +87,9 @@ curl -i -b cookies.txt \
 
 Role akun yang sudah ada dapat diubah dengan `PATCH /api/admin/users/{username}/role`, memakai body `{"role":"buyer"}` atau `{"role":"restocker"}`. Role `admin` hanya dapat ditetapkan melalui konfigurasi startup, dan admin tidak dapat mengubah role akunnya sendiri. Perubahan role langsung mengubah izin request berikutnya; JWT aktif tetap diterima dengan role terbaru sampai dicabut atau kedaluwarsa.
 
-`GET /api/admin/users` mengembalikan array akun berisi ID, username, dan role. `GET /api/admin/roles` mengembalikan daftar `{value, label, description}` yang dipakai oleh filter dan dropdown. Endpoint daftar, perubahan role, dan pembuatan akun berada di belakang middleware admin; tidak ada endpoint pendaftaran publik. Jika role baru ditambahkan, backend dan database perlu mengenali role tersebut, menentukan izin aksesnya, label/deskripsi, constraint migration, serta apakah role itu boleh dibuat admin. UI kemudian menampilkannya dari response API.
+`GET /api/admin/users` mengembalikan array akun berisi ID, username, dan role. `GET /api/admin/roles` mengembalikan daftar `{value, label, description}` yang dipakai oleh filter dan dropdown. Endpoint daftar, perubahan role, penghapusan akun, dan pembuatan akun berada di belakang middleware admin; penghapusan hanya berlaku untuk buyer/restocker. Tidak ada endpoint pendaftaran publik. Jika role baru ditambahkan, backend dan database perlu mengenali role tersebut, menentukan izin aksesnya, label/deskripsi, constraint migration, serta apakah role itu boleh dibuat admin. UI kemudian menampilkannya dari response API.
 
-Role menentukan akses endpoint laptop: buyer dapat `GET` dan membeli melalui `/api/laptops/{id}/buy`, restocker dapat `GET` dan `PATCH`, sedangkan admin dapat melakukan semua operasi. Endpoint login, session, dan logout tetap tersedia untuk semua role yang sudah login. Request terautentikasi tanpa izin mendapat `403 Forbidden`.
+Role menentukan akses endpoint laptop: buyer dapat `GET` dan membeli melalui `/api/laptops/{id}/buy`, restocker dapat `GET` dan `PATCH`, sedangkan admin dapat melakukan semua operasi. Semua role yang sudah login dapat membaca session, logout, serta mengubah username dan password akunnya sendiri. Request terautentikasi tanpa izin mendapat `403 Forbidden`.
 
 `POST /api/auth/login` menerima JSON username dan password dari akun yang dibuat admin atau sesuai `ADMIN_USERNAME` dan `ADMIN_PASSWORD` di environment server:
 

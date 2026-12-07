@@ -1,3 +1,4 @@
+// Catatan: file:///home/rizki/projects/Rust/tugas/PKL/12-toko-laptop-web/catatan/backend/rust/endpoin-modules.md
 //! Endpoint aset frontend yang dibatasi pada daftar file yang dikenal.
 use axum::{
     Router,
@@ -22,9 +23,41 @@ async fn aset_frontend(Path(path): Path<String>) -> Response {
             "text/css; charset=utf-8",
             include_str!("../../../frontend/css/login.css"),
         ),
+        "css/layout.css" => (
+            "text/css; charset=utf-8",
+            include_str!("../../../frontend/css/layout.css"),
+        ),
+        "css/profile.css" => (
+            "text/css; charset=utf-8",
+            include_str!("../../../frontend/css/profile.css"),
+        ),
         "css/dashboard.css" => (
             "text/css; charset=utf-8",
             include_str!("../../../frontend/css/dashboard.css"),
+        ),
+        "css/dashboard-summary.css" => (
+            "text/css; charset=utf-8",
+            include_str!("../../../frontend/css/dashboard-summary.css"),
+        ),
+        "css/layout-overrides.css" => (
+            "text/css; charset=utf-8",
+            include_str!("../../../frontend/css/layout-overrides.css"),
+        ),
+        "css/accounts.css" => (
+            "text/css; charset=utf-8",
+            include_str!("../../../frontend/css/accounts.css"),
+        ),
+        "css/responsive-profile.css" => (
+            "text/css; charset=utf-8",
+            include_str!("../../../frontend/css/responsive-profile.css"),
+        ),
+        "css/responsive-accounts.css" => (
+            "text/css; charset=utf-8",
+            include_str!("../../../frontend/css/responsive-accounts.css"),
+        ),
+        "css/responsive-auth.css" => (
+            "text/css; charset=utf-8",
+            include_str!("../../../frontend/css/responsive-auth.css"),
         ),
         "css/components.css" => (
             "text/css; charset=utf-8",
@@ -54,9 +87,17 @@ async fn aset_frontend(Path(path): Path<String>) -> Response {
             "text/javascript; charset=utf-8",
             include_str!("../../../frontend/js/shared.js"),
         ),
+        "js/icons.js" => (
+            "text/javascript; charset=utf-8",
+            include_str!("../../../frontend/js/icons.js"),
+        ),
         "js/login.js" => (
             "text/javascript; charset=utf-8",
             include_str!("../../../frontend/js/login.js"),
+        ),
+        "js/auth-pages.js" => (
+            "text/javascript; charset=utf-8",
+            include_str!("../../../frontend/js/auth-pages.js"),
         ),
         "js/theme.js" => (
             "text/javascript; charset=utf-8",
@@ -70,6 +111,22 @@ async fn aset_frontend(Path(path): Path<String>) -> Response {
             "text/javascript; charset=utf-8",
             include_str!("../../../frontend/js/dashboard-view.js"),
         ),
+        "js/dashboard-shell.js" => (
+            "text/javascript; charset=utf-8",
+            include_str!("../../../frontend/js/dashboard-shell.js"),
+        ),
+        "js/inventory-view.js" => (
+            "text/javascript; charset=utf-8",
+            include_str!("../../../frontend/js/inventory-view.js"),
+        ),
+        "js/admin-view.js" => (
+            "text/javascript; charset=utf-8",
+            include_str!("../../../frontend/js/admin-view.js"),
+        ),
+        "js/profile-view.js" => (
+            "text/javascript; charset=utf-8",
+            include_str!("../../../frontend/js/profile-view.js"),
+        ),
         "js/dashboard.js" => (
             "text/javascript; charset=utf-8",
             include_str!("../../../frontend/js/dashboard.js"),
@@ -81,6 +138,10 @@ async fn aset_frontend(Path(path): Path<String>) -> Response {
         "js/user-actions.js" => (
             "text/javascript; charset=utf-8",
             include_str!("../../../frontend/js/user-actions.js"),
+        ),
+        "js/profile-actions.js" => (
+            "text/javascript; charset=utf-8",
+            include_str!("../../../frontend/js/profile-actions.js"),
         ),
         _ => return StatusCode::NOT_FOUND.into_response(),
     };

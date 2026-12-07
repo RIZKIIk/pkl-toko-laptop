@@ -1,5 +1,5 @@
 //! Body JSON dengan semua field wajib untuk membuat laptop.
-//! Catatan: [Buka penjelasan](../../../catatan/rust/models/laptop/create-payload.md)
+// Catatan: file:///home/rizki/projects/Rust/tugas/PKL/12-toko-laptop-web/catatan/backend/rust/models/laptop/create-payload.md
 use serde::Deserialize;
 
 /// Data yang diterima oleh `POST /api/laptops`.

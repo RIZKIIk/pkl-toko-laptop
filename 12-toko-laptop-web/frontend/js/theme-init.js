@@ -1,3 +1,4 @@
+// Catatan: file:///home/rizki/projects/Rust/tugas/PKL/12-toko-laptop-web/catatan/frontend/js/theme-init.md
 // Pilih tema sebelum stylesheet tampil agar halaman tidak berkedip.
 (() => {
   let savedTheme = null;

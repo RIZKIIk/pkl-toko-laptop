@@ -1,10 +1,31 @@
+// Catatan: file:///home/rizki/projects/Rust/tugas/PKL/12-toko-laptop-web/catatan/frontend/js/sidebar.md
 // Interaksi sidebar: menu aktif, drawer ponsel, dan mode ringkas desktop.
 import { setSidebarCollapsed, state } from "./shared.js";
 
 const MOBILE_LAYOUT = "(max-width: 620px)";
+let hoverExpandedSidebar = false;
 
 function isMobileLayout() {
   return window.matchMedia(MOBILE_LAYOUT).matches;
+}
+
+function isEmptySidebarArea(target) {
+  if (!(target instanceof Element)) return false;
+  const sidebar = target.closest("#sidebar");
+  if (!sidebar) return false;
+  return !target.closest(
+    "a, button, input, select, textarea, .sidebar-label, .sidebar-brand-slot, .profile-mini",
+  );
+}
+
+function setDesktopSidebarCollapsed(collapsed, persist = true) {
+  const layout = document.querySelector(".app-layout");
+  if (!layout) return;
+
+  state.sidebarCollapsed = Boolean(collapsed);
+  layout.classList.toggle("sidebar-collapsed", state.sidebarCollapsed);
+  if (persist) setSidebarCollapsed(state.sidebarCollapsed);
+  updateToggleLabel();
 }
 
 function updateToggleLabel() {
@@ -39,12 +60,6 @@ function updateToggleLabel() {
   edgeButton?.setAttribute("aria-expanded", String(expanded));
   edgeButton?.setAttribute("aria-label", edgeLabel);
   if (edgeButton) edgeButton.title = edgeLabel;
-  edgeButton
-    ?.querySelector("path")
-    ?.setAttribute(
-      "d",
-      expanded ? "m15 18-6-6 6-6" : "m9 18 6-6-6-6",
-    );
   const visibleToggleLabel = button.querySelector(".menu-toggle-label");
   if (visibleToggleLabel)
     visibleToggleLabel.textContent = expanded ? "Tutup" : "Menu";
@@ -94,9 +109,8 @@ function toggleSidebar() {
       .querySelector(isOpen ? ".sidebar-dismiss" : '[data-action="menu"]')
       ?.focus({ preventScroll: true });
   } else {
-    const collapsed = layout.classList.toggle("sidebar-collapsed");
-    setSidebarCollapsed(collapsed);
-    updateToggleLabel();
+    hoverExpandedSidebar = false;
+    setDesktopSidebarCollapsed(!state.sidebarCollapsed);
   }
 }
 
@@ -107,6 +121,16 @@ export function initSidebarControls() {
 
     if (event.target.id === "sidebar-shade") {
       closeMobileSidebar();
+      return;
+    }
+
+    if (!isMobileLayout() && isEmptySidebarArea(event.target)) {
+      if (hoverExpandedSidebar) {
+        hoverExpandedSidebar = false;
+        setDesktopSidebarCollapsed(false);
+      } else {
+        toggleSidebar();
+      }
       return;
     }
 
@@ -129,6 +153,30 @@ export function initSidebarControls() {
       ].includes(control.dataset.action)
     )
       activateLink(control);
+  });
+
+  document.addEventListener("pointerover", (event) => {
+    if (
+      isMobileLayout() ||
+      event.pointerType === "touch" ||
+      !state.sidebarCollapsed ||
+      !isEmptySidebarArea(event.target)
+    )
+      return;
+
+    hoverExpandedSidebar = true;
+    setDesktopSidebarCollapsed(false, false);
+  });
+
+  document.addEventListener("pointerout", (event) => {
+    if (!hoverExpandedSidebar || isMobileLayout()) return;
+    const staysInSidebar = (target) =>
+      target instanceof Element &&
+      (target.closest("#sidebar") || target.closest(".sidebar-edge-toggle"));
+    if (staysInSidebar(event.relatedTarget)) return;
+
+    hoverExpandedSidebar = false;
+    setDesktopSidebarCollapsed(true, false);
   });
 
   document.addEventListener("keydown", (event) => {
@@ -156,5 +204,11 @@ export function initSidebarControls() {
     }
   });
 
-  window.addEventListener("resize", updateToggleLabel);
+  window.addEventListener("resize", () => {
+    if (isMobileLayout() && hoverExpandedSidebar) {
+      hoverExpandedSidebar = false;
+      setDesktopSidebarCollapsed(true, false);
+    }
+    updateToggleLabel();
+  });
 }

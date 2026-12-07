@@ -1,11 +1,12 @@
 //! Komposisi router; definisi endpoint berada di modul berdasarkan fiturnya.
-//! Catatan: [Buka penjelasan](../../catatan/rust/routes.md)
+// Catatan: file:///home/rizki/projects/Rust/tugas/PKL/12-toko-laptop-web/catatan/backend/rust/endpoin-modules.md
 mod admin;
 mod assets;
 mod health;
 mod laptops;
 mod login;
 mod pages;
+mod profile;
 mod session;
 
 use axum::{Extension, Router, middleware};
@@ -28,6 +29,7 @@ pub fn buat_router(
 
     let protected_routes = Router::<PgPool>::new()
         .merge(session::router())
+        .merge(profile::router())
         .merge(laptops::router())
         .merge(admin::router())
         .route_layer(middleware::from_fn_with_state(

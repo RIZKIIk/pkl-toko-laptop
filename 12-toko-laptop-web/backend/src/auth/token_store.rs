@@ -1,3 +1,4 @@
+// Catatan: file:///home/rizki/projects/Rust/tugas/PKL/12-toko-laptop-web/catatan/backend/rust/auth/internal.md
 //! Registry access token JWT di Redis; token hanya berlaku selama record aktif.
 use std::time::{SystemTime, UNIX_EPOCH};
 

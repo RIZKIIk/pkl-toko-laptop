@@ -1,5 +1,5 @@
 //! Endpoint untuk pemeriksaan status server.
-//! Catatan: [Buka penjelasan](../../catatan/rust/handlers/system.md)
+// Catatan: file:///home/rizki/projects/Rust/tugas/PKL/12-toko-laptop-web/catatan/backend/rust/handlers/system.md
 use axum::Json;
 use serde_json::{Value, json};
 

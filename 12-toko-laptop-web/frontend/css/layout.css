@@ -1,0 +1,326 @@
+/* Catatan: file:///home/rizki/projects/Rust/tugas/PKL/12-toko-laptop-web/catatan/frontend/css/layout.md */
+/* Kerangka aplikasi, sidebar, dan header bersama. */
+/* Dashboard dan navigasi */
+.app-layout {
+  --sidebar-current-width: 246px;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 246px minmax(0, 1fr);
+  transition: grid-template-columns 0.2s ease;
+}
+.app-layout.sidebar-collapsed {
+  --sidebar-current-width: 76px;
+  grid-template-columns: 76px minmax(0, 1fr);
+}
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  padding: 25px 17px;
+  display: flex;
+  flex-direction: column;
+  color: #e9eff0;
+  background: var(--navy);
+}
+.sidebar .brand {
+  padding: 0 10px;
+}
+.sidebar-label {
+  margin: 45px 11px 12px;
+  color: #82989c;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+.sidebar-nav {
+  display: grid;
+  gap: 3px;
+}
+.nav-link {
+  min-height: 43px;
+  margin: 3px 0;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-radius: 8px;
+  color: #c3d0d1;
+  font-size: 13px;
+  text-decoration: none;
+  transition:
+    color 0.16s,
+    background 0.16s;
+}
+.nav-link:hover {
+  color: white;
+  background: rgba(255, 255, 255, 0.08);
+}
+.nav-link.active {
+  color: white;
+  background: #314a51;
+}
+.nav-icon {
+  width: 19px;
+  height: 19px;
+  display: grid;
+  place-items: center;
+  color: #a9babb;
+}
+.nav-icon svg {
+  width: 17px;
+  height: 17px;
+}
+.sidebar-collapsed .sidebar {
+  padding-inline: 10px;
+}
+.sidebar-collapsed .sidebar .brand {
+  justify-content: center;
+  gap: 0;
+  padding: 0;
+}
+.sidebar-collapsed .brand-name,
+.sidebar-collapsed .sidebar-label,
+.sidebar-collapsed .nav-label,
+.sidebar-collapsed .profile-copy {
+  display: none;
+}
+.sidebar-collapsed .sidebar-nav {
+  margin-top: 57px;
+}
+.sidebar-collapsed .nav-link {
+  justify-content: center;
+  padding-inline: 0;
+}
+.sidebar-collapsed .nav-icon {
+  width: auto;
+}
+.sidebar-collapsed .profile-mini {
+  flex-direction: column;
+  justify-content: center;
+  gap: 11px;
+  padding: 13px 0 0;
+}
+.sidebar-bottom {
+  margin-top: auto;
+}
+.profile-mini {
+  padding: 13px 8px 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.11);
+}
+.avatar {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #814e33;
+  background: #f2c5a7;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.profile-copy {
+  min-width: 0;
+  flex: 1;
+}
+.profile-copy strong {
+  display: block;
+  overflow: hidden;
+  color: white;
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.profile-copy span {
+  display: block;
+  margin-top: 3px;
+  color: #91a4a7;
+  font-size: 10px;
+  text-transform: capitalize;
+}
+.main-area {
+  min-width: 0;
+}
+.topbar {
+  height: 76px;
+  padding: 0 clamp(22px, 4vw, 54px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.88);
+}
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #8a969b;
+  font-size: 12px;
+}
+.breadcrumb strong {
+  color: #3b4a50;
+  font-weight: 600;
+}
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.date-chip {
+  color: #849096;
+  font-size: 11px;
+}
+.top-avatar {
+  width: 33px;
+  height: 33px;
+  font-size: 12px;
+}
+.account-menu {
+  position: relative;
+}
+.account-trigger {
+  min-height: 40px;
+  max-width: 220px;
+  padding: 3px 10px 3px 4px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--ink);
+  background: var(--paper);
+  text-align: left;
+  transition: border-color 0.16s, background 0.16s;
+}
+.account-trigger:hover,
+.account-trigger[aria-expanded="true"] {
+  border-color: #c6d2d3;
+  background: var(--surface-muted);
+}
+.account-trigger:focus-visible,
+.account-menu-link:focus-visible,
+.account-menu-logout:focus-visible {
+  outline: 3px solid rgba(245, 201, 73, 0.5);
+  outline-offset: 2px;
+}
+.account-trigger-copy,
+.account-popover-copy {
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+.account-trigger-copy strong,
+.account-popover-copy strong {
+  overflow: hidden;
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 750;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.account-trigger-copy small,
+.account-popover-copy small {
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.35;
+}
+.account-trigger-chevron {
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+}
+.account-trigger-chevron svg {
+  width: 15px;
+  height: 15px;
+}
+.account-popover {
+  width: min(290px, calc(100vw - 28px));
+  position: absolute;
+  z-index: 30;
+  top: calc(100% + 10px);
+  right: 0;
+  padding: 9px;
+  display: grid;
+  gap: 4px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  color: var(--ink);
+  background: var(--paper);
+  box-shadow: 0 16px 42px rgba(20, 38, 43, 0.16);
+}
+.account-popover[hidden] {
+  display: none;
+}
+.account-popover-summary {
+  min-width: 0;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  border-radius: 10px;
+  background: var(--surface-muted);
+}
+.account-popover-avatar {
+  width: 40px;
+  height: 40px;
+  font-size: 14px;
+}
+.account-popover-copy {
+  flex: 1;
+}
+.account-popover-copy strong {
+  font-size: 12px;
+}
+.account-popover-id {
+  padding: 7px 10px 5px;
+  color: var(--muted);
+  font-size: 10px;
+}
+.account-menu-link,
+.account-menu-logout {
+  min-height: 40px;
+  padding: 0 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 0;
+  border-radius: 9px;
+  color: var(--ink);
+  background: transparent;
+  font: 650 11px "DM Sans", sans-serif;
+  text-align: left;
+  text-decoration: none;
+  transition: background 0.15s, color 0.15s;
+}
+.account-menu-link:hover {
+  color: var(--navy);
+  background: var(--surface-muted);
+}
+.account-menu-logout {
+  color: var(--red);
+  cursor: pointer;
+}
+.account-menu-logout:hover {
+  background: #fff0ee;
+}
+.account-menu-link svg,
+.account-menu-logout svg {
+  width: 17px;
+  height: 17px;
+  flex: 0 0 auto;
+}
+.content {
+  width: min(1240px, 100%);
+  margin: 0 auto;
+  padding: 38px clamp(22px, 4vw, 54px) 60px;
+}
+.welcome-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+}

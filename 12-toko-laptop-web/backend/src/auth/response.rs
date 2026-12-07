@@ -1,5 +1,5 @@
 //! Pembentuk response HTTP yang dipakai oleh flow autentikasi.
-//! Catatan: [Buka penjelasan](../../catatan/rust/auth/response.md)
+// Catatan: file:///home/rizki/projects/Rust/tugas/PKL/12-toko-laptop-web/catatan/backend/rust/auth/response.md
 use axum::{
     Json,
     http::StatusCode,

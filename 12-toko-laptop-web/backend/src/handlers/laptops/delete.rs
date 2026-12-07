@@ -1,5 +1,5 @@
 //! Handler untuk menghapus laptop berdasarkan ID.
-//! Catatan: [Buka penjelasan](../../../catatan/rust/handlers/laptops/delete.md)
+// Catatan: file:///home/rizki/projects/Rust/tugas/PKL/12-toko-laptop-web/catatan/backend/rust/handlers/laptops/delete.md
 use axum::{
     Extension, Json,
     extract::{Path, State},

@@ -1,5 +1,5 @@
 //! Membaca konfigurasi aplikasi dan membangun koneksi pool PostgreSQL.
-//! Catatan: [Buka penjelasan](../catatan/rust/config.md)
+// Catatan: file:///home/rizki/projects/Rust/tugas/PKL/12-toko-laptop-web/catatan/backend/rust/config.md
 use sqlx::postgres::{PgConnectOptions, PgPoolOptions};
 use std::{env, error::Error, time::Duration};
 
@@ -21,13 +21,13 @@ pub struct AppConfig {
     db_port: u16,
     /// Nama database aplikasi.
     db_name: String,
-    /// Pengguna yang dipakai untuk koneksi PostgreSQL.
+    /// Pengguna yang dipakai untuk koneksi
     db_user: String,
     /// Kata sandi koneksi PostgreSQL.
     db_password: String,
-    /// Nama pengguna admin untuk login API.
+    /// Username untuk seed admin awal jika database belum memiliki admin.
     admin_username: String,
-    /// Kata sandi admin untuk login API.
+    /// Password untuk seed admin awal jika database belum memiliki admin.
     admin_password: String,
 }
 
@@ -62,7 +62,7 @@ impl AppConfig {
         })
     }
 
-    /// Menyinkronkan akun admin dari konfigurasi environment ke tabel users.
+    /// Menyiapkan admin awal dari konfigurasi jika belum ada admin di database.
     pub async fn siapkan_pengguna_admin(
         &self,
         pool: &sqlx::PgPool,

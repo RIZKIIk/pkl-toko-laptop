@@ -1,5 +1,5 @@
 //! Bentuk satu baris laptop yang dipetakan dari PostgreSQL.
-//! Catatan: [Buka penjelasan](../../../catatan/rust/models/laptop/entity.md)
+// Catatan: file:///home/rizki/projects/Rust/tugas/PKL/12-toko-laptop-web/catatan/backend/rust/models/laptop/entity.md
 use sqlx::FromRow;
 
 /// Data inventaris laptop yang dipakai repository dan presenter.

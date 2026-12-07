@@ -1,3 +1,4 @@
+/* Catatan: file:///home/rizki/projects/Rust/tugas/PKL/12-toko-laptop-web/catatan/frontend/css/login.md */
 /* Halaman login */
 .login-page {
   min-height: 100vh;
@@ -269,6 +270,45 @@
 .auth-link:hover {
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+.field-hint {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+.login-error.info {
+  border-color: #dce6e3;
+  color: #425b5b;
+  background: #f2f7f5;
+}
+.register-shell .login-form-side {
+  padding-top: 36px;
+  padding-bottom: 36px;
+}
+.register-shell .auth-top {
+  margin-bottom: 24px;
+}
+.register-shell .form-intro {
+  margin-bottom: 20px;
+}
+.register-shell .field {
+  margin-bottom: 13px;
+}
+.register-shell .login-help {
+  margin-top: 17px;
+}
+
+@media (min-width: 901px) {
+  .recovery-shell .login-form-side {
+    position: relative;
+  }
+  .recovery-shell .auth-top {
+    position: absolute;
+    top: 31px;
+    right: clamp(34px, 5vw, 64px);
+    left: clamp(34px, 5vw, 64px);
+  }
 }
 
 /* Polesan halaman autentikasi LaptopKu. */

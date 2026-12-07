@@ -1,5 +1,5 @@
 //! Body JSON dengan field opsional untuk mengubah sebagian data laptop.
-//! Catatan: [Buka penjelasan](../../../catatan/rust/models/laptop/update-payload.md)
+// Catatan: file:///home/rizki/projects/Rust/tugas/PKL/12-toko-laptop-web/catatan/backend/rust/models/laptop/update-payload.md
 use serde::Deserialize;
 
 /// Data parsial yang diterima oleh `PATCH /api/laptops/{id}`.

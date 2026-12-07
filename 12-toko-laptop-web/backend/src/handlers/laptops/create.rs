@@ -1,5 +1,5 @@
 //! Handler untuk membuat laptop baru.
-//! Catatan: [Buka penjelasan](../../../catatan/rust/handlers/laptops/create.md)
+// Catatan: file:///home/rizki/projects/Rust/tugas/PKL/12-toko-laptop-web/catatan/backend/rust/handlers/laptops/create.md
 use axum::{Extension, Json, extract::State, http::StatusCode};
 use serde_json::Value;
 use sqlx::PgPool;

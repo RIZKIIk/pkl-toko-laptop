@@ -1,0 +1,57 @@
+/* Catatan: file:///home/rizki/projects/Rust/tugas/PKL/12-toko-laptop-web/catatan/frontend/css/responsive.md */
+/* Breakpoint untuk halaman masuk, bantuan akun, dan pendaftaran. */
+/* Autentikasi memakai satu kolom sebelum panel katalog menyempit. */
+@media (max-width: 900px) {
+  .login-page {
+    min-height: 100vh;
+    padding: 28px 18px;
+    background:
+      radial-gradient(ellipse at 7% 92%, rgba(236, 155, 103, 0.13), transparent 33%),
+      radial-gradient(ellipse at 94% 8%, rgba(65, 129, 112, 0.11), transparent 34%),
+      #f3f2ec;
+  }
+  .login-shell {
+    width: min(500px, 100%);
+    min-height: 0;
+    display: block;
+    border: 1px solid #dce3e0;
+    border-radius: 16px;
+    background: var(--paper);
+    box-shadow: 0 14px 38px rgba(23, 50, 56, 0.09);
+  }
+  .login-aside {
+    display: none;
+  }
+  .login-form-side {
+    width: 100%;
+    min-height: 0;
+    margin: 0;
+    padding: 36px clamp(24px, 6vw, 42px);
+  }
+  .mobile-brand {
+    display: inline-flex;
+    margin-bottom: 0;
+  }
+  .auth-top {
+    margin-bottom: 34px;
+  }
+  .login-form-side h2 {
+    font-size: 30px;
+  }
+}
+
+@media (max-width: 420px) {
+  .login-page {
+    padding: 14px 12px;
+  }
+  .login-shell {
+    border-radius: 12px;
+  }
+  .login-form-side {
+    padding: 27px 21px;
+  }
+  .auth-top {
+    margin-bottom: 28px;
+  }
+}
+

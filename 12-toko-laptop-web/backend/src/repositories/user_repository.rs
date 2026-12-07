@@ -1,5 +1,5 @@
 //! Query database khusus untuk tabel `users`.
-//! Catatan: [Buka penjelasan](../../catatan/rust/repositories/user-repository.md)
+// Catatan: file:///home/rizki/projects/Rust/tugas/PKL/12-toko-laptop-web/catatan/backend/rust/repositories/user-repository.md
 use sqlx::PgPool;
 
 use crate::auth::role::UserRole;
@@ -18,6 +18,13 @@ pub async fn cari_hash_kata_sandi(
     sqlx::query_scalar("SELECT password_hash FROM public.users WHERE username = $1")
         .bind(username)
         .fetch_optional(pool)
+        .await
+}
+
+/// Memeriksa apakah database sudah memiliki akun admin.
+pub async fn ada_pengguna_admin(pool: &PgPool) -> Result<bool, sqlx::Error> {
+    sqlx::query_scalar("SELECT EXISTS (SELECT 1 FROM public.users WHERE role = 'admin')")
+        .fetch_one(pool)
         .await
 }
 
@@ -137,7 +144,54 @@ pub async fn ubah_peran_pengguna(
     Ok(updated_username.is_some())
 }
 
-/// Memasukkan atau menyinkronkan akun latihan dengan nilai environment.
+/// Mengubah username akun aktif; `None` berarti ID akun tidak ditemukan.
+pub async fn ubah_nama_pengguna(
+    pool: &PgPool,
+    user_id: i64,
+    username: &str,
+) -> Result<Option<String>, sqlx::Error> {
+    sqlx::query_scalar("UPDATE public.users SET username = $2 WHERE id = $1 RETURNING username")
+        .bind(user_id)
+        .bind(username)
+        .fetch_optional(pool)
+        .await
+}
+
+/// Mengganti hash password akun berdasarkan ID.
+pub async fn ubah_hash_kata_sandi(
+    pool: &PgPool,
+    user_id: i64,
+    password_hash: &str,
+) -> Result<bool, sqlx::Error> {
+    let result = sqlx::query("UPDATE public.users SET password_hash = $2 WHERE id = $1")
+        .bind(user_id)
+        .bind(password_hash)
+        .execute(pool)
+        .await?;
+
+    Ok(result.rows_affected() > 0)
+}
+
+/// Menghapus akun non-admin kecuali akun yang sedang digunakan.
+pub async fn hapus_pengguna(
+    pool: &PgPool,
+    target_user_id: i64,
+    active_user_id: i64,
+) -> Result<bool, sqlx::Error> {
+    let deleted_id: Option<i64> = sqlx::query_scalar(
+        "DELETE FROM public.users \
+         WHERE id = $1 AND id <> $2 AND role <> 'admin' \
+         RETURNING id",
+    )
+    .bind(target_user_id)
+    .bind(active_user_id)
+    .fetch_optional(pool)
+    .await?;
+
+    Ok(deleted_id.is_some())
+}
+
+/// Memasukkan atau memperbarui akun admin awal dari konfigurasi environment.
 pub async fn simpan_atau_perbarui_pengguna(
     pool: &PgPool,
     username: &str,

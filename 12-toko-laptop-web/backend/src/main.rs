@@ -1,5 +1,5 @@
 //! Titik masuk utama aplikasi Toko Laptop.
-//! Dokumentasi lengkap: ../catatan/rust/main.md
+// Catatan: file:///home/rizki/projects/Rust/tugas/PKL/12-toko-laptop-web/catatan/backend/rust/main.md
 
 // Dependensi untuk menangani error, konfigurasi aplikasi, dan rute HTTP.
 use std::error::Error;
@@ -33,7 +33,7 @@ async fn main() -> Result<(), Box<dyn Error + Send + Sync>> {
     // Tampilkan status inisialisasi aplikasi dan database.
     println!("Koneksi PostgreSQL berhasil.");
     println!("Database migrations berhasil dijalankan.");
-    println!("Akun disinkronkan dari ADMIN_USERNAME dan ADMIN_PASSWORD.");
+    println!("Seed akun admin awal diperiksa dari konfigurasi environment.");
     println!("Database: {}", config.nama_database());
 
     // Bangun router dengan koneksi database dan pengaturan autentikasi.

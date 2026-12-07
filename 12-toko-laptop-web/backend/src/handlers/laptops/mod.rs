@@ -1,5 +1,5 @@
 //! Handler operasi laptop, dengan satu file untuk setiap aksi HTTP.
-//! Catatan: [Buka penjelasan](../../../catatan/rust/handlers/laptops/mod.md)
+// Catatan: file:///home/rizki/projects/Rust/tugas/PKL/12-toko-laptop-web/catatan/backend/rust/handlers/laptops/mod.md
 use crate::error::ApiError;
 use serde_json::{Value, json};
 

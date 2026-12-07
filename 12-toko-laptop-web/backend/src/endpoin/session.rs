@@ -1,3 +1,4 @@
+// Catatan: file:///home/rizki/projects/Rust/tugas/PKL/12-toko-laptop-web/catatan/backend/rust/endpoin-modules.md
 //! Endpoint sesi yang hanya tersedia setelah autentikasi.
 use axum::{
     Router,

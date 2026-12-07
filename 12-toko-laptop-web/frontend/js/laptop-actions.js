@@ -1,3 +1,4 @@
+// Catatan: file:///home/rizki/projects/Rust/tugas/PKL/12-toko-laptop-web/catatan/frontend/js/laptop-actions.md
 // Dialog detail serta aksi tambah, ubah, hapus, dan pembelian laptop.
 import {
   api,
@@ -9,7 +10,7 @@ import {
   state,
   toast,
 } from "./shared.js";
-import { normalizeLaptop } from "./dashboard-view.js";
+import { normalizeLaptop } from "./inventory-view.js";
 import { refreshDashboard } from "./dashboard.js";
 
 function showDialog(title, subtitle, body, onReady) {
@@ -151,14 +152,22 @@ function receiptMarkup(receipt) {
     <div class="receipt-product">
       <strong>${esc(receipt.nama_laptop)}</strong>
       <span>${esc(receipt.merek_laptop)}</span>
-      <div><span>${receipt.jumlah} unit × ${rupiah(receipt.harga_satuan)}</span><strong>${rupiah(receipt.total)}</strong></div>
+      <div>
+        <span>${receipt.jumlah} unit × ${rupiah(receipt.harga_satuan)}</span>
+        <strong>${rupiah(receipt.total)}</strong>
+      </div>
     </div>
     <div class="receipt-total"><span>Total dibayar</span><strong>${rupiah(receipt.total)}</strong></div>
     <div class="receipt-meta receipt-payment">
-      <div><span>Metode</span><strong>${esc(paymentLabels[receipt.metode_pembayaran] || receipt.metode_pembayaran)}</strong></div>
+      <div>
+        <span>Metode</span>
+        <strong>${esc(paymentLabels[receipt.metode_pembayaran] || receipt.metode_pembayaran)}</strong>
+      </div>
       <div><span>Status</span><strong>Berhasil (simulasi)</strong></div>
     </div>
-    <p class="receipt-note">Transaksi ini hanya simulasi untuk keperluan demonstrasi. Tidak ada uang yang ditagihkan.</p>
+    <p class="receipt-note">
+      Transaksi ini hanya simulasi untuk keperluan demonstrasi. Tidak ada uang yang ditagihkan.
+    </p>
     <div class="dialog-actions receipt-actions no-print">
       <button class="secondary-button" type="button" data-action="close-dialog">Tutup</button>
       <button class="primary-button" type="button" data-action="print-receipt">Cetak struk</button>
@@ -275,7 +284,9 @@ function bindBuyForm(laptop) {
     const paymentMessage = document.querySelector("#payment-simulation-message");
     if (paymentMessage) {
       const method = paymentLabels[paymentSelect?.value] || "Metode pembayaran";
-      paymentMessage.textContent = `${method} dipilih. Tekan tombol untuk menyelesaikan simulasi; tidak ada uang yang ditagihkan.`;
+      paymentMessage.textContent =
+        `${method} dipilih. Tekan tombol untuk menyelesaikan simulasi; ` +
+        "tidak ada uang yang ditagihkan.";
     }
   };
   quantityInput?.addEventListener("input", updateCheckoutSummary);
@@ -318,7 +329,10 @@ export async function openBuy(id) {
       `${laptop.nama} · ${laptop.merek}`,
       html`<div class="checkout-product">
           <span class="checkout-product-icon">${icons.laptop}</span>
-          <div><strong>${esc(laptop.nama)}</strong><span>${esc(laptop.merek)} · ${Number(laptop.stok)} unit tersedia</span></div>
+          <div>
+            <strong>${esc(laptop.nama)}</strong>
+            <span>${esc(laptop.merek)} · ${Number(laptop.stok)} unit tersedia</span>
+          </div>
           <strong class="checkout-product-price">${esc(laptop.harga)}</strong>
         </div>
         <p class="checkout-description">${esc(laptop.deskripsi || "")}</p>
@@ -326,7 +340,15 @@ export async function openBuy(id) {
           <div class="checkout-fields">
             <div class="field">
               <label for="buy-quantity">Jumlah pembelian</label>
-              <input id="buy-quantity" name="jumlah" type="number" min="1" max="${Number(laptop.stok)}" value="1" required />
+              <input
+                id="buy-quantity"
+                name="jumlah"
+                type="number"
+                min="1"
+                max="${Number(laptop.stok)}"
+                value="1"
+                required
+              />
             </div>
             <div class="field payment-field">
               <label for="payment-method">Metode pembayaran</label>
@@ -341,9 +363,19 @@ export async function openBuy(id) {
           <div class="checkout-summary" aria-live="polite">
             <div><span>Harga satuan</span><strong>${esc(laptop.harga)}</strong></div>
             <div><span>Jumlah</span><strong id="checkout-quantity">1 unit</strong></div>
-            <div class="checkout-total"><span>Total simulasi</span><strong id="checkout-total">${esc(laptop.harga)}</strong></div>
+            <div class="checkout-total">
+              <span>Total simulasi</span>
+              <strong id="checkout-total">${esc(laptop.harga)}</strong>
+            </div>
           </div>
-          <p class="simulation-note" id="payment-simulation-message" role="status" aria-live="polite">QRIS dipilih. Tidak ada QR sungguhan atau tagihan ke rekening.</p>
+          <p
+            class="simulation-note"
+            id="payment-simulation-message"
+            role="status"
+            aria-live="polite"
+          >
+            QRIS dipilih. Tidak ada QR sungguhan atau tagihan ke rekening.
+          </p>
           <div class="dialog-actions dialog-actions-spread">
             <button class="secondary-button" type="button" data-action="close-dialog">Batal</button>
             <button class="primary-button" type="submit">${icons.cart} Bayar &amp; buat struk</button>
