@@ -1,11 +1,11 @@
 # `handlers/system.rs`
 
-> **Navigasi:** [Indeks catatan](../../README.md) · [README proyek(../../../../backend/README.md) · [Endpoint API(../../../../backend/endpoin.md)
+> **Navigasi:** [Indeks catatan](../../README.md) · [README proyek](../../../../backend/README.md) · [Endpoint API](../../../../backend/endpoin.md)
 
 ![Ilustrasi: Health check: sinyal HTTP saja](../../ilustrasi/halaman/24-system.svg "Health check: sinyal HTTP saja")
 
 
-[Buka source `system.rs`(../../../../backend/src/handlers/system.rs)
+[Buka source `system.rs`](../../../../backend/src/handlers/system.rs)
 
 ## Tujuan
 
@@ -47,6 +47,6 @@ Pemeriksaan koneksi PostgreSQL dilakukan saat startup. Jika dibutuhkan health ch
 
 ## Route
 
-Fungsi ini dipasang sebagai `GET /health` di [`endpoin/health.rs`(../../../../backend/src/endpoin/health.rs).
+Fungsi ini dipasang sebagai `GET /health` di [`endpoin/health.rs`](../../../../backend/src/endpoin/health.rs).
 
 **Buka file source langsung:** [backend/src/handlers/system.rs](file:///home/rizki/projects/Rust/tugas/PKL/12-toko-laptop-web/backend/src/handlers/system.rs)

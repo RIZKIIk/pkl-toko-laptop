@@ -1,11 +1,11 @@
 # `src/config.rs`
 
-> **Navigasi:** [Indeks catatan](../README.md) · [README proyek(../../../backend/README.md) · [Endpoint API(../../../backend/endpoin.md)
+> **Navigasi:** [Indeks catatan](../README.md) · [README proyek](../../../backend/README.md) · [Endpoint API](../../../backend/endpoin.md)
 
 ![Ilustrasi: Konfigurasi melewati gerbang](../ilustrasi/halaman/12-config.svg "Konfigurasi melewati gerbang")
 
 
-[Buka kode sumber `config.rs`(../../../backend/src/config.rs)
+[Buka kode sumber `config.rs`](../../../backend/src/config.rs)
 
 ## Tanggung jawab file
 

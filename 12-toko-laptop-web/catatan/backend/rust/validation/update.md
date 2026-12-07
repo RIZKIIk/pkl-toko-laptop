@@ -1,11 +1,11 @@
 # `src/validation/update.rs`
 
-> **Navigasi:** [Indeks catatan](../../README.md) · [README proyek(../../../../backend/README.md) · [Endpoint API(../../../../backend/endpoin.md)
+> **Navigasi:** [Indeks catatan](../../README.md) · [README proyek](../../../../backend/README.md) · [Endpoint API](../../../../backend/endpoin.md)
 
 ![Ilustrasi: PATCH validasi hanya nilai hadir](../../ilustrasi/halaman/47-update.svg "PATCH validasi hanya nilai hadir")
 
 
-[Buka source `update.rs`(../../../../backend/src/validation/update.rs)
+[Buka source `update.rs`](../../../../backend/src/validation/update.rs)
 
 ## Tujuan
 

@@ -1,6 +1,6 @@
 # Endpoint backend (`src/endpoin/`)
 
-> **Navigasi:** [Indeks catatan](../README.md) · [README proyek(../../../backend/README.md) · [Endpoint API(../../../backend/endpoin.md)
+> **Navigasi:** [Indeks catatan](../README.md) · [README proyek](../../../backend/README.md) · [Endpoint API](../../../backend/endpoin.md)
 
 ![URL bertemu handler dan policy](../ilustrasi/halaman/42-routes.svg "Route publik dan terlindungi")
 
@@ -10,15 +10,15 @@ Folder `src/endpoin/` berisi pendaftaran URL dan method HTTP. Setiap file mengel
 
 | File | Tanggung jawab |
 | --- | --- |
-| [`mod.rs`(../../../backend/src/endpoin/mod.rs) | Menggabungkan router fitur, memasang middleware autentikasi untuk endpoint privat, lalu memasang state, JWT, dan session. |
-| [`login.rs`(../../../backend/src/endpoin/login.rs) | `POST /api/auth/login`; endpoint publik. |
-| [`session.rs`(../../../backend/src/endpoin/session.rs) | `GET /api/auth/session` dan `POST /api/auth/logout`; perlu login. |
-| [`profile.rs`(../../../backend/src/endpoin/profile.rs) | `PATCH /api/auth/profile` dan `PATCH /api/auth/password`; pengguna mengubah akun sendiri. |
-| [`laptops.rs`(../../../backend/src/endpoin/laptops.rs) | Daftar, detail, tambah, ubah, hapus, dan beli laptop. |
-| [`admin.rs`(../../../backend/src/endpoin/admin.rs) | Daftar role, membuat akun, dan mengubah role akun. Middleware role membatasi akses ke admin. |
-| [`health.rs`(../../../backend/src/endpoin/health.rs) | `GET /health`. |
-| [`pages.rs`(../../../backend/src/endpoin/pages.rs) | Halaman login, lupa password, dashboard, kelola/tambah akun, serta redirect dari `/` dan `/register`. |
-| [`assets.rs`(../../../backend/src/endpoin/assets.rs) | File CSS, JavaScript, dan gambar dari allowlist compile-time. |
+| [`mod.rs`](../../../backend/src/endpoin/mod.rs) | Menggabungkan router fitur, memasang middleware autentikasi untuk endpoint privat, lalu memasang state, JWT, dan session. |
+| [`login.rs`](../../../backend/src/endpoin/login.rs) | `POST /api/auth/login`; endpoint publik. |
+| [`session.rs`](../../../backend/src/endpoin/session.rs) | `GET /api/auth/session` dan `POST /api/auth/logout`; perlu login. |
+| [`profile.rs`](../../../backend/src/endpoin/profile.rs) | `PATCH /api/auth/profile` dan `PATCH /api/auth/password`; pengguna mengubah akun sendiri. |
+| [`laptops.rs`](../../../backend/src/endpoin/laptops.rs) | Daftar, detail, tambah, ubah, hapus, dan beli laptop. |
+| [`admin.rs`](../../../backend/src/endpoin/admin.rs) | Daftar role, membuat akun, dan mengubah role akun. Middleware role membatasi akses ke admin. |
+| [`health.rs`](../../../backend/src/endpoin/health.rs) | `GET /health`. |
+| [`pages.rs`](../../../backend/src/endpoin/pages.rs) | Halaman login, lupa password, dashboard, kelola/tambah akun, serta redirect dari `/` dan `/register`. |
+| [`assets.rs`](../../../backend/src/endpoin/assets.rs) | File CSS, JavaScript, dan gambar dari allowlist compile-time. |
 
 `src/routes.rs` hanya menjadi jalur kompatibilitas yang me-re-export `endpoin::buat_router`. Kode server menggunakan `endpoin::buat_router` langsung.
 
@@ -59,6 +59,6 @@ Dengan susunan ini, route baru cukup ditambahkan pada modul fitur yang sesuai, l
 - [`main.rs`](main.md) memanggil `endpoin::buat_router` setelah konfigurasi, database, dan Redis siap.
 - [`handlers/`](handlers.md) menjalankan alur request yang ditunjuk oleh route.
 - [`auth/middleware.rs`](auth/middleware.md) memeriksa identitas dan izin role pada grup privat.
-- [Dokumentasi endpoint API(../../../backend/endpoin.md) menjelaskan payload dan response untuk client.
+- [Dokumentasi endpoint API](../../../backend/endpoin.md) menjelaskan payload dan response untuk client.
 
 **Buka file source langsung:** [backend/src/routes.rs](file:///home/rizki/projects/Rust/tugas/PKL/12-toko-laptop-web/backend/src/routes.rs)

@@ -1,6 +1,6 @@
 # `user-actions.js` — Pengelolaan Akun oleh Admin
 
-> **Navigasi:** [Indeks JavaScript](README.md) · [Source(../../../frontend/js/user-actions.js) · [Dashboard](dashboard-view.md) · [Endpoint akun](../../../backend/endpoin.md)
+> **Navigasi:** [Indeks JavaScript](README.md) · [Source](../../../frontend/js/user-actions.js) · [Dashboard](dashboard-view.md) · [Endpoint akun](../../../backend/endpoin.md)
 
 Modul ini memuat halaman kelola akun sekaligus form admin untuk membuat akun. Halaman kelola meminta `GET /api/admin/users` dan `GET /api/admin/roles`, lalu menyediakan pencarian username, filter role, perubahan role otomatis melalui `PATCH /api/admin/users/{username}/role`, dan penghapusan akun buyer/restocker melalui `DELETE /api/admin/users/{username}`. Penghapusan membuka dialog yang meminta admin mengetik ulang username. Form pembuatan akun mengirim username, password, dan role pilihan ke `POST /api/admin/users`.
 

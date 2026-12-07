@@ -1,11 +1,11 @@
 # `src/validation/id.rs`
 
-> **Navigasi:** [Indeks catatan](../../README.md) · [README proyek(../../../../backend/README.md) · [Endpoint API(../../../../backend/endpoin.md)
+> **Navigasi:** [Indeks catatan](../../README.md) · [README proyek](../../../../backend/README.md) · [Endpoint API](../../../../backend/endpoin.md)
 
 ![Ilustrasi: ID path jadi bilangan aman](../../ilustrasi/halaman/44-id.svg "ID path jadi bilangan aman")
 
 
-[Buka source `id.rs`(../../../../backend/src/validation/id.rs)
+[Buka source `id.rs`](../../../../backend/src/validation/id.rs)
 
 ## Tujuan
 

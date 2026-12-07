@@ -1,6 +1,6 @@
 # Perbedaan Session dan JWT
 
-> **Navigasi:** [Indeks catatan](../../README.md) · [README proyek(../../../../backend/README.md) · [Middleware autentikasi](middleware.md)
+> **Navigasi:** [Indeks catatan](../../README.md) · [README proyek](../../../../backend/README.md) · [Middleware autentikasi](middleware.md)
 
 ![Dua jalur autentikasi](../../ilustrasi/halaman/10-session.svg "JWT bearer dan session cookie menuju identitas yang sama")
 

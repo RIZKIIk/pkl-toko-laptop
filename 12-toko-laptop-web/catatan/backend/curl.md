@@ -1,6 +1,6 @@
 # Panduan `curl` API
 
-> **Navigasi:** [Indeks catatan](README.md) · [README proyek(../../backend/README.md) · [Endpoint API(../../backend/endpoin.md)
+> **Navigasi:** [Indeks catatan](README.md) · [README proyek](../../backend/README.md) · [Endpoint API](../../backend/endpoin.md)
 
 ![Ilustrasi: Dari terminal ke endpoint](ilustrasi/halaman/05-curl.svg "Dari terminal ke endpoint")
 

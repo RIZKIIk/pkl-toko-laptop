@@ -1,6 +1,6 @@
 # `base.css` — Fondasi Visual
 
-> **Navigasi:** [Indeks CSS](README.md) · [Source(../../../frontend/css/base.css)
+> **Navigasi:** [Indeks CSS](README.md) · [Source](../../../frontend/css/base.css)
 
 File ini memuat nilai global yang dipakai komponen lain.
 

@@ -1,11 +1,11 @@
 # Model dan payload
 
-> **Navigasi:** [Indeks catatan](../README.md) · [README proyek(../../../backend/README.md) · [Endpoint API(../../../backend/endpoin.md)
+> **Navigasi:** [Indeks catatan](../README.md) · [README proyek](../../../backend/README.md) · [Endpoint API](../../../backend/endpoin.md)
 
 ![Ilustrasi: Perjalanan tipe data](../ilustrasi/halaman/33-models.svg "Perjalanan tipe data")
 
 
-[Buka modul model(../../../backend/src/models/mod.rs)
+[Buka modul model](../../../backend/src/models/mod.rs)
 
 ## Tanggung jawab
 

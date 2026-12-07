@@ -1,6 +1,6 @@
 # `theme.js` — Tombol Terang/Gelap
 
-> **Navigasi:** [Indeks JavaScript](README.md) · [Source(../../../frontend/js/theme.js) · [Inisialisasi awal](theme-init.md) · [CSS tema](../css/theme.md)
+> **Navigasi:** [Indeks JavaScript](README.md) · [Source](../../../frontend/js/theme.js) · [Inisialisasi awal](theme-init.md) · [CSS tema](../css/theme.md)
 
 Modul ini membuat markup tombol tema dan mengubah preferensi tema saat tombol diklik.
 

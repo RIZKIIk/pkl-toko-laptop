@@ -1,11 +1,11 @@
 # `src/models/laptop/mod.rs`
 
-> **Navigasi:** [Indeks catatan](../../../README.md) · [README proyek(../../../../../backend/README.md) · [Endpoint API(../../../../../backend/endpoin.md)
+> **Navigasi:** [Indeks catatan](../../../README.md) · [README proyek](../../../../../backend/README.md) · [Endpoint API](../../../../../backend/endpoin.md)
 
 ![Ilustrasi: Submodul laptop diekspor](../../../ilustrasi/halaman/30-mod.svg "Submodul laptop diekspor")
 
 
-[Buka source `laptop/mod.rs`(../../../../../backend/src/models/laptop/mod.rs)
+[Buka source `laptop/mod.rs`](../../../../../backend/src/models/laptop/mod.rs)
 
 ## Tujuan
 

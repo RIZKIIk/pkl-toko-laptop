@@ -1,6 +1,6 @@
 # `login.css` — Halaman Akun
 
-> **Navigasi:** [Indeks CSS](README.md) · [Source(../../../frontend/css/login.css) · [Markup login](../js/login.md)
+> **Navigasi:** [Indeks CSS](README.md) · [Source](../../../frontend/css/login.css) · [Markup login](../js/login.md)
 
 File ini menata halaman masuk dan bantuan lupa password, termasuk panel promosi, logo, form, input password, tombol, serta pesan.
 

@@ -1,11 +1,11 @@
 # `src/validation/text.rs`
 
-> **Navigasi:** [Indeks catatan](../../README.md) · [README proyek(../../../../backend/README.md) · [Endpoint API(../../../../backend/endpoin.md)
+> **Navigasi:** [Indeks catatan](../../README.md) · [README proyek](../../../../backend/README.md) · [Endpoint API](../../../../backend/endpoin.md)
 
 ![Ilustrasi: Aturan teks: trim lalu cek](../../ilustrasi/halaman/46-text.svg "Aturan teks: trim lalu cek")
 
 
-[Buka source `text.rs`(../../../../backend/src/validation/text.rs)
+[Buka source `text.rs`](../../../../backend/src/validation/text.rs)
 
 ## Tujuan
 

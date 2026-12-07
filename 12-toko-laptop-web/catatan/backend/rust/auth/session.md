@@ -1,12 +1,12 @@
 # `src/auth/session.rs`
 
-> **Navigasi:** [Indeks catatan](../../README.md) · [README proyek(../../../../backend/README.md) · [Endpoint API(../../../../backend/endpoin.md)
+> **Navigasi:** [Indeks catatan](../../README.md) · [README proyek](../../../../backend/README.md) · [Endpoint API](../../../../backend/endpoin.md)
 
 ![Ilustrasi siklus session cookie](../../ilustrasi/halaman/52-auth-session.svg "Cookie client menunjuk ke session di Redis")
 
 [Bandingkan session dan JWT](sesi_jwt.md)
 
-[Buka source `session.rs`(../../../../backend/src/auth/session.rs)
+[Buka source `session.rs`](../../../../backend/src/auth/session.rs)
 
 ## Tanggung jawab
 

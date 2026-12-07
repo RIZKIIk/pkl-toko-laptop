@@ -1,6 +1,6 @@
 # `purchase.rs` — Model Struk Pembelian
 
-> **Navigasi:** [Indeks model(../../../../README.md) · [Handler pembelian](../handlers/laptops/buy.md) · [Presenter struk](../presenters/purchase-response.md)
+> **Navigasi:** [Indeks model](../../../../README.md) · [Handler pembelian](../handlers/laptops/buy.md) · [Presenter struk](../presenters/purchase-response.md)
 
 **Buka source:** [purchase.rs](file:///home/rizki/projects/Rust/tugas/PKL/12-toko-laptop-web/backend/src/models/purchase.rs)
 

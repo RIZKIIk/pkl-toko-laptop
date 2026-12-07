@@ -12,10 +12,10 @@ Untuk memahami implementasi, ikuti urutan **README ini → gambaran backend/fron
 ├── frontend/
 │   ├── css/       # Style halaman akun, dashboard, komponen, tema, dan responsive
 │   ├── images/    # Ilustrasi SVG frontend
-│   ├── js/        # Modul API, akun, tema, sidebar, dashboard, dan aksi produk
-└── catatan/
-    ├── backend/   # Dokumentasi backend Rust, API, database, dan alur aplikasi
-    └── frontend/  # Dokumentasi HTML, CSS, JavaScript, dan UI frontend
+│   └── js/        # Modul API, akun, tema, sidebar, dashboard, dan aksi produk
+├── catatan/
+│   ├── backend/   # Dokumentasi backend Rust, API, database, dan alur aplikasi
+│   └── frontend/  # Dokumentasi HTML, CSS, JavaScript, dan UI frontend
 ├── start-containers.sh  # Menyalakan Redis, PostgreSQL, dan RedisInsight
 ├── flow_toko_laptop.drawio
 └── README.md

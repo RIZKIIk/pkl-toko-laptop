@@ -1,11 +1,11 @@
 # `src/presenters/laptop_response.rs`
 
-> **Navigasi:** [Indeks catatan](../../README.md) · [README proyek(../../../../backend/README.md) · [Endpoint API(../../../../backend/endpoin.md)
+> **Navigasi:** [Indeks catatan](../../README.md) · [README proyek](../../../../backend/README.md) · [Endpoint API](../../../../backend/endpoin.md)
 
 ![Ilustrasi: Entity dipilih jadi response](../../ilustrasi/halaman/34-laptop-response.svg "Entity dipilih jadi response")
 
 
-[Buka source `laptop_response.rs`(../../../../backend/src/presenters/laptop_response.rs)
+[Buka source `laptop_response.rs`](../../../../backend/src/presenters/laptop_response.rs)
 
 ## Tujuan
 

@@ -1,6 +1,6 @@
 # CSS Dashboard — Ringkasan dan Inventaris
 
-> **Navigasi:** [Indeks CSS](README.md) · [Ringkasan(../../../frontend/css/dashboard-summary.css) · [Inventaris(../../../frontend/css/dashboard.css) · [Markup dashboard](../js/dashboard-view.md)
+> **Navigasi:** [Indeks CSS](README.md) · [Ringkasan](../../../frontend/css/dashboard-summary.css) · [Inventaris](../../../frontend/css/dashboard.css) · [Markup dashboard](../js/dashboard-view.md)
 
 Gaya dashboard dibagi menjadi dua file: `dashboard-summary.css` menata metrik, daftar stok yang perlu diperhatikan, dan grafik status; `dashboard.css` menata tabel katalog, pencarian, filter, dan aksi produk. Shell aplikasi dan navigasi berada di `layout.css` serta `layout-overrides.css`; halaman profil dan kelola akun punya stylesheet masing-masing.
 
@@ -18,7 +18,7 @@ Gaya dashboard dibagi menjadi dua file: `dashboard-summary.css` menata metrik, d
 
 ## Mengubah navigasi dengan aman
 
-Shell dan sidebar memiliki markup di [dashboard-shell.js(../../../frontend/js/dashboard-shell.js), perilaku di [sidebar.js](../js/sidebar.md), dan gaya di `layout.css` serta `layout-overrides.css`. Saat mengganti nama atau class, sesuaikan markup, perilaku, dan stylesheet terkait.
+Shell dan sidebar memiliki markup di [dashboard-shell.js](../../../frontend/js/dashboard-shell.js), perilaku di [sidebar.js](../js/sidebar.md), dan gaya di `layout.css` serta `layout-overrides.css`. Saat mengganti nama atau class, sesuaikan markup, perilaku, dan stylesheet terkait.
 
 **Buka file source langsung:** [frontend/css/dashboard.css](file:///home/rizki/projects/Rust/tugas/PKL/12-toko-laptop-web/frontend/css/dashboard.css)
 

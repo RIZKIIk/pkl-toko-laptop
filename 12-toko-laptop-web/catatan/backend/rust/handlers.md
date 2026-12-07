@@ -1,11 +1,11 @@
 # Handler HTTP
 
-> **Navigasi:** [Indeks catatan](../README.md) · [README proyek(../../../backend/README.md) · [Endpoint API(../../../backend/endpoin.md)
+> **Navigasi:** [Indeks catatan](../README.md) · [README proyek](../../../backend/README.md) · [Endpoint API](../../../backend/endpoin.md)
 
 ![Ilustrasi: Handler sebagai pengarah request](../ilustrasi/halaman/25-handlers.svg "Handler sebagai pengarah request")
 
 
-[Buka modul handler(../../../backend/src/handlers/mod.rs)
+[Buka modul handler](../../../backend/src/handlers/mod.rs)
 
 ## Peran handler
 
@@ -40,7 +40,7 @@ handlers/
 
 ## Alur request umum
 
-1. Axum memilih handler berdasarkan route dan method di modul [`endpoin/`(../../../backend/src/endpoin).
+1. Axum memilih handler berdasarkan route dan method di modul [`endpoin/`](../../../backend/src/endpoin).
 2. Axum menjalankan extractor yang tertulis di parameter fungsi, misalnya `State<PgPool>` untuk pool, `Path<i64>` untuk ID URL, dan `Json<T>` untuk body JSON bertipe `T`.
 3. Handler memanggil [validation](validation.md) bila ada input yang perlu diperiksa. Bila validator mengembalikan `Err`, operator `?` mengakhiri handler dan meneruskan error.
 4. Handler memanggil [repository](repositories.md) untuk operasi PostgreSQL. Pemanggilan asynchronous diikuti `.await`; `?` meneruskan kegagalan query.

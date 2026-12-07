@@ -1,11 +1,11 @@
 # `src/models/laptop/update_payload.rs`
 
-> **Navigasi:** [Indeks catatan](../../../README.md) · [README proyek(../../../../../backend/README.md) · [Endpoint API(../../../../../backend/endpoin.md)
+> **Navigasi:** [Indeks catatan](../../../README.md) · [README proyek](../../../../../backend/README.md) · [Endpoint API](../../../../../backend/endpoin.md)
 
 ![Ilustrasi: PATCH: field yang absen tetap None](../../../ilustrasi/halaman/31-update-payload.svg "PATCH: field yang absen tetap None")
 
 
-[Buka source `update_payload.rs`(../../../../../backend/src/models/laptop/update_payload.rs)
+[Buka source `update_payload.rs`](../../../../../backend/src/models/laptop/update_payload.rs)
 
 ## Tujuan
 

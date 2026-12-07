@@ -1,11 +1,11 @@
 # `src/lib.rs`
 
-> **Navigasi:** [Indeks catatan](../README.md) · [README proyek(../../../backend/README.md) · [Endpoint API(../../../backend/endpoin.md)
+> **Navigasi:** [Indeks catatan](../README.md) · [README proyek](../../../backend/README.md) · [Endpoint API](../../../backend/endpoin.md)
 
 ![Ilustrasi: Library crate membuka modul](../ilustrasi/halaman/26-lib.svg "Library crate membuka modul")
 
 
-[Buka kode sumber `lib.rs`(../../../backend/src/lib.rs)
+[Buka kode sumber `lib.rs`](../../../backend/src/lib.rs)
 
 ## Tanggung jawab file
 

@@ -1,6 +1,6 @@
 # `dashboard.js` — Session dan Pengambilan Data
 
-> **Navigasi:** [Indeks JavaScript](README.md) · [Source(../../../frontend/js/dashboard.js) · [Tampilan dashboard](dashboard-view.md) · [Helper API](shared.md)
+> **Navigasi:** [Indeks JavaScript](README.md) · [Source](../../../frontend/js/dashboard.js) · [Tampilan dashboard](dashboard-view.md) · [Helper API](shared.md)
 
 File ini mengatur pemeriksaan session dan pemilihan halaman dashboard, profil, kelola akun admin, serta tambah akun.
 

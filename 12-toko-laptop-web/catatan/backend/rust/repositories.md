@@ -1,11 +1,11 @@
 # Repository database
 
-> **Navigasi:** [Indeks catatan](../README.md) · [README proyek(../../../backend/README.md) · [Endpoint API(../../../backend/endpoin.md)
+> **Navigasi:** [Indeks catatan](../README.md) · [README proyek](../../../backend/README.md) · [Endpoint API](../../../backend/endpoin.md)
 
 ![Ilustrasi: Handler memakai repository](../ilustrasi/halaman/41-repositories.svg "Handler memakai repository")
 
 
-[Buka modul repository(../../../backend/src/repositories/mod.rs)
+[Buka modul repository](../../../backend/src/repositories/mod.rs)
 
 ## Tanggung jawab
 

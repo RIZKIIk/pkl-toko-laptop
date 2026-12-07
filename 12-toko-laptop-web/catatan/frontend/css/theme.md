@@ -1,6 +1,6 @@
 # `theme.css` — Mode Gelap
 
-> **Navigasi:** [Indeks CSS](README.md) · [Source(../../../frontend/css/theme.css) · [Perilaku tombol tema](../js/theme.md) · [Tema awal](../js/theme-init.md)
+> **Navigasi:** [Indeks CSS](README.md) · [Source](../../../frontend/css/theme.css) · [Perilaku tombol tema](../js/theme.md) · [Tema awal](../js/theme-init.md)
 
 Aturan mode gelap diawali selector `:root[data-theme="dark"]`. JavaScript mengatur atribut `data-theme` pada elemen `<html>`; CSS kemudian mengganti custom properties dan beberapa komponen yang memerlukan warna khusus.
 

@@ -1,6 +1,6 @@
 # `sidebar.js` — Menu Desktop dan Drawer Ponsel
 
-> **Navigasi:** [Indeks JavaScript](README.md) · [Source(../../../frontend/js/sidebar.js) · [Markup](dashboard-view.md) · [CSS sidebar](../css/dashboard.md) · [Aturan mobile](../css/responsive.md)
+> **Navigasi:** [Indeks JavaScript](README.md) · [Source](../../../frontend/js/sidebar.js) · [Markup](dashboard-view.md) · [CSS sidebar](../css/dashboard.md) · [Aturan mobile](../css/responsive.md)
 
 Modul ini mengelola menu aktif, sidebar ringkas desktop, dan drawer navigasi ponsel.
 

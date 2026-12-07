@@ -1,13 +1,13 @@
 # Panduan Postman
 
-> **Navigasi:** [README proyek(../../backend/README.md) · [Endpoint API(../../backend/endpoin.md) · [Panduan curl](curl.md)
+> **Navigasi:** [README proyek](../../backend/README.md) · [Endpoint API](../../backend/endpoin.md) · [Panduan curl](curl.md)
 
 ![Alur collection Postman](ilustrasi/halaman/06-postman.svg "Environment, login, CRUD laptop, dan pemeriksaan hasil")
 
 Gunakan collection dan environment lokal berikut untuk mencoba backend:
 
-- [Collection API(../../backend/postman/toko-laptop-app.postman_collection.json)
-- [Environment lokal(../../backend/postman/toko-laptop-app.local.postman_environment.json)
+- [Collection API](../../backend/postman/toko-laptop-app.postman_collection.json)
+- [Environment lokal](../../backend/postman/toko-laptop-app.local.postman_environment.json)
 
 ## Persiapan
 

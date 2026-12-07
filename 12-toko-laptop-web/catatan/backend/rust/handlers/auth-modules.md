@@ -1,6 +1,6 @@
 # Submodul Handler Autentikasi
 
-> **Navigasi:** [Indeks backend](../../README.md) · [Handler auth](auth.md) · [Modul autentikasi](../auth/mod.md) · [Endpoint(../../../../backend/endpoin.md)
+> **Navigasi:** [Indeks backend](../../README.md) · [Handler auth](auth.md) · [Modul autentikasi](../auth/mod.md) · [Endpoint](../../../../backend/endpoin.md)
 
 `handlers/auth.rs` menjadi pintu masuk modul; implementasi fitur yang lebih besar berada pada direktori `handlers/auth/`.
 
@@ -24,4 +24,4 @@
 - `Response` dan `StatusCode` menentukan body serta status HTTP; `Result<..., ApiError>` memungkinkan jalur gagal diterjemahkan secara konsisten.
 - `#[derive(Deserialize)]` membuat struct dapat dibaca dari JSON; nama field dipetakan dari key JSON.
 
-Handler menyusun alur HTTP, sedangkan password, session, role, dan query tetap dipisahkan ke auth service, session/JWT, serta repository. Kontrak API lengkap ada di [endpoin.md(../../../../backend/endpoin.md).
+Handler menyusun alur HTTP, sedangkan password, session, role, dan query tetap dipisahkan ke auth service, session/JWT, serta repository. Kontrak API lengkap ada di [endpoin.md](../../../../backend/endpoin.md).

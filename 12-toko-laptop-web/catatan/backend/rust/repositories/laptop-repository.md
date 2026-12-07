@@ -1,11 +1,11 @@
 # `src/repositories/laptop_repository.rs`
 
-> **Navigasi:** [Indeks catatan](../../README.md) · [README proyek(../../../../backend/README.md) · [Endpoint API(../../../../backend/endpoin.md)
+> **Navigasi:** [Indeks catatan](../../README.md) · [README proyek](../../../../backend/README.md) · [Endpoint API](../../../../backend/endpoin.md)
 
 ![Ilustrasi: Query laptop dan hasilnya](../../ilustrasi/halaman/38-laptop-repository.svg "Query laptop dan hasilnya")
 
 
-[Buka source `laptop_repository.rs`(../../../../backend/src/repositories/laptop_repository.rs)
+[Buka source `laptop_repository.rs`](../../../../backend/src/repositories/laptop_repository.rs)
 
 ## Tujuan
 

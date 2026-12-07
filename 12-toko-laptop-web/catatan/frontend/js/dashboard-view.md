@@ -1,8 +1,8 @@
 # `dashboard-view.js` — Ringkasan Dashboard
 
-> **Navigasi:** [Indeks JavaScript](README.md) · [Source(../../../frontend/js/dashboard-view.js) · [Data dashboard](dashboard.md) · [Inventaris(../../../frontend/js/inventory-view.js) · [Shell(../../../frontend/js/dashboard-shell.js)
+> **Navigasi:** [Indeks JavaScript](README.md) · [Source](../../../frontend/js/dashboard-view.js) · [Data dashboard](dashboard.md) · [Inventaris](../../../frontend/js/inventory-view.js) · [Shell](../../../frontend/js/dashboard-shell.js)
 
-Modul ini merender ringkasan stok dan katalog pada halaman dashboard. Pengambilan data dan pemilihan route berada di [dashboard.js](dashboard.md); sidebar berada di [dashboard-shell.js(../../../frontend/js/dashboard-shell.js), sedangkan tabel katalog berada di [inventory-view.js(../../../frontend/js/inventory-view.js).
+Modul ini merender ringkasan stok dan katalog pada halaman dashboard. Pengambilan data dan pemilihan route berada di [dashboard.js](dashboard.md); sidebar berada di [dashboard-shell.js](../../../frontend/js/dashboard-shell.js), sedangkan tabel katalog berada di [inventory-view.js](../../../frontend/js/inventory-view.js).
 
 ## Ringkasan persediaan
 
@@ -12,7 +12,7 @@ Ringkasan menggabungkan jumlah model menipis dan habis, misalnya **“2 model pe
 
 ## Katalog
 
-`inventoryMarkup()` dari [inventory-view.js(../../../frontend/js/inventory-view.js) membentuk tabel dan kontrol filter. Katalog ditempatkan setelah ringkasan; tautan **Lihat katalog** mengarah ke bagian tersebut. Normalisasi data API juga dilakukan oleh modul inventaris supaya tampilan dan aksi produk memakai bentuk data yang sama.
+`inventoryMarkup()` dari [inventory-view.js](../../../frontend/js/inventory-view.js) membentuk tabel dan kontrol filter. Katalog ditempatkan setelah ringkasan; tautan **Lihat katalog** mengarah ke bagian tersebut. Normalisasi data API juga dilakukan oleh modul inventaris supaya tampilan dan aksi produk memakai bentuk data yang sama.
 
 ## Keamanan markup dan tampilan
 

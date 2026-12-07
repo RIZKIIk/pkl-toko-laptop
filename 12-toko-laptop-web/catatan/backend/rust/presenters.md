@@ -1,11 +1,11 @@
 # Presenter response
 
-> **Navigasi:** [Indeks catatan](../README.md) · [README proyek(../../../backend/README.md) · [Endpoint API(../../../backend/endpoin.md)
+> **Navigasi:** [Indeks catatan](../README.md) · [README proyek](../../../backend/README.md) · [Endpoint API](../../../backend/endpoin.md)
 
 ![Ilustrasi: Lapisan response menjaga kontrak](../ilustrasi/halaman/37-presenters.svg "Lapisan response menjaga kontrak")
 
 
-[Buka modul presenter(../../../backend/src/presenters/mod.rs)
+[Buka modul presenter](../../../backend/src/presenters/mod.rs)
 
 ## Tanggung jawab
 

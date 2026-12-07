@@ -1,6 +1,6 @@
 # `laptop-actions.js` — Detail dan Operasi Produk
 
-> **Navigasi:** [Indeks JavaScript](README.md) · [Source(../../../frontend/js/laptop-actions.js) · [API dashboard](dashboard.md) · [Helper](shared.md)
+> **Navigasi:** [Indeks JavaScript](README.md) · [Source](../../../frontend/js/laptop-actions.js) · [API dashboard](dashboard.md) · [Helper](shared.md)
 
 Modul ini menampilkan dialog dan mengirim request API untuk detail, tambah, ubah, hapus, serta pembelian laptop.
 

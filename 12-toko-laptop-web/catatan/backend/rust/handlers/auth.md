@@ -1,10 +1,10 @@
 # `src/handlers/auth.rs`
 
-> **Navigasi:** [Indeks catatan](../../README.md) · [README proyek(../../../../backend/README.md) · [Endpoint API(../../../../backend/endpoin.md)
+> **Navigasi:** [Indeks catatan](../../README.md) · [README proyek](../../../../backend/README.md) · [Endpoint API](../../../../backend/endpoin.md)
 
 ![Ilustrasi: Login: cek akun lalu terbitkan akses](../../ilustrasi/halaman/17-auth.svg "Login: cek akun lalu terbitkan akses")
 
-[Buka kode sumber `auth.rs`(../../../../backend/src/handlers/auth.rs)
+[Buka kode sumber `auth.rs`](../../../../backend/src/handlers/auth.rs)
 
 ## Tanggung jawab dan alur request
 

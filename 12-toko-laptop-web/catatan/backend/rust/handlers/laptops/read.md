@@ -1,11 +1,11 @@
 # `src/handlers/laptops/read.rs`
 
-> **Navigasi:** [Indeks catatan](../../../README.md) · [README proyek(../../../../../backend/README.md) · [Endpoint API(../../../../../backend/endpoin.md)
+> **Navigasi:** [Indeks catatan](../../../README.md) · [README proyek](../../../../../backend/README.md) · [Endpoint API](../../../../../backend/endpoin.md)
 
 ![Ilustrasi: Dua cara membaca resource](../../../ilustrasi/halaman/21-read.svg "Dua cara membaca resource")
 
 
-[Buka source `read.rs`(../../../../../backend/src/handlers/laptops/read.rs)
+[Buka source `read.rs`](../../../../../backend/src/handlers/laptops/read.rs)
 
 ## Tujuan
 

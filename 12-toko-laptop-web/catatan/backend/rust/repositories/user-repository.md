@@ -1,11 +1,11 @@
 # `src/repositories/user_repository.rs`
 
-> **Navigasi:** [Indeks catatan](../../README.md) · [README proyek(../../../../backend/README.md) · [Endpoint API(../../../../backend/endpoin.md)
+> **Navigasi:** [Indeks catatan](../../README.md) · [README proyek](../../../../backend/README.md) · [Endpoint API](../../../../backend/endpoin.md)
 
 ![Ilustrasi: Akses data akun](../../ilustrasi/halaman/40-user-repository.svg "Akses data akun")
 
 
-[Buka source `user_repository.rs`(../../../../backend/src/repositories/user_repository.rs)
+[Buka source `user_repository.rs`](../../../../backend/src/repositories/user_repository.rs)
 
 ## Tujuan
 

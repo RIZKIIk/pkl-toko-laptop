@@ -1,6 +1,6 @@
 # `components.css` — Komponen Bersama
 
-> **Navigasi:** [Indeks CSS](README.md) · [Source(../../../frontend/css/components.css)
+> **Navigasi:** [Indeks CSS](README.md) · [Source](../../../frontend/css/components.css)
 
 File ini menata elemen yang dipakai lintas halaman: dialog native, tombol tutup, form di dialog, toast, indikator loading kecil, tombol sidebar, dan pengubah tema.
 

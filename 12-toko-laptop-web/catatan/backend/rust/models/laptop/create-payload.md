@@ -1,11 +1,11 @@
 # `src/models/laptop/create_payload.rs`
 
-> **Navigasi:** [Indeks catatan](../../../README.md) · [README proyek(../../../../../backend/README.md) · [Endpoint API(../../../../../backend/endpoin.md)
+> **Navigasi:** [Indeks catatan](../../../README.md) · [README proyek](../../../../../backend/README.md) · [Endpoint API](../../../../../backend/endpoin.md)
 
 ![Ilustrasi: Kontrak data POST](../../../ilustrasi/halaman/28-create-payload.svg "Kontrak data POST")
 
 
-[Buka source `create_payload.rs`(../../../../../backend/src/models/laptop/create_payload.rs)
+[Buka source `create_payload.rs`](../../../../../backend/src/models/laptop/create_payload.rs)
 
 ## Tujuan
 

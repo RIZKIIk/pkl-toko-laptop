@@ -1,11 +1,11 @@
 # `src/validation/mod.rs`
 
-> **Navigasi:** [Indeks catatan](../../README.md) · [README proyek(../../../../backend/README.md) · [Endpoint API(../../../../backend/endpoin.md)
+> **Navigasi:** [Indeks catatan](../../README.md) · [README proyek](../../../../backend/README.md) · [Endpoint API](../../../../backend/endpoin.md)
 
 ![Ilustrasi: Gerbang validator per operasi](../../ilustrasi/halaman/45-mod.svg "Gerbang validator per operasi")
 
 
-[Buka source `validation/mod.rs`(../../../../backend/src/validation/mod.rs)
+[Buka source `validation/mod.rs`](../../../../backend/src/validation/mod.rs)
 
 ## Tujuan
 

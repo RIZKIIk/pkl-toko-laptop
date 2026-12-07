@@ -1,8 +1,8 @@
 # `shared.js` — State dan Helper Bersama
 
-> **Navigasi:** [Indeks JavaScript](README.md) · [Source(../../../frontend/js/shared.js) · [Alur frontend](../01-gambaran-frontend.md)
+> **Navigasi:** [Indeks JavaScript](README.md) · [Source](../../../frontend/js/shared.js) · [Alur frontend](../01-gambaran-frontend.md)
 
-Modul ini mengekspor elemen global, state, error API, wrapper `fetch`, serta fungsi yang dipakai beberapa halaman. Kumpulan template ikon SVG berada di [icons.js(../../../frontend/js/icons.js) dan diekspor ulang oleh `shared.js` agar modul lama tetap dapat mengimpornya dari satu tempat.
+Modul ini mengekspor elemen global, state, error API, wrapper `fetch`, serta fungsi yang dipakai beberapa halaman. Kumpulan template ikon SVG berada di [icons.js](../../../frontend/js/icons.js) dan diekspor ulang oleh `shared.js` agar modul lama tetap dapat mengimpornya dari satu tempat.
 
 ## State aplikasi
 

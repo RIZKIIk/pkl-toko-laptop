@@ -1,12 +1,12 @@
 # `src/auth/middleware.rs`
 
-> **Navigasi:** [Indeks catatan](../../README.md) · [README proyek(../../../../backend/README.md) · [Endpoint API(../../../../backend/endpoin.md)
+> **Navigasi:** [Indeks catatan](../../README.md) · [README proyek](../../../../backend/README.md) · [Endpoint API](../../../../backend/endpoin.md)
 
 ![Ilustrasi pemeriksaan middleware autentikasi](../../ilustrasi/halaman/51-auth-middleware.svg "JWT atau session diperiksa bersama identitas dan role")
 
 ![Header Authorization untuk bearer token](../../ilustrasi/halaman/07-http.svg "Middleware memverifikasi Authorization sebelum mengizinkan request")
 
-[Buka source `middleware.rs`(../../../../backend/src/auth/middleware.rs)
+[Buka source `middleware.rs`](../../../../backend/src/auth/middleware.rs)
 
 ## Tujuan dan cakupan
 
@@ -19,10 +19,10 @@ Pemeriksaan dibagi ke beberapa bagian:
 | Bagian | Tanggung jawab |
 | --- | --- |
 | [JWT](jwt.md) | Membaca bearer token serta memeriksa signature dan expiry. |
-| [`JwtTokenStore`(../../../../backend/src/auth/token_store.rs) | Memastikan ID JWT masih terdaftar di Redis dan belum kedaluwarsa/dicabut. |
+| [`JwtTokenStore`](../../../../backend/src/auth/token_store.rs) | Memastikan ID JWT masih terdaftar di Redis dan belum kedaluwarsa/dicabut. |
 | [Session](session.md) | Membaca username dari session cookie. |
 | `wajibkan_autentikasi` | Memilih identitas, memeriksa ulang ke database, mengotorisasi role, dan meneruskan request. |
-| [`UserRole::boleh_mengakses`(../../../../backend/src/auth/role.rs) | Menentukan akses berdasarkan role, HTTP method, dan path. |
+| [`UserRole::boleh_mengakses`](../../../../backend/src/auth/role.rs) | Menentukan akses berdasarkan role, HTTP method, dan path. |
 
 ## Data yang diterima middleware
 
@@ -84,7 +84,7 @@ Semua baris di bawah tetap mensyaratkan identitas yang valid. Matriks ini berlak
 | `restocker` | `GET` pada path laptop tersebut dan `PATCH` pada path yang diawali `/api/laptops/`. |
 | Semua role terautentikasi | `GET /api/auth/session`, `POST /api/auth/logout`, `PATCH /api/auth/profile`, dan `PATCH /api/auth/password` untuk akun sendiri. |
 
-Dengan demikian, `buyer` dapat membaca laptop dan membeli stok yang tersedia, tetapi tidak dapat mengubah atau menghapus data laptop. `restocker` dapat membaca dan memperbarui laptop, tetapi tidak dapat membuat atau menghapusnya. Role non-admin juga tidak dapat mengakses route admin. Aturan role berada di [`role.rs`(../../../../backend/src/auth/role.rs).
+Dengan demikian, `buyer` dapat membaca laptop dan membeli stok yang tersedia, tetapi tidak dapat mengubah atau menghapus data laptop. `restocker` dapat membaca dan memperbarui laptop, tetapi tidak dapat membuat atau menghapusnya. Role non-admin juga tidak dapat mengakses route admin. Aturan role berada di [`role.rs`](../../../../backend/src/auth/role.rs).
 
 ## Integrasi dengan route dan handler
 

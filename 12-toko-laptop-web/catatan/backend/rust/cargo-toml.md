@@ -1,11 +1,11 @@
 # `Cargo.toml`
 
-> **Navigasi:** [Indeks catatan](../README.md) · [README proyek(../../../backend/README.md) · [Endpoint API(../../../backend/endpoin.md)
+> **Navigasi:** [Indeks catatan](../README.md) · [README proyek](../../../backend/README.md) · [Endpoint API](../../../backend/endpoin.md)
 
 ![Ilustrasi: Peta dependency Cargo](../ilustrasi/halaman/11-cargo-toml.svg "Peta dependency Cargo")
 
 
-[Buka file `Cargo.toml`(../../../backend/Cargo.toml)
+[Buka file `Cargo.toml`](../../../backend/Cargo.toml)
 
 ## Tanggung jawab file
 

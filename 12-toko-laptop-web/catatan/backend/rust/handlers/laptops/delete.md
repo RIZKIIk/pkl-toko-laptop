@@ -1,11 +1,11 @@
 # `src/handlers/laptops/delete.rs`
 
-> **Navigasi:** [Indeks catatan](../../../README.md) · [README proyek(../../../../../backend/README.md) · [Endpoint API(../../../../../backend/endpoin.md)
+> **Navigasi:** [Indeks catatan](../../../README.md) · [README proyek](../../../../../backend/README.md) · [Endpoint API](../../../../../backend/endpoin.md)
 
 ![Ilustrasi: DELETE bercabang pada hasil query](../../../ilustrasi/halaman/19-delete.svg "DELETE bercabang pada hasil query")
 
 
-[Buka source `delete.rs`(../../../../../backend/src/handlers/laptops/delete.rs)
+[Buka source `delete.rs`](../../../../../backend/src/handlers/laptops/delete.rs)
 
 ## Tujuan
 

@@ -1,11 +1,11 @@
 # `src/models/mod.rs`
 
-> **Navigasi:** [Indeks catatan](../../README.md) · [README proyek(../../../../backend/README.md) · [Endpoint API(../../../../backend/endpoin.md)
+> **Navigasi:** [Indeks catatan](../../README.md) · [README proyek](../../../../backend/README.md) · [Endpoint API](../../../../backend/endpoin.md)
 
 ![Ilustrasi: Modul model mengumpulkan tipe](../../ilustrasi/halaman/32-mod.svg "Modul model mengumpulkan tipe")
 
 
-[Buka source `models/mod.rs`(../../../../backend/src/models/mod.rs)
+[Buka source `models/mod.rs`](../../../../backend/src/models/mod.rs)
 
 ## Tujuan
 

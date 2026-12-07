@@ -1,11 +1,11 @@
 # `handlers/mod.rs`
 
-> **Navigasi:** [Indeks catatan](../../README.md) · [README proyek(../../../../backend/README.md) · [Endpoint API(../../../../backend/endpoin.md)
+> **Navigasi:** [Indeks catatan](../../README.md) · [README proyek](../../../../backend/README.md) · [Endpoint API](../../../../backend/endpoin.md)
 
 ![Ilustrasi: Pohon modul handler](../../ilustrasi/halaman/23-mod.svg "Pohon modul handler")
 
 
-[Buka source `handlers/mod.rs`(../../../../backend/src/handlers/mod.rs)
+[Buka source `handlers/mod.rs`](../../../../backend/src/handlers/mod.rs)
 
 ## Tujuan
 
@@ -36,6 +36,6 @@ Detail fungsi ada pada [auth](auth.md), [system](system.md), dan [operasi laptop
 
 ## Posisi dalam alur
 
-Folder [`endpoin/`(../../../../backend/src/endpoin) menghubungkan URL dan method ke handler dengan jalur fitur, misalnya `handlers::auth::masuk` atau `handlers::laptops::daftar_laptop`. Ekspor flat di `handlers/mod.rs` hanya menjaga kompatibilitas pemakai lama. Endpoint privat dan admin dipasang bersama middleware autentikasi/otorisasi di router; handler meneruskan query ke repository.
+Folder [`endpoin/`](../../../../backend/src/endpoin) menghubungkan URL dan method ke handler dengan jalur fitur, misalnya `handlers::auth::masuk` atau `handlers::laptops::daftar_laptop`. Ekspor flat di `handlers/mod.rs` hanya menjaga kompatibilitas pemakai lama. Endpoint privat dan admin dipasang bersama middleware autentikasi/otorisasi di router; handler meneruskan query ke repository.
 
 **Buka file source langsung:** [backend/src/handlers/mod.rs](file:///home/rizki/projects/Rust/tugas/PKL/12-toko-laptop-web/backend/src/handlers/mod.rs)

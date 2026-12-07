@@ -1,6 +1,6 @@
 # Alur Kerja Aplikasi
 
-> **Navigasi:** [Indeks catatan](README.md) · [README proyek(../../backend/README.md) · [Endpoint API(../../backend/endpoin.md)
+> **Navigasi:** [Indeks catatan](README.md) · [README proyek](../../backend/README.md) · [Endpoint API](../../backend/endpoin.md)
 
 ![Ilustrasi: Satu request, melewati 6 lapisan](ilustrasi/halaman/03-02-alur-kerja-aplikasi.svg "Satu request, melewati 6 lapisan")
 
@@ -157,4 +157,4 @@ Endpoint ini tidak memakai presenter karena response hanya membawa status, pesan
 
 ## Lanjut belajar
 
-Untuk melihat pasangan method/URL yang tepat, buka [routes](rust/routes.md). Untuk melihat handler per operasi, buka [handlers](rust/handlers.md) lalu [handler laptop](rust/handlers/laptops/mod.md). Contoh request ada di [endpoin.md(../../backend/endpoin.md) dan [Postman collection(../../backend/postman/toko-laptop-app.postman_collection.json).
+Untuk melihat pasangan method/URL yang tepat, buka [routes](rust/routes.md). Untuk melihat handler per operasi, buka [handlers](rust/handlers.md) lalu [handler laptop](rust/handlers/laptops/mod.md). Contoh request ada di [endpoin.md](../../backend/endpoin.md) dan [Postman collection](../../backend/postman/toko-laptop-app.postman_collection.json).

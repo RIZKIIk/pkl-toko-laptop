@@ -2,7 +2,7 @@
 
 > **Navigasi:** [Modul auth](mod.md) · [Middleware](middleware.md) · [Session](session.md)
 
-Redis dipakai untuk session cookie dan registry JWT aktif. Akses JWT terpusat di [`token_store.rs`(../../../../backend/src/auth/token_store.rs), sedangkan session diakses melalui `tower-sessions`.
+Redis dipakai untuk session cookie dan registry JWT aktif. Akses JWT terpusat di [`token_store.rs`](../../../../backend/src/auth/token_store.rs), sedangkan session diakses melalui `tower-sessions`.
 
 ## Key yang disimpan
 
@@ -40,7 +40,7 @@ Logout melalui API memakai operasi `JwtTokenStore::cabut` lalu menghapus session
 
 ## Hubungan dengan source
 
-- [`token_store.rs`(../../../../backend/src/auth/token_store.rs) membuat key, menyimpan TTL, memeriksa status, dan mencabut token.
-- [`middleware.rs`(../../../../backend/src/auth/middleware.rs) memeriksa registry untuk JWT maupun session cookie.
-- [`session.rs`(../../../../backend/src/auth/session.rs) menyimpan username dan `jwt_id` pada session server-side.
+- [`token_store.rs`](../../../../backend/src/auth/token_store.rs) membuat key, menyimpan TTL, memeriksa status, dan mencabut token.
+- [`middleware.rs`](../../../../backend/src/auth/middleware.rs) memeriksa registry untuk JWT maupun session cookie.
+- [`session.rs`](../../../../backend/src/auth/session.rs) menyimpan username dan `jwt_id` pada session server-side.
 - [Dashboard watcher](../../../../frontend/js/dashboard.js) memeriksa status session agar logout terlihat di UI tanpa menunggu klik berikutnya.

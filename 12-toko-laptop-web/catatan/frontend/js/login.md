@@ -1,6 +1,6 @@
 # `login.js` — Masuk ke Akun
 
-> **Navigasi:** [Indeks JavaScript](README.md) · [Source(../../../frontend/js/login.js) · [Helper API](shared.md) · [Form admin membuat akun](user-actions.md)
+> **Navigasi:** [Indeks JavaScript](README.md) · [Source](../../../frontend/js/login.js) · [Helper API](shared.md) · [Form admin membuat akun](user-actions.md)
 
 `renderLogin()` membuat halaman masuk, lalu menambahkan event untuk tombol lihat password dan submit form.
 
@@ -27,6 +27,6 @@ Event click mengganti `input.type` dari `password` ke `text` atau sebaliknya. Te
 
 Panel promosi menggunakan gambar SVG lokal `/assets/images/laptopku-hero.svg` dengan `alt=""` karena ilustrasi hanya dekoratif. Pada layar sempit panel tersebut disembunyikan, sedangkan logo brand dipindahkan ke baris atas form.
 
-`renderForgotPassword()` dan `renderRegister()` berada di [auth-pages.js(../../../frontend/js/auth-pages.js) dan memakai shell auth yang sama dengan halaman login. Pemulihan lewat email dan pendaftaran mandiri belum tersedia di backend, jadi pengiriman form menampilkan arahan untuk menghubungi admin toko.
+`renderForgotPassword()` dan `renderRegister()` berada di [auth-pages.js](../../../frontend/js/auth-pages.js) dan memakai shell auth yang sama dengan halaman login. Pemulihan lewat email dan pendaftaran mandiri belum tersedia di backend, jadi pengiriman form menampilkan arahan untuk menghubungi admin toko.
 
 **Buka file source langsung:** [frontend/js/login.js](file:///home/rizki/projects/Rust/tugas/PKL/12-toko-laptop-web/frontend/js/login.js)

@@ -1,11 +1,11 @@
 # `src/models/laptop/entity.rs`
 
-> **Navigasi:** [Indeks catatan](../../../README.md) · [README proyek(../../../../../backend/README.md) · [Endpoint API(../../../../../backend/endpoin.md)
+> **Navigasi:** [Indeks catatan](../../../README.md) · [README proyek](../../../../../backend/README.md) · [Endpoint API](../../../../../backend/endpoin.md)
 
 ![Ilustrasi: Baris database menjadi entity](../../../ilustrasi/halaman/29-entity.svg "Baris database menjadi entity")
 
 
-[Buka source `entity.rs`(../../../../../backend/src/models/laptop/entity.rs)
+[Buka source `entity.rs`](../../../../../backend/src/models/laptop/entity.rs)
 
 ## Tujuan
 

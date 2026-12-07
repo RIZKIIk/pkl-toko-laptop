@@ -1,11 +1,11 @@
 # `src/presenters/mod.rs`
 
-> **Navigasi:** [Indeks catatan](../../README.md) · [README proyek(../../../../backend/README.md) · [Endpoint API(../../../../backend/endpoin.md)
+> **Navigasi:** [Indeks catatan](../../README.md) · [README proyek](../../../../backend/README.md) · [Endpoint API](../../../../backend/endpoin.md)
 
 ![Ilustrasi: Modul presenter mengekspos formatter](../../ilustrasi/halaman/35-mod.svg "Modul presenter mengekspos formatter")
 
 
-[Buka source `presenters/mod.rs`(../../../../backend/src/presenters/mod.rs)
+[Buka source `presenters/mod.rs`](../../../../backend/src/presenters/mod.rs)
 
 ## Tujuan
 

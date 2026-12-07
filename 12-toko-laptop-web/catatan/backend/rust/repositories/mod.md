@@ -1,11 +1,11 @@
 # `src/repositories/mod.rs`
 
-> **Navigasi:** [Indeks catatan](../../README.md) · [README proyek(../../../../backend/README.md) · [Endpoint API(../../../../backend/endpoin.md)
+> **Navigasi:** [Indeks catatan](../../README.md) · [README proyek](../../../../backend/README.md) · [Endpoint API](../../../../backend/endpoin.md)
 
 ![Ilustrasi: Repository dipisah menurut domain](../../ilustrasi/halaman/39-mod.svg "Repository dipisah menurut domain")
 
 
-[Buka source `repositories/mod.rs`(../../../../backend/src/repositories/mod.rs)
+[Buka source `repositories/mod.rs`](../../../../backend/src/repositories/mod.rs)
 
 ## Tujuan
 

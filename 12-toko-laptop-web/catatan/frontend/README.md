@@ -16,9 +16,9 @@ Folder ini menjelaskan cara kerja frontend LaptopKu dari struktur halaman sampai
 | --- | --- |
 | Paham halaman yang tampil | [Gambaran frontend](01-gambaran-frontend.md) → [HTML](html/struktur-halaman.md) → [Dashboard](js/dashboard-view.md) |
 | Paham tampilan | [Sintaks dasar](02-sintaks-dasar.md) → [CSS](css/README.md) → [tema gelap](css/theme.md) |
-| Paham login dan akun | [HTML](html/struktur-halaman.md) → [shared.js](js/shared.md) → [login.js](js/login.md) → [auth-pages.js(../../frontend/js/auth-pages.js) → [user-actions.js](js/user-actions.md) |
-| Paham data laptop | [dashboard.js](js/dashboard.md) → [dashboard-view.js](js/dashboard-view.md) → [inventory-view.js(../../frontend/js/inventory-view.js) → [laptop-actions.js](js/laptop-actions.md) |
-| Paham menu samping | [Shell aplikasi(../../frontend/js/dashboard-shell.js) → [perilaku sidebar](js/sidebar.md) → [aturan layar kecil](css/responsive.md) |
+| Paham login dan akun | [HTML](html/struktur-halaman.md) → [shared.js](js/shared.md) → [login.js](js/login.md) → [auth-pages.js](../../frontend/js/auth-pages.js) → [user-actions.js](js/user-actions.md) |
+| Paham data laptop | [dashboard.js](js/dashboard.md) → [dashboard-view.js](js/dashboard-view.md) → [inventory-view.js](../../frontend/js/inventory-view.js) → [laptop-actions.js](js/laptop-actions.md) |
+| Paham menu samping | [Shell aplikasi](../../frontend/js/dashboard-shell.js) → [perilaku sidebar](js/sidebar.md) → [aturan layar kecil](css/responsive.md) |
 
 ## Peta source frontend
 

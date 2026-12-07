@@ -1,11 +1,11 @@
 # `src/handlers/laptops/mod.rs`
 
-> **Navigasi:** [Indeks catatan](../../../README.md) · [README proyek(../../../../../backend/README.md) · [Endpoint API(../../../../../backend/endpoin.md)
+> **Navigasi:** [Indeks catatan](../../../README.md) · [README proyek](../../../../../backend/README.md) · [Endpoint API](../../../../../backend/endpoin.md)
 
 ![Ilustrasi: Modul laptop mengelompokkan aksi](../../../ilustrasi/halaman/20-mod.svg "Modul laptop mengelompokkan aksi")
 
 
-[Buka source `laptops/mod.rs`(../../../../../backend/src/handlers/laptops/mod.rs)
+[Buka source `laptops/mod.rs`](../../../../../backend/src/handlers/laptops/mod.rs)
 
 ## Tujuan
 

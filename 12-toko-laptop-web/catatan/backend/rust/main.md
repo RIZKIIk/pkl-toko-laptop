@@ -1,11 +1,11 @@
 # `src/main.rs`
 
-> **Navigasi:** [Indeks catatan](../README.md) · [README proyek(../../../backend/README.md) · [Endpoint API(../../../backend/endpoin.md)
+> **Navigasi:** [Indeks catatan](../README.md) · [README proyek](../../../backend/README.md) · [Endpoint API](../../../backend/endpoin.md)
 
 ![Ilustrasi: Startup sampai server mendengar](../ilustrasi/halaman/27-main.svg "Startup sampai server mendengar")
 
 
-[Buka kode `main.rs`(../../../backend/src/main.rs)
+[Buka kode `main.rs`](../../../backend/src/main.rs)
 
 ## Tujuan file
 

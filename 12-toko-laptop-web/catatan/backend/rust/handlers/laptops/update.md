@@ -1,11 +1,11 @@
 # `src/handlers/laptops/update.rs`
 
-> **Navigasi:** [Indeks catatan](../../../README.md) · [README proyek(../../../../../backend/README.md) · [Endpoint API(../../../../../backend/endpoin.md)
+> **Navigasi:** [Indeks catatan](../../../README.md) · [README proyek](../../../../../backend/README.md) · [Endpoint API](../../../../../backend/endpoin.md)
 
 ![Ilustrasi: PATCH mengubah field terpilih](../../../ilustrasi/halaman/22-update.svg "PATCH mengubah field terpilih")
 
 
-[Buka source `update.rs`(../../../../../backend/src/handlers/laptops/update.rs)
+[Buka source `update.rs`](../../../../../backend/src/handlers/laptops/update.rs)
 
 ## Tujuan
 

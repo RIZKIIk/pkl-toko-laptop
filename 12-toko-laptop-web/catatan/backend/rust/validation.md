@@ -1,11 +1,11 @@
 # Validasi input
 
-> **Navigasi:** [Indeks catatan](../README.md) · [README proyek(../../../backend/README.md) · [Endpoint API(../../../backend/endpoin.md)
+> **Navigasi:** [Indeks catatan](../README.md) · [README proyek](../../../backend/README.md) · [Endpoint API](../../../backend/endpoin.md)
 
 ![Ilustrasi: Validasi memisahkan request dari SQL](../ilustrasi/halaman/48-validation.svg "Validasi memisahkan request dari SQL")
 
 
-[Buka modul validation(../../../backend/src/validation/mod.rs)
+[Buka modul validation](../../../backend/src/validation/mod.rs)
 
 ## Tanggung jawab
 

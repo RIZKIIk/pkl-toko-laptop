@@ -27,3 +27,19 @@ Breakpoint CSS harus sejalan dengan `MOBILE_LAYOUT` di [sidebar.js](../js/sideba
 
 Setiap file berisi `@media` dan selector biasa. Deklarasi di dalam breakpoint hanya aktif pada rentang viewport yang ditentukan; properti yang sama mengikuti cascade, specificity, dan urutan pemuatan seperti CSS lainnya.
 
+## Responsif akun
+
+`responsive-accounts.css` menata baris pengguna dan toolbar pada breakpoint 820px, lalu mengubah kontrol role, label, dan tombol aksi menjadi susunan yang lebih padat pada 620px.
+
+## Responsif profil
+
+`responsive-profile.css` mengubah header profil, grid detail, tombol form, dan field password menjadi susunan yang muat pada layar selebar 620px atau kurang.
+
+## Responsif autentikasi
+
+`responsive-auth.css` menyesuaikan layout promosi dan form pada 900px, kemudian mengatur padding dan lebar konten pada 420px.
+
+## Responsif dashboard
+
+`responsive.css` menangani breakpoint utama dashboard, sidebar drawer, katalog, dan komponen umum. Untuk perubahan menu, cek juga nilai breakpoint dan perilaku di [`sidebar.js`](../js/sidebar.md).
+

@@ -2,7 +2,7 @@
 
 > **Navigasi:** [Pusat catatan](../README.md) · [Sintaks dasar](../02-sintaks-dasar.md)
 
-**Buka source:** [index.html(../../../frontend/index.html)
+**Buka source:** [index.html](../../../frontend/index.html)
 
 `index.html` adalah dokumen awal yang dikirim server ke browser. Konten login dan dashboard kemudian dibuat oleh JavaScript di elemen `#app`.
 

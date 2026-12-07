@@ -21,6 +21,6 @@
 - Pseudo-class seperti `:hover` dan atribut seperti `[aria-expanded="true"]` menata state interaksi yang disetel JavaScript.
 - `@media (...)` menimpa aturan desktop pada ukuran viewport yang lebih kecil.
 
-Jika mengubah class shell, samakan nama class di [`dashboard-shell.js`(../../../frontend/js/dashboard-shell.js) dan [`sidebar.js`(../../../frontend/js/sidebar.js). Aturan breakpoint lanjutan dijelaskan di [responsive CSS](responsive.md).
+Jika mengubah class shell, samakan nama class di [`dashboard-shell.js`](../../../frontend/js/dashboard-shell.js) dan [`sidebar.js`](../../../frontend/js/sidebar.js). Aturan breakpoint lanjutan dijelaskan di [responsive CSS](responsive.md).
 
 **Kembali ke source:** [layout.css](file:///home/rizki/projects/Rust/tugas/PKL/12-toko-laptop-web/frontend/css/layout.css) · [layout-overrides.css](file:///home/rizki/projects/Rust/tugas/PKL/12-toko-laptop-web/frontend/css/layout-overrides.css)

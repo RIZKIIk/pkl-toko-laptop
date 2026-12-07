@@ -1,6 +1,6 @@
 # Modul Endpoint Axum
 
-> **Navigasi:** [Indeks backend](../README.md) · [Peta routes](routes.md) · [Handler](handlers.md) · [Kontrak API(../../../backend/endpoin.md)
+> **Navigasi:** [Indeks backend](../README.md) · [Peta routes](routes.md) · [Handler](handlers.md) · [Kontrak API](../../../backend/endpoin.md)
 
 Folder `src/endpoin/` hanya menghubungkan URL dan method HTTP ke handler. Tiap file fitur membentuk `Router`; `mod.rs` menggabungkan router tersebut dan memasang state serta middleware.
 
@@ -29,7 +29,7 @@ Router::new()
 
 ## Batas akses
 
-Login, halaman frontend, aset, dan health check berada di router publik. Route API lain dimasukkan ke router privat yang diberi middleware. Role spesifik diperiksa policy auth. Daftar method, URL, payload, dan status response ada di [dokumentasi endpoint(../../../backend/endpoin.md).
+Login, halaman frontend, aset, dan health check berada di router publik. Route API lain dimasukkan ke router privat yang diberi middleware. Role spesifik diperiksa policy auth. Daftar method, URL, payload, dan status response ada di [dokumentasi endpoint](../../../backend/endpoin.md).
 
 ### Ilustrasi route
 

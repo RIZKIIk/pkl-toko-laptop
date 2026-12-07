@@ -1,17 +1,17 @@
 # `src/auth/mod.rs`
 
-> **Navigasi:** [Indeks catatan](../../README.md) · [README proyek(../../../../backend/README.md) · [Endpoint API(../../../../backend/endpoin.md)
+> **Navigasi:** [Indeks catatan](../../README.md) · [README proyek](../../../../backend/README.md) · [Endpoint API](../../../../backend/endpoin.md)
 
 ![Ilustrasi: Auth dirangkai dari komponen](../../ilustrasi/halaman/09-mod.svg "Auth dirangkai dari komponen")
 
 
-[Buka source(../../../../backend/src/auth/mod.rs)
+[Buka source](../../../../backend/src/auth/mod.rs)
 
 ## Gambaran singkat
 
 Modul `auth` mengatur layanan autentikasi: menyiapkan akun admin, membuat akun melalui admin, memeriksa username dan password, serta menyediakan middleware untuk melindungi request.
 
-Modul ini tidak menangani query SQL secara langsung. Operasi tabel `users` diteruskan ke [user repository](../repositories/user-repository.md). Middleware autentikasi/otorisasi berada di [`middleware.rs`](middleware.md), pembentukan response HTTP berada di [`response.rs`](response.md), pengelolaan session berada di [`session.rs`](session.md), penerbitan/verifikasi JWT HS256 berada di [`jwt.rs`](jwt.md), dan registry JWT Redis berada di [`token_store.rs`(../../../../backend/src/auth/token_store.rs). Lihat [struktur key Redis](redis.md) untuk inspeksi dan pencabutan token.
+Modul ini tidak menangani query SQL secara langsung. Operasi tabel `users` diteruskan ke [user repository](../repositories/user-repository.md). Middleware autentikasi/otorisasi berada di [`middleware.rs`](middleware.md), pembentukan response HTTP berada di [`response.rs`](response.md), pengelolaan session berada di [`session.rs`](session.md), penerbitan/verifikasi JWT HS256 berada di [`jwt.rs`](jwt.md), dan registry JWT Redis berada di [`token_store.rs`](../../../../backend/src/auth/token_store.rs). Lihat [struktur key Redis](redis.md) untuk inspeksi dan pencabutan token.
 
 ```text
 src/auth/

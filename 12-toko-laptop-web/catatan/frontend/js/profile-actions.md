@@ -1,6 +1,6 @@
 # `profile-actions.js` — Pengaturan Profil
 
-> **Navigasi:** [Indeks JavaScript](README.md) · [Source(../../../frontend/js/profile-actions.js) · [Markup profil(../../../frontend/js/profile-view.js) · [Endpoint API](../../../backend/endpoin.md)
+> **Navigasi:** [Indeks JavaScript](README.md) · [Source](../../../frontend/js/profile-actions.js) · [Markup profil](../../../frontend/js/profile-view.js) · [Endpoint API](../../../backend/endpoin.md)
 
 Modul ini menangani dua form pada halaman profil: perubahan nama pengguna dan perubahan password. Listener dipasang pada `#app`, sehingga tetap berlaku setelah halaman dirender ulang.
 

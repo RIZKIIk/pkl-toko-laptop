@@ -1,6 +1,6 @@
 # `theme-init.js` — Tema Sebelum Halaman Digambar
 
-> **Navigasi:** [Indeks JavaScript](README.md) · [Source(../../../frontend/js/theme-init.js) · [Tombol tema](theme.md) · [CSS tema](../css/theme.md)
+> **Navigasi:** [Indeks JavaScript](README.md) · [Source](../../../frontend/js/theme-init.js) · [Tombol tema](theme.md) · [CSS tema](../css/theme.md)
 
 File ini dijalankan sebagai script biasa dari `<head>` di `index.html`, sebelum stylesheet, untuk mencegah halaman tampil sebentar dengan tema yang salah.
 

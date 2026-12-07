@@ -1,6 +1,6 @@
 # `purchase_response.rs` — JSON Struk
 
-> **Navigasi:** [Indeks presenter(../../../../README.md) · [Model pembelian](../models/purchase.md) · [Handler pembelian](../handlers/laptops/buy.md)
+> **Navigasi:** [Indeks presenter](../../../../README.md) · [Model pembelian](../models/purchase.md) · [Handler pembelian](../handlers/laptops/buy.md)
 
 **Buka source:** [purchase_response.rs](file:///home/rizki/projects/Rust/tugas/PKL/12-toko-laptop-web/backend/src/presenters/purchase_response.rs)
 
@@ -15,4 +15,4 @@
 - `json!({ ... })` membuat object JSON; ekspresi Rust di dalam value dievaluasi menjadi field JSON.
 - Nilai snapshot, jumlah, harga, status pembayaran, dan timestamp dipetakan ke key yang dibaca frontend.
 
-Pastikan perubahan nama key disinkronkan dengan receipt renderer frontend dan contoh response di [dokumentasi endpoint(../../../../backend/endpoin.md).
+Pastikan perubahan nama key disinkronkan dengan receipt renderer frontend dan contoh response di [dokumentasi endpoint](../../../../backend/endpoin.md).

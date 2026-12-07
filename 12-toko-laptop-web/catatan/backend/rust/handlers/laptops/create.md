@@ -1,11 +1,11 @@
 # `src/handlers/laptops/create.rs`
 
-> **Navigasi:** [Indeks catatan](../../../README.md) · [README proyek(../../../../../backend/README.md) · [Endpoint API(../../../../../backend/endpoin.md)
+> **Navigasi:** [Indeks catatan](../../../README.md) · [README proyek](../../../../../backend/README.md) · [Endpoint API](../../../../../backend/endpoin.md)
 
 ![Ilustrasi: POST membuat laptop baru](../../../ilustrasi/halaman/18-create.svg "POST membuat laptop baru")
 
 
-[Buka source `create.rs`(../../../../../backend/src/handlers/laptops/create.rs)
+[Buka source `create.rs`](../../../../../backend/src/handlers/laptops/create.rs)
 
 ## Tujuan
 

@@ -2,7 +2,7 @@
 
 > **Navigasi:** [Pusat frontend](../README.md) · [Sintaks dasar](../02-sintaks-dasar.md)
 
-Urutan stylesheet di [index.html(../../../frontend/index.html) menentukan bagaimana aturan dasar dan penyesuaian bertumpuk.
+Urutan stylesheet di [index.html](../../../frontend/index.html) menentukan bagaimana aturan dasar dan penyesuaian bertumpuk.
 
 | Urutan | Source | Tanggung jawab |
 | --- | --- | --- |
@@ -13,9 +13,9 @@ Urutan stylesheet di [index.html(../../../frontend/index.html) menentukan bagaim
 | 5 | [dashboard.css](dashboard.md) | Tabel inventaris, pencarian, filter, dan aksi produk. |
 | 6 | [dashboard-summary.css](dashboard.md) | Ringkasan metrik, daftar peringatan, dan grafik status stok. |
 | 7 | [accounts.css](accounts.md) | Daftar pengguna dan form kelola akun admin. |
-| 9 | [components.css](components.md) | Dialog, toast, dan komponen global. |
-| 10 | [responsive.css](responsive.md) · `responsive-profile.css` · `responsive-accounts.css` · `responsive-auth.css` | Aturan layar tablet dan ponsel per area halaman. |
-| 11 | [theme.css](theme.md) | Override warna dan komponen untuk mode gelap. |
+| 8 | [components.css](components.md) | Dialog, toast, dan komponen global. |
+| 9 | [responsive.css](responsive.md) · `responsive-profile.css` · `responsive-accounts.css` · `responsive-auth.css` | Aturan layar tablet dan ponsel per area halaman. |
+| 10 | [theme.css](theme.md) | Override warna dan komponen untuk mode gelap. |
 
 ## Cara membaca selector
 
@@ -26,5 +26,5 @@ Urutan stylesheet di [index.html(../../../frontend/index.html) menentukan bagaim
 - `:root[data-theme="dark"]` memilih dokumen ketika JavaScript mengatur `data-theme="dark"` pada elemen `<html>`.
 - `@media (max-width: 620px)` mengaktifkan aturan saat viewport 620 piksel atau lebih kecil.
 
-Untuk perubahan visual sidebar, periksa bersama-sama `layout.css`, `layout-overrides.css`, [responsive.css](responsive.md), markup di [dashboard-shell.js(../../../frontend/js/dashboard-shell.js), dan perilaku di [sidebar.js](../js/sidebar.md).
+Untuk perubahan visual sidebar, periksa bersama-sama `layout.css`, `layout-overrides.css`, [responsive.css](responsive.md), markup di [dashboard-shell.js](../../../frontend/js/dashboard-shell.js), dan perilaku di [sidebar.js](../js/sidebar.md).
 

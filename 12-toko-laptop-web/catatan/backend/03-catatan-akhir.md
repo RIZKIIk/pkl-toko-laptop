@@ -1,10 +1,10 @@
 # Catatan Akhir Toko Laptop App
 
-> **Navigasi:** [Indeks catatan](README.md) · [README proyek(../../backend/README.md) · [Dokumentasi endpoint(../../backend/endpoin.md)
+> **Navigasi:** [Indeks catatan](README.md) · [README proyek](../../backend/README.md) · [Dokumentasi endpoint](../../backend/endpoin.md)
 
 ![Ilustrasi ringkasan tanggung jawab lapisan aplikasi](ilustrasi/halaman/50-catatan-akhir.svg "Alur client melalui lapisan aplikasi hingga database")
 
-Halaman ini merangkum cara memahami dan menjalankan Toko Laptop App setelah mengikuti catatan per lapisan. Aplikasi ini adalah REST API inventaris laptop berbasis Rust, Axum, SQLx, dan PostgreSQL; tidak ada frontend dalam proyek ini.
+Halaman ini merangkum cara memahami dan menjalankan Toko Laptop App setelah mengikuti catatan per lapisan. Backend adalah REST API inventaris berbasis Rust, Axum, SQLx, dan PostgreSQL. Proyek yang sama juga menyertakan frontend HTML/CSS/JavaScript; backend menyajikan halaman serta aset frontend pada origin yang sama melalui router dan allowlist aset.
 
 ## Peta tanggung jawab
 
@@ -45,7 +45,7 @@ request -> handler -> validation -> repository -> PostgreSQL
 | `PATCH /api/laptops/{id}` | Admin, restocker |
 | `POST /api/admin/users`, `PATCH /api/admin/users/{username}/role` | Admin |
 
-Buyer hanya dapat membaca laptop. Restocker dapat membaca dan memperbarui laptop. Admin dapat mengakses semua route protected. Detail kontrak request/response ada di [dokumentasi endpoint(../../backend/endpoin.md).
+Buyer hanya dapat membaca laptop. Restocker dapat membaca dan memperbarui laptop. Admin dapat mengakses semua route protected. Detail kontrak request/response ada di [dokumentasi endpoint](../../backend/endpoin.md).
 
 ## Login, session, dan JWT
 
@@ -59,7 +59,7 @@ Lihat penjelasan terperinci tentang [middleware](rust/auth/middleware.md), [sess
 
 ## Menjalankan dan memeriksa
 
-Siapkan PostgreSQL dan environment sesuai [README proyek(../../backend/README.md), lalu jalankan perintah berikut dari folder `backend`:
+Siapkan PostgreSQL dan environment sesuai [README proyek](../../backend/README.md), lalu jalankan perintah berikut dari folder `backend`:
 
 ```bash
 cargo run

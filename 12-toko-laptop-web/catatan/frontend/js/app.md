@@ -1,6 +1,6 @@
 # `app.js` — Titik Masuk Aplikasi
 
-> **Navigasi:** [Indeks JavaScript](README.md) · [Source(../../../frontend/js/app.js) · [Helper bersama](shared.md)
+> **Navigasi:** [Indeks JavaScript](README.md) · [Source](../../../frontend/js/app.js) · [Helper bersama](shared.md)
 
 `app.js` mengimpor modul fitur, memasang event listener umum, lalu memilih halaman berdasarkan `location.pathname`.
 

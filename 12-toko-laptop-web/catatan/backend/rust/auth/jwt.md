@@ -1,10 +1,10 @@
 # Materi Final: JWT pada `src/auth/jwt.rs`
 
-> **Navigasi:** [Indeks catatan](../../README.md) · [README proyek(../../../../backend/README.md) · [Endpoint API(../../../../backend/endpoin.md)
+> **Navigasi:** [Indeks catatan](../../README.md) · [README proyek](../../../../backend/README.md) · [Endpoint API](../../../../backend/endpoin.md)
 
 ![Ilustrasi: Anatomi JWT dan masa hidup](../../ilustrasi/halaman/08-jwt.svg "Anatomi JWT dan masa hidup")
 
-[Bandingkan session dan JWT](sesi_jwt.md) · [Buka source `jwt.rs`(../../../../backend/src/auth/jwt.rs)
+[Bandingkan session dan JWT](sesi_jwt.md) · [Buka source `jwt.rs`](../../../../backend/src/auth/jwt.rs)
 
 ## 1. Tujuan modul
 
@@ -532,7 +532,7 @@ Hal yang perlu dijaga:
 - [Middleware autentikasi](middleware.md) membaca dan memverifikasi JWT, memeriksa database, lalu mengotorisasi request.
 - [Session](session.md) menjelaskan metode autentikasi cookie yang menjadi fallback.
 - [Perbandingan session dan JWT](sesi_jwt.md) membahas perbedaan serta perilaku logout.
-- [Role(../../../../backend/src/auth/role.rs) mendefinisikan enum `UserRole` yang dipakai middleware.
+- [Role](../../../../backend/src/auth/role.rs) mendefinisikan enum `UserRole` yang dipakai middleware.
 - [Repository user](../repositories/user-repository.md) menyediakan identitas dan role terkini pengguna.
 - [Routes](../routes.md) memasang `JwtService` sebagai extension router.
 - [Konfigurasi](../config.md) membaca serta memvalidasi `JWT_SECRET`.

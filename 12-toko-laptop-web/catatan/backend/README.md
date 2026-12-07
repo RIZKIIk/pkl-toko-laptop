@@ -37,7 +37,7 @@ Client → handler → validation → repository → PostgreSQL
 3. **Telusuri satu endpoint:** gunakan `POST /api/laptops` sebagai contoh pada [handler create](rust/handlers/laptops/create.md), [validator create](rust/validation/create.md), [repository laptop](rust/repositories/laptop-repository.md), dan [presenter response](rust/presenters/laptop-response.md).
 4. **Pelajari login:** mulai dari [handler auth](rust/handlers/auth.md), lanjut ke [perbedaan session dan JWT](rust/auth/sesi_jwt.md), [modul auth](rust/auth/mod.md), [session](rust/auth/session.md), [middleware](rust/auth/middleware.md), [JWT](rust/auth/jwt.md), dan [repository user](rust/repositories/user-repository.md).
 5. **Buka konsep per lapisan:** gunakan indeks [models](rust/models.md), [validation](rust/validation.md), [repositories](rust/repositories.md), atau [presenters](rust/presenters.md) untuk memilih file terkait.
-6. **Lihat kontrak client:** buka [dokumentasi endpoint(../../backend/endpoin.md), [contoh `curl`](curl.md), atau [skenario Postman](postman.md).
+6. **Lihat kontrak client:** buka [dokumentasi endpoint](../../backend/endpoin.md), [contoh `curl`](curl.md), atau [skenario Postman](postman.md).
 
 ## Misi belajar 15 menit
 
@@ -82,7 +82,7 @@ Centang setiap misi yang sudah bisa dijelaskan:
 
 ## Database dan autentikasi
 
-SQLx menerapkan baseline dan migration lanjutan saat startup. Relasi audit dan pembelian mempertahankan snapshot ketika akun atau laptop dihapus; migration terbaru juga mengindeks FK pembelian dan memvalidasi total struk. Buat backup sebelum menerapkan migration baru pada database lama. Lihat [skema dan aturan migration](rust/database/initial-schema.md) dan [DBML(../../backend/database/schema.dbml).
+SQLx menerapkan baseline dan migration lanjutan saat startup. Relasi audit dan pembelian mempertahankan snapshot ketika akun atau laptop dihapus; migration terbaru juga mengindeks FK pembelian dan memvalidasi total struk. Buat backup sebelum menerapkan migration baru pada database lama. Lihat [skema dan aturan migration](rust/database/initial-schema.md) dan [DBML](../../backend/database/schema.dbml).
 
 ## Batasan yang perlu diingat
 

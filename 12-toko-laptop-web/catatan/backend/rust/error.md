@@ -1,11 +1,11 @@
 # `src/error.rs`
 
-> **Navigasi:** [Indeks catatan](../README.md) · [README proyek(../../../backend/README.md) · [Endpoint API(../../../backend/endpoin.md)
+> **Navigasi:** [Indeks catatan](../README.md) · [README proyek](../../../backend/README.md) · [Endpoint API](../../../backend/endpoin.md)
 
 ![Ilustrasi: Error internal menjadi status HTTP](../ilustrasi/halaman/16-error.svg "Error internal menjadi status HTTP")
 
 
-[Buka kode sumber `error.rs`(../../../backend/src/error.rs)
+[Buka kode sumber `error.rs`](../../../backend/src/error.rs)
 
 ## Tanggung jawab file
 

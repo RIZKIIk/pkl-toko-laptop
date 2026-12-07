@@ -1,11 +1,11 @@
 # `src/validation/create.rs`
 
-> **Navigasi:** [Indeks catatan](../../README.md) · [README proyek(../../../../backend/README.md) · [Endpoint API(../../../../backend/endpoin.md)
+> **Navigasi:** [Indeks catatan](../../README.md) · [README proyek](../../../../backend/README.md) · [Endpoint API](../../../../backend/endpoin.md)
 
 ![Ilustrasi: Validasi payload create](../../ilustrasi/halaman/43-create.svg "Validasi payload create")
 
 
-[Buka source `create.rs`(../../../../backend/src/validation/create.rs)
+[Buka source `create.rs`](../../../../backend/src/validation/create.rs)
 
 ## Tujuan
 

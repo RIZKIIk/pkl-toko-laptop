@@ -1,11 +1,11 @@
 # `src/presenters/rupiah.rs`
 
-> **Navigasi:** [Indeks catatan](../../README.md) · [README proyek(../../../../backend/README.md) · [Endpoint API(../../../../backend/endpoin.md)
+> **Navigasi:** [Indeks catatan](../../README.md) · [README proyek](../../../../backend/README.md) · [Endpoint API](../../../../backend/endpoin.md)
 
 ![Ilustrasi: Angka menjadi label Rupiah](../../ilustrasi/halaman/36-rupiah.svg "Angka menjadi label Rupiah")
 
 
-[Buka source `rupiah.rs`(../../../../backend/src/presenters/rupiah.rs)
+[Buka source `rupiah.rs`](../../../../backend/src/presenters/rupiah.rs)
 
 ## Tujuan
 
